@@ -192,9 +192,15 @@ jobs:
           python-version: '3.11'
 
       # Image generation stays SEQUENTIAL: Pollinations' anonymous
-      # tier allows 1 request per 15 seconds, so generate_images.py
-      # sleeps 16s between requests. Do NOT parallelize the requests.
+      # tier allows 1 image per 45 seconds per IP, so
+      # generate_images.py sleeps 46s between requests and retries
+      # 402/503 with a 60s wait. Do NOT parallelize the requests.
+      # If the POLLINATIONS_API_KEY secret is set (free account at
+      # enter.pollinations.ai), the script sends it as the token
+      # parameter and the rate limit is raised.
       - name: Generate AI images (Pollinations, free)
+        env:
+          POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
         run: python scripts/generate_images.py --spec spec/spec.json --out images
 
       - name: Upload images artifact

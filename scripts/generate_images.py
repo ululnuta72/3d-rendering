@@ -5,8 +5,14 @@ Image provider: Pollinations.ai — free, no API key, no signup.
 GET https://image.pollinations.ai/prompt/{urlencoded-prompt}
     ?width=1080&height=1920&model=flux&seed={seed}
 
-Anonymous tier rate limit: 1 request per 15 seconds, so this script
-sleeps 16s between requests (about 3 minutes for 10 images).
+Anonymous tier rate limit: 1 image every 45 seconds per IP (stated
+in Pollinations' 402 FREE_LIMIT error body), so this script sleeps
+46s between requests (about 8 minutes for 10 images). GitHub
+Actions runners share IPs with many other users, so the limit is
+often already consumed when a run starts — retries wait 60s and try
+up to 5 times. A free Pollinations API key (register at
+enter.pollinations.ai, set as the POLLINATIONS_API_KEY secret)
+raises the limit; when set it is sent as the token query parameter.
 Anonymous-tier images appear in the public Pollinations feed and may
 carry a small Pollinations logo. Do NOT pass private=true: it requires
 a registered account and returns HTTP 402 Payment Required for
@@ -24,6 +30,7 @@ image cannot be produced after retries — no placeholder images.
 
 import argparse
 import json
+import os
 import sys
 import time
 import urllib.error
@@ -35,8 +42,9 @@ BASE_URL = "https://image.pollinations.ai/prompt"
 WIDTH = 1080
 HEIGHT = 1920
 MODEL = "flux"
-RATE_LIMIT_SECONDS = 16
-MAX_ATTEMPTS = 3
+RATE_LIMIT_SECONDS = 46
+RETRY_SECONDS = 60
+MAX_ATTEMPTS = 5
 MIN_JPEG_BYTES = 10_000
 
 # Fixed style suffix appended to every prompt, keeping the look close
@@ -49,12 +57,19 @@ STYLE_SUFFIX = (
 
 
 def build_url(prompt, seed):
-    query = urllib.parse.urlencode({
+    params = {
         "width": WIDTH,
         "height": HEIGHT,
         "model": MODEL,
         "seed": seed,
-    })
+    }
+    # A free Pollinations API key (POLLINATIONS_API_KEY secret) raises
+    # the anonymous rate limit; without it the shared runner IP is
+    # often already over the 1-image-per-45s limit.
+    token = os.environ.get("POLLINATIONS_API_KEY")
+    if token:
+        params["token"] = token
+    query = urllib.parse.urlencode(params)
     return f"{BASE_URL}/{urllib.parse.quote(prompt, safe='')}?{query}"
 
 
@@ -75,9 +90,14 @@ def fetch_shot(prompt, seed, out_path, first_request):
     url = build_url(prompt, seed)
     last_error = None
     for attempt in range(1, MAX_ATTEMPTS + 1):
-        if not first_request or attempt > 1:
-            # Anonymous tier: 1 request per 15 seconds. Sleep before
-            # every request except the very first one of the run.
+        if attempt > 1:
+            # Retry after a 402 (rate limit) / 503 (capacity): wait
+            # longer than the 45s/IP window so the next attempt has a
+            # real chance, instead of failing again inside the window.
+            time.sleep(RETRY_SECONDS)
+        elif not first_request:
+            # Anonymous tier: 1 image per 45 seconds per IP. Sleep
+            # before every request except the very first one of the run.
             time.sleep(RATE_LIMIT_SECONDS)
         try:
             data = download_image(url)
