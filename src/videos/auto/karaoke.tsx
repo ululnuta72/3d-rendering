@@ -7,11 +7,13 @@ import type { KaraokeWord } from "./spec";
 
 const PREMIUM = Easing.bezier(0.4, 0, 0.2, 1);
 
-/** Bagi kata-kata karaoke ke baris-baris pendek (maks 4 baris), font
- *  mengecil dari 88 sampai 44px bila butuh baris lebih banyak.
+/** Bagi kata-kata karaoke ke baris-baris pendek (maks 3 baris), font
+ *  mengecil dari 56 sampai 34px bila butuh baris lebih banyak.
  *  TIDAK PERNAH mengembalikan satu baris utuh yang terpotong: kalau
- *  tidak muat dalam 4 baris, pakai 44px dan biarkan barisnya lebih
- *  banyak (maks 6). */
+ *  tidak muat dalam 3 baris, pakai 34px dan biarkan barisnya lebih
+ *  banyak (maks 4). Ukuran lama (88->44px, 4 baris) terbukti terlalu
+ *  besar di video v2 30 Nov 2026 — layout memilih 80px untuk baris
+ *  ~84 karakter. */
 const karaokeLayout = (words: KaraokeWord[]): { fontSize: number; lines: KaraokeWord[][] } => {
   const wrap = (maxChars: number): KaraokeWord[][] => {
     const lines: KaraokeWord[][] = [];
@@ -31,11 +33,11 @@ const karaokeLayout = (words: KaraokeWord[]): { fontSize: number; lines: Karaoke
     if (cur.length > 0) lines.push(cur);
     return lines;
   };
-  for (let fs = 88; fs >= 44; fs -= 4) {
+  for (let fs = 56; fs >= 34; fs -= 2) {
     const lines = wrap(Math.floor(1000 / (fs * 0.52)));
-    if (lines.length <= 4) return { fontSize: fs, lines };
+    if (lines.length <= 3) return { fontSize: fs, lines };
   }
-  return { fontSize: 44, lines: wrap(Math.floor(1000 / (44 * 0.52))).slice(0, 6) };
+  return { fontSize: 34, lines: wrap(Math.floor(1000 / (34 * 0.52))).slice(0, 4) };
 };
 
 const OUTLINE =
@@ -75,7 +77,7 @@ export const KaraokeText: React.FC<{ words: KaraokeWord[]; frame: number }> = ({
             fontSize,
             lineHeight: 1.12,
             color: "#ffffff",
-            textShadow: OUTLINE_BIG,
+            textShadow: OUTLINE,
             whiteSpace: "nowrap",
           }}
         >
