@@ -86,6 +86,17 @@ def ask_model(messages, output_schema, max_tokens, attempts=3):
                     raise RuntimeError("Chat API returned empty message content; check the provider/model response")
                 return parse_model_json(content)
         except urllib.error.HTTPError as error:
+            # Transient provider overload (429/5xx, e.g. Gemini 503 "high
+            # demand"): retry with backoff; other HTTP errors (auth, bad
+            # request) raise at once.
+            if error.code in (429, 500, 502, 503, 504) and attempt < attempts:
+                print(
+                    f"ask_model attempt {attempt}/{attempts}: Chat API {error.code}, "
+                    f"retrying in {30 * attempt}s",
+                    file=sys.stderr,
+                )
+                time.sleep(30 * attempt)
+                continue
             raise RuntimeError(f"Chat API {error.code}: {error.read().decode()[:500]}") from error
         except RuntimeError as error:
             # Retry only malformed model JSON (the model sometimes emits a
