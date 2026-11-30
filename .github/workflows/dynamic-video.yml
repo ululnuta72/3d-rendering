@@ -18,8 +18,8 @@ name: Dynamic video (brief -> AI spec -> VO -> AI images -> render -> SAS)
 # The plan stage is PARALLEL: `spec` runs first, then `voiceover`
 # and `images` run at the same time (both only need spec.json and do
 # not depend on each other). Image generation itself stays
-# SEQUENTIAL inside the `images` job (16s sleep between requests,
-# respecting the Pollinations anonymous rate limit of 1 req/15s).
+# SEQUENTIAL inside the `images` job (46s sleep between requests,
+# respecting the Pollinations anonymous rate limit of 1 req/45s).
 #
 # The schedule below is COMMENTED OUT on purpose: uncomment it only
 # once the niche and the scheduled brief in
@@ -65,6 +65,12 @@ on:
         default: edge-tts
         type: choice
         options: [edge-tts, elevenlabs]
+      model:
+        description: Pollinations image model (flux is higher quality; turbo is faster and may be less saturated when flux returns 503)
+        required: false
+        default: flux
+        type: choice
+        options: [flux, turbo]
       publish:
         description: Post the finished video to Social AI Scheduler
         required: false
@@ -197,11 +203,14 @@ jobs:
       # 402/503 with a 60s wait. Do NOT parallelize the requests.
       # If the POLLINATIONS_API_KEY secret is set (free account at
       # enter.pollinations.ai), the script sends it as the token
-      # parameter and the rate limit is raised.
+      # parameter and the 402 rate limit is raised — but a free key
+      # does NOT fix 503 capacity errors (proven 30 Nov 2026).
+      # The `model` input picks the Pollinations model: flux is the
+      # default; turbo is the fallback when flux is saturated.
       - name: Generate AI images (Pollinations, free)
         env:
           POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
-        run: python scripts/generate_images.py --spec spec/spec.json --out images
+        run: python scripts/generate_images.py --spec spec/spec.json --out images --model "${{ inputs.model || 'flux' }}"
 
       - name: Upload images artifact
         uses: actions/upload-artifact@v4

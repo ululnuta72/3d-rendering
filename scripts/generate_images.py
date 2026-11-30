@@ -12,11 +12,16 @@ Actions runners share IPs with many other users, so the limit is
 often already consumed when a run starts — retries wait 60s and try
 up to 5 times. A free Pollinations API key (register at
 enter.pollinations.ai, set as the POLLINATIONS_API_KEY secret)
-raises the limit; when set it is sent as the token query parameter.
-Anonymous-tier images appear in the public Pollinations feed and may
-carry a small Pollinations logo. Do NOT pass private=true: it requires
-a registered account and returns HTTP 402 Payment Required for
-anonymous requests (proven 30 Nov 2026: flux+private=402, flux=200).
+raises the 402 rate limit, but it does NOT fix HTTP 503 capacity
+errors: proven 30 Nov 2026 (run 46382720802), shots 0-1 succeeded
+with the key set and shot 2 still failed 5x 503 "The Classic API
+is at its limit right now". When the flux model is saturated, try
+--model turbo: a different model may run on a different capacity
+pool. Anonymous-tier images appear in the public Pollinations feed
+and may carry a small Pollinations logo. Do NOT pass private=true:
+it requires a registered account and returns HTTP 402 Payment
+Required for anonymous requests (proven 30 Nov 2026: flux+private=402,
+flux=200).
 
 Each shot's final prompt is: imagePrompt + ", " + character + ", " +
 STYLE_SUFFIX. The character description is repeated verbatim in
@@ -41,7 +46,7 @@ from pathlib import Path
 BASE_URL = "https://image.pollinations.ai/prompt"
 WIDTH = 1080
 HEIGHT = 1920
-MODEL = "flux"
+MODELS = ("flux", "turbo")
 RATE_LIMIT_SECONDS = 46
 RETRY_SECONDS = 60
 MAX_ATTEMPTS = 5
@@ -56,11 +61,11 @@ STYLE_SUFFIX = (
 )
 
 
-def build_url(prompt, seed):
+def build_url(prompt, seed, model):
     params = {
         "width": WIDTH,
         "height": HEIGHT,
-        "model": MODEL,
+        "model": model,
         "seed": seed,
     }
     # A free Pollinations API key (POLLINATIONS_API_KEY secret) raises
@@ -85,9 +90,9 @@ def is_valid_jpeg(data):
     return len(data) > MIN_JPEG_BYTES and data[:3] == b"\xff\xd8\xff"
 
 
-def fetch_shot(prompt, seed, out_path, first_request):
+def fetch_shot(prompt, seed, out_path, first_request, model):
     """Download one image with retries. Returns the byte count."""
-    url = build_url(prompt, seed)
+    url = build_url(prompt, seed, model)
     last_error = None
     for attempt in range(1, MAX_ATTEMPTS + 1):
         if attempt > 1:
@@ -120,6 +125,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--spec", type=Path, required=True, help="AI-written dynamic spec.json")
     parser.add_argument("--out", type=Path, required=True, help="Output directory for shot-*.jpg + images.json")
+    parser.add_argument("--model", default="flux", choices=list(MODELS),
+                        help="Pollinations model: flux (default, higher quality) or turbo (faster, different capacity pool — try it when flux returns 503)")
     args = parser.parse_args()
 
     spec = json.loads(args.spec.read_text(encoding="utf-8"))
@@ -142,8 +149,8 @@ def main():
         final_prompt = f"{image_prompt.strip()}, {character.strip()}, {STYLE_SUFFIX}"
         seed = 1000 + i
         out_path = out / f"shot-{i:02d}.jpg"
-        print(f"shot {i}: generating (seed {seed}) ...")
-        size = fetch_shot(final_prompt, seed, out_path, first_request)
+        print(f"shot {i}: generating (model {args.model}, seed {seed}) ...")
+        size = fetch_shot(final_prompt, seed, out_path, first_request, args.model)
         first_request = False
         print(f"shot {i}: {size} bytes -> {out_path.name}")
         manifest.append({"shot": i, "file": out_path.name, "prompt": final_prompt, "seed": seed})
