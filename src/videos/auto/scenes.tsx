@@ -8,9 +8,12 @@ import React from "react";
 import { AbsoluteFill } from "remotion";
 
 /** Gang malam (ala Video33): langit teal gelap, bulan, bangunan,
- *  lampu jalan yang sesekali berkedip, aspal + rumput liar. */
-const NightAlley: React.FC<{ local: number }> = ({ local }) => {
+ *  lampu jalan yang sesekali berkedip, aspal + rumput liar.
+ *  Bila `moving`, garis putus-putus jalan bergeser supaya terasa
+ *  ada gerakan maju. */
+const NightAlley: React.FC<{ local: number; moving?: boolean }> = ({ local, moving }) => {
   const flick = local % 53 < 4 ? 0.55 : 1;
+  const dashOffset = moving ? -((local * 16) % 110) : 0;
   return (
     <AbsoluteFill>
       <svg width={1080} height={1920} viewBox="0 0 1080 1920">
@@ -48,6 +51,7 @@ const NightAlley: React.FC<{ local: number }> = ({ local }) => {
         <ellipse cx={300} cy={740} rx={120} ry={70} fill="#f2a93b" opacity={0.25 * flick} />
         <ellipse cx={300} cy={1500} rx={260} ry={40} fill="#ffd94a" opacity={0.12 * flick} />
         <rect x={0} y={1500} width={1080} height={420} fill="#2a3a55" />
+        <line x1={0} y1={1710} x2={1080} y2={1710} stroke="#e8e2d2" strokeWidth={8} strokeDasharray="60 50" strokeDashoffset={dashOffset} opacity={0.7} />
         <ellipse cx={540} cy={1710} rx={520} ry={210} fill="#3a4a68" opacity={0.35} />
         {[60, 180, 300, 430, 560, 680, 800, 920, 1020].map((gx, i) => (
           <path
@@ -129,9 +133,11 @@ const Stage: React.FC<{ local: number }> = ({ local }) => {
   );
 };
 
-/** Jalan siang: langit biru, matahari, rumah, pohon, jalan beraspal. */
-const DayStreet: React.FC<{ local: number }> = ({ local }) => {
-  const drift = Math.sin(local * 0.01) * 10;
+/** Jalan siang: langit biru, matahari, rumah, pohon, jalan beraspal.
+ *  Bila `moving`, awan melayang lebih cepat dan garis jalan bergeser. */
+const DayStreet: React.FC<{ local: number; moving?: boolean }> = ({ local, moving }) => {
+  const drift = moving ? Math.sin(local * 0.05) * 40 : Math.sin(local * 0.01) * 10;
+  const dashOffset = moving ? -((local * 16) % 110) : 0;
   return (
     <AbsoluteFill>
       <svg width={1080} height={1920} viewBox="0 0 1080 1920">
@@ -164,15 +170,15 @@ const DayStreet: React.FC<{ local: number }> = ({ local }) => {
         <circle cx={550} cy={1230} r={60} fill="#3a7a2a" />
         <rect x={0} y={1440} width={1080} height={60} fill="#4a7a3a" />
         <rect x={0} y={1500} width={1080} height={420} fill="#4a4a52" />
-        <line x1={0} y1={1710} x2={1080} y2={1710} stroke="#e8e2d2" strokeWidth={8} strokeDasharray="60 50" />
+        <line x1={0} y1={1710} x2={1080} y2={1710} stroke="#e8e2d2" strokeWidth={8} strokeDasharray="60 50" strokeDashoffset={dashOffset} />
       </svg>
     </AbsoluteFill>
   );
 };
 
-export const Scene: React.FC<{ id: string; local: number }> = ({ id, local }) => {
+export const Scene: React.FC<{ id: string; local: number; moving?: boolean }> = ({ id, local, moving }) => {
   if (id === "room") return <Room local={local} />;
   if (id === "stage") return <Stage local={local} />;
-  if (id === "day-street") return <DayStreet local={local} />;
-  return <NightAlley local={local} />;
+  if (id === "day-street") return <DayStreet local={local} moving={moving} />;
+  return <NightAlley local={local} moving={moving} />;
 };

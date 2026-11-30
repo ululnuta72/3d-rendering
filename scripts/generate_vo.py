@@ -1,27 +1,41 @@
 #!/usr/bin/env python3
-"""Generate the edge-tts voiceover for an AutoVideo spec and compute timing.
+"""Generate the voiceover for an AutoVideo spec and compute timing.
 
 Reads the AI-written spec.json (no frame numbers), synthesizes one mp3
-per narration line with edge-tts, measures each line's real duration,
-then computes shot start/end frames at 30 fps and writes the timed
-spec module plus the render matrix, the joined vo.mp3, and the SAS
-title/caption files.
+per narration line, measures each line's real duration, then computes
+shot start/end frames at 30 fps and writes the timed spec module plus
+the render matrix, the joined vo.mp3, and the SAS title/caption files.
 
 Two-stage timing: a shot starts at its line's VO onset and runs until
 the next line's onset (the 0.3s gap between lines belongs to the shot
 before it); the last shot runs to the end of the audio. This is what
 keeps the cuts and karaoke in sync with the voice.
 
-Fails loudly if edge-tts is unavailable — there is no fallback voice.
+Voiceover engines (--tts-engine):
+- edge-tts (default, free): the narration is sent as SSML — prosody
+  rate -4% plus a 350ms break after each sentence end, so it sounds
+  less flat than plain text. Word timings come from edge-tts
+  WordBoundary events, giving true word-by-word karaoke.
+- elevenlabs (needs ELEVENLABS_API_KEY + ELEVENLABS_VOICE_ID): more
+  natural voices, but a paid API. This endpoint gives no word
+  timings, so karaoke falls back to an even split of the line's
+  words across its duration.
+
+Fails loudly if the chosen engine is unavailable — there is no
+fallback voice.
 """
 
 import argparse
 import asyncio
 import json
 import math
+import re
 import subprocess
 import sys
 import time
+import urllib.error
+import urllib.request
+import xml.sax.saxutils
 from pathlib import Path
 
 FPS = 30
@@ -29,6 +43,9 @@ CHUNK_FRAMES = 120
 GAP_SECONDS = 0.3
 MAX_TOTAL_FRAMES = 3600
 RATE = "+0%"
+
+ELEVENLABS_MODEL = "eleven_multilingual_v2"
+ELEVENLABS_URL = "https://api.elevenlabs.io/v1/text-to-speech"
 
 # Types — kept identical to src/videos/auto/spec.ts, so the generated
 # spec-timed.ts can replace spec.ts and stand on its own.
@@ -59,7 +76,11 @@ export type SceneId = "night-alley" | "room" | "stage" | "day-street";
 
 export type CameraKind = "locked" | "push-in";
 
-export type NarrationLine = { text: string };
+export type MotionKind = "static" | "walk-across" | "ride-across" | "enter-left" | "enter-right";
+
+export type KaraokeWord = { word: string; startFrame: number; endFrame: number };
+
+export type NarrationLine = { text: string; karaoke?: KaraokeWord[] };
 
 export type CharacterPlacement = {
   id: string;
@@ -68,6 +89,7 @@ export type CharacterPlacement = {
   scale?: number;
   expr?: Expr;
   pose?: Pose;
+  vehicle?: "motorbike";
 };
 
 export type ShotSpec = {
@@ -75,9 +97,9 @@ export type ShotSpec = {
   scene: SceneId;
   characters: CharacterPlacement[];
   camera: CameraKind;
+  motion?: MotionKind;
   beatWord?: string;
   label?: string;
-  highlight?: string;
 };
 
 export type Spec = {
@@ -118,13 +140,47 @@ def ffprobe_duration(path):
     return float(out)
 
 
-def synth_line(text, voice, out_mp3):
+def ssml_for_line(text, voice):
+    """SSML untuk satu baris narasi: prosodi sedikit lebih lambat (-4%)
+    supaya terdengar manusiawi, plus jeda 350ms setelah tiap akhir
+    kalimat. Teks di-escape dulu supaya & < > tidak merusak SSML.
+    Rate dikendalikan di dalam SSML, bukan lewat parameter Communicate
+    (yang diabaikan edge-tts untuk input SSML)."""
+    escaped = xml.sax.saxutils.escape(text)
+    with_breaks = re.sub(r"([.!?])([ \t]+|$)", r'\1<break time="350ms"/>\2', escaped)
+    return (
+        '<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="id-ID">'
+        f'<voice name="{voice}"><prosody rate="-4%" pitch="+0st">{with_breaks}</prosody></voice></speak>'
+    )
+
+
+async def _stream_edge_tts(ssml, voice, out_mp3):
+    """Stream satu baris dari edge-tts: tulis audio ke mp3 dan kumpulkan
+    WordBoundary (offset/durasi dalam tick 100ns -> detik). Tag SSML
+    tidak menghasilkan boundary, tapi jedanya ikut menggeser offset
+    kata berikutnya — jadi karaoke tetap sinkron dengan audio."""
+    import edge_tts
+    communicate = edge_tts.Communicate(ssml, voice, rate=RATE)
+    boundaries = []
+    with open(out_mp3, "wb") as f:
+        async for chunk in communicate.stream():
+            if chunk["type"] == "audio":
+                f.write(chunk["data"])
+            elif chunk["type"] == "WordBoundary":
+                boundaries.append({
+                    "offset": chunk["offset"] / 10_000_000,
+                    "duration": chunk["duration"] / 10_000_000,
+                    "text": chunk["text"],
+                })
+    return boundaries
+
+
+def synth_line_edge(text, voice, out_mp3):
+    ssml = ssml_for_line(text, voice)
     last = None
     for attempt in range(1, 6):  # Microsoft's endpoint sometimes answers 403 for a while; retry before failing
         try:
-            import edge_tts
-            asyncio.run(edge_tts.Communicate(text, voice, rate=RATE).save(str(out_mp3)))
-            return
+            return asyncio.run(_stream_edge_tts(ssml, voice, out_mp3))
         except Exception as e:
             last = e
             print(f"edge-tts attempt {attempt}/5 failed ({e})", file=sys.stderr)
@@ -134,10 +190,77 @@ def synth_line(text, voice, out_mp3):
     raise SystemExit(1)
 
 
+def synth_line_elevenlabs(text, voice_id, out_mp3):
+    """Satu baris via ElevenLabs. Mengembalikan [] — endpoint ini tidak
+    memberi word timings, jadi karaoke memakai perkiraan (lihat
+    estimate_karaoke)."""
+    api_key = os.environ.get("ELEVENLABS_API_KEY")
+    if not api_key:
+        print("::error::ELEVENLABS_API_KEY is not set; add it (and ELEVENLABS_VOICE_ID) to GitHub Secrets to use the elevenlabs engine.", file=sys.stderr)
+        raise SystemExit(1)
+    if not voice_id:
+        print("::error::ElevenLabs voice ID is missing; set ELEVENLABS_VOICE_ID in GitHub Secrets (a voice ID from the ElevenLabs voice library).", file=sys.stderr)
+        raise SystemExit(1)
+    payload = {
+        "text": text,
+        "model_id": ELEVENLABS_MODEL,
+        "voice_settings": {"stability": 0.5, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": True},
+    }
+    request = urllib.request.Request(
+        f"{ELEVENLABS_URL}/{voice_id}",
+        data=json.dumps(payload).encode(),
+        headers={"xi-api-key": api_key, "Content-Type": "application/json", "Accept": "audio/mpeg"},
+        method="POST",
+    )
+    last = None
+    for attempt in range(1, 4):
+        try:
+            with urllib.request.urlopen(request, timeout=120) as response:
+                data = response.read()
+            if not data:
+                raise RuntimeError("ElevenLabs returned empty audio")
+            out_mp3.write_bytes(data)
+            return []
+        except Exception as e:
+            last = e
+            print(f"elevenlabs attempt {attempt}/3 failed ({e})", file=sys.stderr)
+            if attempt < 3:
+                time.sleep(4 * attempt)
+    print(f"::error::ElevenLabs unavailable after 3 attempts ({last}); check ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID.", file=sys.stderr)
+    raise SystemExit(1)
+
+
+def synth_line(text, voice, out_mp3, tts_engine="edge-tts", elevenlabs_voice_id=None):
+    """Sintesis satu baris; mengembalikan daftar word boundary
+    [{offset, duration, text}] dalam detik, atau [] bila engine tidak
+    memberi timing (elevenlabs)."""
+    if tts_engine == "elevenlabs":
+        return synth_line_elevenlabs(text, elevenlabs_voice_id, out_mp3)
+    return synth_line_edge(text, voice, out_mp3)
+
+
+def estimate_karaoke(text, onset_seconds, duration_seconds):
+    """Perkiraan timing kata: kata dibagi rata sepanjang durasi baris.
+    Dipakai bila engine tidak memberi word boundaries (elevenlabs)."""
+    words = text.split()
+    if not words:
+        return []
+    per = duration_seconds / len(words)
+    return [
+        {"word": word, "startFrame": int(round((onset_seconds + i * per) * FPS)),
+         "endFrame": int(round((onset_seconds + (i + 1) * per) * FPS)) - 1}
+        for i, word in enumerate(words)
+    ]
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--spec", type=Path, required=True, help="AI-written spec.json (no frame numbers)")
     parser.add_argument("--out", type=Path, required=True, help="Output directory")
+    parser.add_argument("--tts-engine", choices=("edge-tts", "elevenlabs"), default="edge-tts",
+                        help="Voiceover engine: edge-tts (free) or elevenlabs (needs ELEVENLABS_API_KEY + ELEVENLABS_VOICE_ID)")
+    parser.add_argument("--elevenlabs-voice-id", default=None,
+                        help="ElevenLabs voice ID (default: ELEVENLABS_VOICE_ID env)")
     args = parser.parse_args()
 
     spec = json.loads(args.spec.read_text(encoding="utf-8"))
@@ -147,17 +270,20 @@ def main():
         raise SystemExit("spec has no narration lines")
     if len(spec["shots"]) != len(lines):
         raise SystemExit("spec must have exactly one shot per narration line")
+    elevenlabs_voice_id = args.elevenlabs_voice_id or os.environ.get("ELEVENLABS_VOICE_ID") or None
     out = args.out
     out.mkdir(parents=True, exist_ok=True)
 
     line_files = []
     durations = []
+    boundaries_per_line = []
     for i, text in enumerate(lines):
         mp3 = out / f"line-{i:02d}.mp3"
-        synth_line(text, voice, mp3)
+        boundaries = synth_line(text, voice, mp3, tts_engine=args.tts_engine, elevenlabs_voice_id=elevenlabs_voice_id)
         d = ffprobe_duration(mp3)
         line_files.append(mp3)
         durations.append(d)
+        boundaries_per_line.append(boundaries)
         print(f"line {i}: {d:.2f}s  {text[:60]}")
 
     silence = out / "silence.mp3"
@@ -195,13 +321,31 @@ def main():
         end = (int(round(onsets[i + 1] * FPS)) - 1) if i + 1 < len(onsets) else total_frames - 1
         timed_shots.append({**shot, "startFrame": start, "endFrame": end})
 
+    # Timing kata karaoke per baris: dari WordBoundary bila ada, kalau
+    # tidak ada (elevenlabs) perkiraan bagi rata sepanjang durasi baris.
+    timed_lines = []
+    for i, line in enumerate(spec["lines"]):
+        entry = {"text": line["text"]}
+        boundaries = boundaries_per_line[i]
+        if boundaries:
+            karaoke = []
+            for b in boundaries:
+                start = int(round((onsets[i] + b["offset"]) * FPS))
+                end = int(round((onsets[i] + b["offset"] + b["duration"]) * FPS)) - 1
+                karaoke.append({"word": b["text"], "startFrame": start, "endFrame": max(end, start)})
+            entry["karaoke"] = karaoke
+        else:
+            entry["karaoke"] = estimate_karaoke(line["text"], onsets[i], durations[i])
+        timed_lines.append(entry)
+
     timed = dict(spec)
+    timed["lines"] = timed_lines
     timed["shots"] = timed_shots
     timed["totalFrames"] = total_frames
 
     (out / "spec-timed.ts").write_text(
         "// AUTO-GENERATED by scripts/generate_vo.py — do not edit by hand.\n"
-        "// Source: the AI-written spec.json plus measured edge-tts line durations.\n"
+        f"// Source: the AI-written spec.json plus measured {args.tts_engine} line durations and word timings.\n"
         + TYPE_HEADER
         + "\nexport const SPEC: TimedSpec = "
         + json.dumps(timed, ensure_ascii=False, indent=2)

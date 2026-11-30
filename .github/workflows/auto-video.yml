@@ -2,7 +2,8 @@ name: Auto video (brief -> AI spec -> VO -> render -> SAS)
 
 # Fully automated Remotion video pipeline, modelled on ululnuta72/bm:
 #   brief -> AI writes a JSON spec (generate_spec.py, OpenAI-compatible API)
-#        -> edge-tts voiceover + measured timing (generate_vo.py)
+#        -> voiceover (edge-tts by default, or ElevenLabs) + measured
+#           timing and word boundaries (generate_vo.py)
 #        -> parallel render farm (120-frame chunks, like render-v33)
 #        -> concat + mux -> GitHub Release -> post to SAS.
 # The AI never writes React code: it only fills the fixed template
@@ -44,6 +45,12 @@ on:
         default: id-ID-ArdiNeural
         type: choice
         options: [id-ID-ArdiNeural, id-ID-GadisNeural]
+      voice_engine:
+        description: Voiceover engine (edge-tts is free; elevenlabs needs ELEVENLABS_API_KEY + ELEVENLABS_VOICE_ID secrets)
+        required: false
+        default: edge-tts
+        type: choice
+        options: [edge-tts, elevenlabs]
       publish:
         description: Post the finished video to Social AI Scheduler
         required: false
@@ -107,14 +114,20 @@ jobs:
           OPENAI_BASE_URL: ${{ vars.OPENAI_BASE_URL || 'https://ollama.com/v1' }}
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL || 'gemma4:cloud' }}
           TARGET_DURATION_SECONDS: ${{ inputs.target_duration_seconds }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
         run: |
+          if [ "${{ inputs.voice_engine }}" = "elevenlabs" ] && [ -z "$ELEVENLABS_API_KEY" ]; then
+            echo "::error::voice_engine is elevenlabs but ELEVENLABS_API_KEY is not set. Add ELEVENLABS_API_KEY (and optionally ELEVENLABS_VOICE_ID) to GitHub Secrets."
+            exit 1
+          fi
           if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
             TARGET=$(python -c 'import json; print(json.load(open("config/scheduled-auto.json"))["target_duration_seconds"])')
           else
             TARGET="$TARGET_DURATION_SECONDS"
           fi
           for attempt in 1 2; do
-            python scripts/generate_vo.py --spec spec.json --out auto-out
+            python scripts/generate_vo.py --spec spec.json --out auto-out --tts-engine "${{ inputs.voice_engine || 'edge-tts' }}" --elevenlabs-voice-id "$ELEVENLABS_VOICE_ID"
             ACTUAL=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 auto-out/vo.mp3)
             echo "Attempt $attempt: rendered ${ACTUAL}s for a ${TARGET}s target."
             if python -c 'import sys; t, a = map(float, sys.argv[1:]); sys.exit(0 if abs(a - t) <= max(3, t * 0.10) else 1)' "$TARGET" "$ACTUAL"; then

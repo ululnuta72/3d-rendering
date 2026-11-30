@@ -28,6 +28,8 @@ SCENES = ("night-alley", "room", "stage", "day-street")
 CHARACTERS = ("host", "guest", "elder")
 EXPRS = ("smile", "amazed", "worried", "shock", "stern", "sad", "content", "frozen", "laugh", "angry")
 POSES = ("stand", "point", "pointL", "wave", "worried", "reachL", "stop", "walk")
+MOTIONS = ("static", "walk-across", "ride-across", "enter-left", "enter-right")
+VEHICLES = ("motorbike",)
 VOICES = ("id-ID-ArdiNeural", "id-ID-GadisNeural")
 
 
@@ -136,7 +138,7 @@ def check(spec):
     if not isinstance(shots, list) or len(shots) != len(lines):
         raise ValueError("shots must contain exactly one shot per narration line, in order")
     for i, shot in enumerate(shots):
-        if not isinstance(shot, dict) or set(shot) - {"line", "scene", "characters", "camera", "beatWord", "label", "highlight"}:
+        if not isinstance(shot, dict) or set(shot) - {"line", "scene", "characters", "camera", "beatWord", "label", "motion"}:
             raise ValueError(f"shot {i} has unknown fields")
         if shot.get("line") != i:
             raise ValueError(f"shot {i} must reference line {i}")
@@ -146,7 +148,7 @@ def check(spec):
         if not isinstance(chars, list) or not 1 <= len(chars) <= 2:
             raise ValueError(f"shot {i}: characters must contain 1-2 placements")
         for c in chars:
-            if not isinstance(c, dict) or set(c) - {"id", "x", "y", "scale", "expr", "pose"}:
+            if not isinstance(c, dict) or set(c) - {"id", "x", "y", "scale", "expr", "pose", "vehicle"}:
                 raise ValueError(f"shot {i}: bad character placement")
             if c.get("id") not in CHARACTERS:
                 raise ValueError(f"shot {i}: character id must be one of: {', '.join(CHARACTERS)}")
@@ -161,14 +163,18 @@ def check(spec):
                 raise ValueError(f"shot {i}: expr must be one of: {', '.join(EXPRS)}")
             if "pose" in c and c["pose"] not in POSES:
                 raise ValueError(f"shot {i}: pose must be one of: {', '.join(POSES)}")
+            if "vehicle" in c and c["vehicle"] not in VEHICLES:
+                raise ValueError(f"shot {i}: vehicle must be one of: {', '.join(VEHICLES)}")
         if shot.get("camera") not in ("locked", "push-in"):
             raise ValueError(f"shot {i}: camera must be locked or push-in")
-        for key, limit in (("beatWord", 20), ("label", 40), ("highlight", 20)):
+        if "motion" in shot and shot["motion"] not in MOTIONS:
+            raise ValueError(f"shot {i}: motion must be one of: {', '.join(MOTIONS)}")
+        if shot.get("motion") == "ride-across" and not any(c.get("vehicle") == "motorbike" for c in chars):
+            raise ValueError(f"shot {i}: motion ride-across needs a character with vehicle motorbike")
+        for key, limit in (("beatWord", 20), ("label", 40)):
             value = shot.get(key, "")
             if not isinstance(value, str) or len(value) > limit or "\n" in value:
                 raise ValueError(f"shot {i}: {key} must be at most {limit} characters on one line")
-        if shot.get("highlight") and shot["highlight"] not in lines[i]["text"]:
-            raise ValueError(f"shot {i}: highlight must be a word from the line text")
     return spec
 
 
@@ -232,9 +238,11 @@ def generate(brief, language, target_duration_seconds, niche, voice, output):
         "- host: a man, short dark hair, green jacket. The main narrator.\n"
         "- guest: a woman, very long black hair, light-colored dress.\n"
         "- elder: an older man, grey short hair, brown jacket.\n"
-        "Placement: the frame is 1080 wide, 1920 tall; the ground line is around y=1500. A character with scale 1 is 360 wide and 520 tall; place its top (y) around 950-1050 so its feet stand near the ground. x is the left edge: one character centered is x=360; two characters are x=120 (left) and x=600 (right). scale is 0.5-2.\n"
+        "Placement: the frame is 1080 wide, 1920 tall; the ground line is around y=1500. A character with scale 1 is 360 wide and 520 tall; place its top (y) around 950-1050 so its feet stand near the ground. x is the left edge: one character at x=120, 360, or 600 — vary it, do not put every character at 360. Two characters are x=120 (left) and x=600 (right). scale is 0.5-2.\n"
         "Expressions: smile, amazed, worried, shock, stern, sad, content, frozen, laugh, angry.\n"
-        "Poses: stand, point, pointL, wave, worried, reachL, stop, walk.\n"
+        "Poses: stand, point, pointL, wave, worried, reachL, stop, walk. Use pose \"walk\" with motion \"walk-across\".\n"
+        "Motion (how the characters move during the shot): \"static\" (stand where placed), \"walk-across\" (walk across the frame left to right), \"ride-across\" (ride a motorbike across the frame left to right — requires vehicle \"motorbike\"), \"enter-left\" (enter from the left edge and stop at the placed x), \"enter-right\" (enter from the right edge and stop at the placed x). Default is static.\n"
+        "Vehicle: add \"vehicle\": \"motorbike\" to a character placement to draw that character seated on a motorbike. A second placement with vehicle \"motorbike\" in the same shot rides as the passenger on the same bike (its x/y are ignored). Only use the motorbike on night-alley or day-street.\n"
         "Camera: \"locked\" (static) or \"push-in\" (slow zoom 1 to 1.1). Use push-in sparingly: the hook and emotional peaks only.\n"
         "\nRules:\n"
         "- Write the narration in Indonesian. One shot per narration line, in order: shots[i].line must equal i, and the number of shots must equal the number of lines.\n"
@@ -242,7 +250,9 @@ def generate(brief, language, target_duration_seconds, niche, voice, output):
         "- The first line is the hook: a concrete scene or surprising fact, not a generic greeting.\n"
         "- beatWord is optional: one big uppercase word per shot (max 20 characters), the key word of the shot.\n"
         "- label is optional: a time and place label like \"23:30, Ujung Gang\" (max 40 characters).\n"
-        "- highlight is optional: one word that appears in the line's text, shown in yellow.\n"
+        "- Match scene, motion, and vehicle to what the line actually says: a line about riding or driving a motorbike → scene night-alley or day-street, motion ride-across, vehicle motorbike on the rider (and the passenger, if the line mentions one); a line about arriving or stopping → enter-left, enter-right, or static; a line about being home or inside → room. Do NOT use static for every shot.\n"
+        "- Vary character x positions: one character at x 120, 360, or 600 — not always 360.\n"
+        "- Keep sentences short with natural punctuation (commas, short clauses) so the voiceover prosody sounds human; avoid long run-on sentences.\n"
         "- Do not include a call to action; one will be generated separately and added as the final line.\n"
         "- Include a concise title (max 80 characters) and the niche label exactly as given.\n"
         "- Keep advice general on medical, financial, or legal topics and add a brief qualified-professional caveat when relevant.\n"
@@ -276,7 +286,7 @@ def revise_for_duration(spec_path, actual_duration_seconds):
     prompt = (
         f"Revise only the narration lines to {direction}. The current rendered video is {actual_duration_seconds:.1f} seconds; "
         f"the target is about {target} seconds. Aim for about {desired_words} spoken words, with natural narration and no padding. "
-        "Keep the SAME number of narration lines and the SAME shots (same scenes, characters, camera, beatWord, label, highlight). "
+        "Keep the SAME number of narration lines and the SAME shots (same scenes, characters, motion, vehicle, camera, beatWord, label). "
         "Do not change the final line (the call to action). Preserve the topic and all spec settings exactly. Return the full spec JSON.\nCurrent spec:\n"
         + json.dumps(spec, ensure_ascii=False)
     )

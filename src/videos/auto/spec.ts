@@ -32,7 +32,11 @@ export type SceneId = "night-alley" | "room" | "stage" | "day-street";
 
 export type CameraKind = "locked" | "push-in";
 
-export type NarrationLine = { text: string };
+export type MotionKind = "static" | "walk-across" | "ride-across" | "enter-left" | "enter-right";
+
+export type KaraokeWord = { word: string; startFrame: number; endFrame: number };
+
+export type NarrationLine = { text: string; karaoke?: KaraokeWord[] };
 
 export type CharacterPlacement = {
   id: string;
@@ -41,6 +45,7 @@ export type CharacterPlacement = {
   scale?: number;
   expr?: Expr;
   pose?: Pose;
+  vehicle?: "motorbike";
 };
 
 export type ShotSpec = {
@@ -48,9 +53,9 @@ export type ShotSpec = {
   scene: SceneId;
   characters: CharacterPlacement[];
   camera: CameraKind;
+  motion?: MotionKind;
   beatWord?: string;
   label?: string;
-  highlight?: string;
 };
 
 export type Spec = {
@@ -86,7 +91,7 @@ export const SPEC: TimedSpec = {
   target_duration_seconds: 15,
   lines: [
     { text: "Selamat malam, ini cerita dari gang sebelah." },
-    { text: "Ada yang melambai dari ujung jalan." },
+    { text: "Dia naik motor, membelah gang yang gelap." },
     { text: "Tapi jok belakangnya kosong." },
   ],
   shots: [
@@ -95,6 +100,7 @@ export const SPEC: TimedSpec = {
       scene: "night-alley",
       characters: [{ id: "host", x: 360, y: 1000, expr: "smile", pose: "stand" }],
       camera: "push-in",
+      motion: "enter-left",
       beatWord: "MALAM",
       label: "23:30, Ujung Gang",
       startFrame: 0,
@@ -103,9 +109,13 @@ export const SPEC: TimedSpec = {
     {
       line: 1,
       scene: "night-alley",
-      characters: [{ id: "guest", x: 360, y: 1000, expr: "amazed", pose: "wave" }],
+      characters: [
+        { id: "host", x: 360, y: 1000, expr: "smile", vehicle: "motorbike" },
+        { id: "guest", x: 360, y: 1000, expr: "amazed", vehicle: "motorbike" },
+      ],
       camera: "locked",
-      beatWord: "MELAMBAI",
+      motion: "ride-across",
+      beatWord: "MOTOR",
       startFrame: 150,
       endFrame: 299,
     },
@@ -114,8 +124,8 @@ export const SPEC: TimedSpec = {
       scene: "night-alley",
       characters: [{ id: "host", x: 360, y: 1000, expr: "worried", pose: "worried" }],
       camera: "locked",
+      motion: "static",
       beatWord: "KOSONG",
-      highlight: "kosong.",
       startFrame: 300,
       endFrame: 449,
     },

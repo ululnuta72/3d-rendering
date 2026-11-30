@@ -3,29 +3,39 @@
 // satu kata kunci besar per adegan, vignette permanen.
 import React from "react";
 import { Easing, interpolate } from "remotion";
+import type { KaraokeWord } from "./spec";
 
 const PREMIUM = Easing.bezier(0.4, 0, 0.2, 1);
 
-/** Bagi frasa ke baris-baris pendek (maks 3 baris), font mengecil
- *  sampai 56px bila frasa butuh baris lebih banyak. */
-const karaokeLayout = (phrase: string): { fontSize: number; lines: string[] } => {
-  const words = phrase.split(" ");
-  for (let fs = 100; fs >= 56; fs -= 4) {
-    const maxChars = Math.floor(980 / (fs * 0.55));
-    const lines: string[] = [];
-    let cur = "";
+/** Bagi kata-kata karaoke ke baris-baris pendek (maks 4 baris), font
+ *  mengecil dari 88 sampai 44px bila butuh baris lebih banyak.
+ *  TIDAK PERNAH mengembalikan satu baris utuh yang terpotong: kalau
+ *  tidak muat dalam 4 baris, pakai 44px dan biarkan barisnya lebih
+ *  banyak (maks 6). */
+const karaokeLayout = (words: KaraokeWord[]): { fontSize: number; lines: KaraokeWord[][] } => {
+  const wrap = (maxChars: number): KaraokeWord[][] => {
+    const lines: KaraokeWord[][] = [];
+    let cur: KaraokeWord[] = [];
+    let curLen = 0;
     for (const w of words) {
-      const next = cur ? `${cur} ${w}` : w;
-      if (next.length <= maxChars) cur = next;
-      else {
-        lines.push(cur);
-        cur = w;
+      const nextLen = cur.length === 0 ? w.word.length : curLen + 1 + w.word.length;
+      if (nextLen <= maxChars) {
+        cur.push(w);
+        curLen = nextLen;
+      } else {
+        if (cur.length > 0) lines.push(cur);
+        cur = [w];
+        curLen = w.word.length;
       }
     }
-    if (cur) lines.push(cur);
-    if (lines.length <= 3) return { fontSize: fs, lines };
+    if (cur.length > 0) lines.push(cur);
+    return lines;
+  };
+  for (let fs = 88; fs >= 44; fs -= 4) {
+    const lines = wrap(Math.floor(1000 / (fs * 0.52)));
+    if (lines.length <= 4) return { fontSize: fs, lines };
   }
-  return { fontSize: 56, lines: [phrase] };
+  return { fontSize: 44, lines: wrap(Math.floor(1000 / (44 * 0.52))).slice(0, 6) };
 };
 
 const OUTLINE =
@@ -34,24 +44,12 @@ const OUTLINE =
 const OUTLINE_BIG =
   "0 5px 0 #000000, 5px 0 0 #000000, -5px 0 0 #000000, 0 -5px 0 #000000, 3px 3px 0 #000000, -3px 3px 0 #000000, 3px -3px 0 #000000, -3px -3px 0 #000000, 0 8px 16px rgba(0,0,0,0.6)";
 
-export const KaraokeText: React.FC<{ phrase: string; highlight?: string }> = ({ phrase, highlight }) => {
-  const { fontSize, lines } = karaokeLayout(phrase);
-  const renderLine = (line: string, li: number) => {
-    if (!highlight || !line.includes(highlight)) {
-      return <span key={li}>{line}</span>;
-    }
-    const parts = line.split(highlight);
-    return (
-      <span key={li}>
-        {parts.map((p, i) => (
-          <React.Fragment key={i}>
-            {p}
-            {i < parts.length - 1 && <span style={{ color: "#ffd94a" }}>{highlight}</span>}
-          </React.Fragment>
-        ))}
-      </span>
-    );
-  };
+/** Karaoke kata-per-kata: kata yang sudah terucap (startFrame <= frame)
+ *  berwarna kuning, sisanya putih. Poppins ExtraBold + outline hitam
+ *  tebal, beberapa baris bila narasi panjang. `frame` adalah nomor
+ *  frame global video (sama seperti startFrame kata). */
+export const KaraokeText: React.FC<{ words: KaraokeWord[]; frame: number }> = ({ words, frame }) => {
+  const { fontSize, lines } = karaokeLayout(words);
   return (
     <div
       style={{
@@ -81,7 +79,12 @@ export const KaraokeText: React.FC<{ phrase: string; highlight?: string }> = ({ 
             whiteSpace: "nowrap",
           }}
         >
-          {renderLine(line, li)}
+          {line.map((w, wi) => (
+            <span key={wi} style={{ color: w.startFrame <= frame ? "#ffd94a" : "#ffffff" }}>
+              {w.word}
+              {wi < line.length - 1 ? " " : ""}
+            </span>
+          ))}
         </div>
       ))}
     </div>
