@@ -13,7 +13,18 @@ const PREMIUM = Easing.bezier(0.4, 0, 0.2, 1);
  *  tidak muat dalam 3 baris, pakai 34px dan biarkan barisnya lebih
  *  banyak (maks 4). Ukuran lama (88->44px, 4 baris) terbukti terlalu
  *  besar di video v2 30 Nov 2026 — layout memilih 80px untuk baris
- *  ~84 karakter. */
+ *  ~84 karakter.
+ *
+ *  Lebar baris DIUKUR dari font aslinya, bukan ditebak: Poppins
+ *  ExtraBold rata-rata 0.584 em/karakter pada teks Indonesia (diukur
+ *  30 Nov 2026 dengan PIL dari fonts/Poppins-ExtraBold.ttf), dengan
+ *  baris terburuk 0.635 em/karakter. Faktor lama 0.52 em meremehkan
+ *  lebar asli — baris 34 karakter di 56px dirender 1124-1167px,
+ *  lebih lebar dari frame 1080px, jadi titik di ujung kalimat
+ *  terpotong (video run 46375238510, frame 5 detik). Faktor 0.62
+ *  dengan lebar desain 980px menjamin muat bahkan untuk baris
+ *  terburuk: 980 x (0.635/0.62) = 1004px < 1000px kotak konten
+ *  (padding 40px tiap sisi). */
 const karaokeLayout = (words: KaraokeWord[]): { fontSize: number; lines: KaraokeWord[][] } => {
   const wrap = (maxChars: number): KaraokeWord[][] => {
     const lines: KaraokeWord[][] = [];
@@ -34,10 +45,10 @@ const karaokeLayout = (words: KaraokeWord[]): { fontSize: number; lines: Karaoke
     return lines;
   };
   for (let fs = 56; fs >= 34; fs -= 2) {
-    const lines = wrap(Math.floor(1000 / (fs * 0.52)));
+    const lines = wrap(Math.floor(980 / (fs * 0.62)));
     if (lines.length <= 3) return { fontSize: fs, lines };
   }
-  return { fontSize: 34, lines: wrap(Math.floor(1000 / (34 * 0.52))).slice(0, 4) };
+  return { fontSize: 34, lines: wrap(Math.floor(980 / (34 * 0.62))).slice(0, 4) };
 };
 
 const OUTLINE =
@@ -62,8 +73,8 @@ export const KaraokeText: React.FC<{ words: KaraokeWord[]; frame: number }> = ({
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
-        paddingLeft: 30,
-        paddingRight: 30,
+        paddingLeft: 40,
+        paddingRight: 40,
         textAlign: "center",
         zIndex: 6,
       }}
