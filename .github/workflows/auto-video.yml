@@ -1,0 +1,288 @@
+name: Auto video (brief -> AI spec -> VO -> render -> SAS)
+
+# Fully automated Remotion video pipeline, modelled on ululnuta72/bm:
+#   brief -> AI writes a JSON spec (generate_spec.py, OpenAI-compatible API)
+#        -> edge-tts voiceover + measured timing (generate_vo.py)
+#        -> parallel render farm (120-frame chunks, like render-v33)
+#        -> concat + mux -> GitHub Release -> post to SAS.
+# The AI never writes React code: it only fills the fixed template
+# vocabulary (scenes, characters, camera) in src/videos/auto/.
+# The schedule below is COMMENTED OUT on purpose: uncomment it only
+# once the niche and the scheduled brief in config/scheduled-auto.json
+# are set, otherwise placeholder videos would be posted automatically.
+# NOTE: gh needs GH_TOKEN passed explicitly; without it the publish
+# step fails with 'To use GitHub CLI in a script, see gh help environment'.
+# The publish job also needs permissions: contents: write AND a checkout
+# step, otherwise it fails with 403 / not a git repository.
+
+on:
+  workflow_dispatch:
+    inputs:
+      brief:
+        description: Video topic/brief (1-1200 characters)
+        required: true
+        type: string
+      language:
+        description: Narration language
+        required: false
+        default: id
+        type: choice
+        options: [id]
+      target_duration_seconds:
+        description: Approximate rendered video duration in seconds (15-120)
+        required: false
+        default: 60
+        type: number
+      niche:
+        description: Audience/niche label (max 28 characters)
+        required: false
+        default: AUTO
+        type: string
+      voice:
+        description: edge-tts voice for the narration
+        required: false
+        default: id-ID-ArdiNeural
+        type: choice
+        options: [id-ID-ArdiNeural, id-ID-GadisNeural]
+      publish:
+        description: Post the finished video to Social AI Scheduler
+        required: false
+        default: false
+        type: boolean
+  # schedule:
+  #   - cron: '7 0,12 * * *'
+  #     timezone: Asia/Jakarta
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      matrix: ${{ steps.vo.outputs.matrix }}
+      total_frames: ${{ steps.vo.outputs.total_frames }}
+      release_tag: ${{ steps.vo.outputs.release_tag }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check model API secret
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: test -n "$OPENAI_API_KEY" || { echo "::error::Add OPENAI_API_KEY to repository Actions secrets; it is used to turn the brief into a video spec."; exit 1; }
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install voiceover tools
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg jq
+          python -m pip install edge-tts
+
+      - name: Generate spec from brief
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_BASE_URL: ${{ vars.OPENAI_BASE_URL || 'https://ollama.com/v1' }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL || 'gemma4:cloud' }}
+          BRIEF: ${{ inputs.brief }}
+          LANGUAGE: ${{ inputs.language }}
+          TARGET_DURATION_SECONDS: ${{ inputs.target_duration_seconds }}
+          NICHE: ${{ inputs.niche }}
+          VOICE: ${{ inputs.voice }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            python scripts/generate_spec.py --config config/scheduled-auto.json --output spec.json
+          else
+            if [ -z "$BRIEF" ]; then echo "::error::Enter a brief."; exit 1; fi
+            python scripts/generate_spec.py --brief "$BRIEF" --language "$LANGUAGE" --target-duration-seconds "$TARGET_DURATION_SECONDS" --niche "$NICHE" --voice "$VOICE" --output spec.json
+          fi
+
+      - name: Generate voiceover + timing (retry with revised dialogue if duration is off)
+        id: vo
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_BASE_URL: ${{ vars.OPENAI_BASE_URL || 'https://ollama.com/v1' }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL || 'gemma4:cloud' }}
+          TARGET_DURATION_SECONDS: ${{ inputs.target_duration_seconds }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            TARGET=$(python -c 'import json; print(json.load(open("config/scheduled-auto.json"))["target_duration_seconds"])')
+          else
+            TARGET="$TARGET_DURATION_SECONDS"
+          fi
+          for attempt in 1 2; do
+            python scripts/generate_vo.py --spec spec.json --out auto-out
+            ACTUAL=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 auto-out/vo.mp3)
+            echo "Attempt $attempt: rendered ${ACTUAL}s for a ${TARGET}s target."
+            if python -c 'import sys; t, a = map(float, sys.argv[1:]); sys.exit(0 if abs(a - t) <= max(3, t * 0.10) else 1)' "$TARGET" "$ACTUAL"; then
+              break
+            fi
+            if [ "$attempt" -eq 2 ]; then
+              echo "::warning::Rendered ${ACTUAL}s for a ${TARGET}s target; keeping the closest render."
+              break
+            fi
+            python scripts/generate_spec.py --revise-job spec.json --actual-duration-seconds "$ACTUAL" || echo "::warning::Dialogue revision failed; keeping the current spec."
+          done
+          echo "matrix=$(jq -c . auto-out/matrix.json)" >> "$GITHUB_OUTPUT"
+          echo "total_frames=$(jq '.include[-1].end + 1' auto-out/matrix.json)" >> "$GITHUB_OUTPUT"
+          echo "release_tag=auto-${{ github.run_id }}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload plan artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: auto-plan
+          path: |
+            spec.json
+            auto-out/
+          retention-days: 7
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download plan artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: auto-plan
+          path: plan
+
+      - name: Install timed spec
+        run: cp plan/auto-out/spec-timed.ts src/videos/auto/spec.ts
+
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Poppins fonts (karaoke text uses Poppins ExtraBold)
+        run: |
+          mkdir -p ~/.fonts
+          cp fonts/*.ttf ~/.fonts/
+          fc-cache -f
+          fc-list | grep -i poppins
+
+      - name: Install ffmpeg (needed for the ffprobe verification step)
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Ensure Chrome Headless Shell
+        run: npx remotion browser ensure
+
+      - name: Render frames ${{ matrix.start }}-${{ matrix.end }}
+        run: >
+          npx remotion render AutoVideo
+          auto-chunk-${{ matrix.job }}.mp4
+          --frames=${{ matrix.start }}-${{ matrix.end }}
+          --concurrency=1
+          --timeout=300000
+
+      - name: Verify chunk (must be exactly ${{ matrix.frames }} frames, 1080x1920)
+        run: |
+          FRAMES=$(ffprobe -v error -count_frames -select_streams v:0 \
+            -show_entries stream=nb_read_frames -of csv=p=0 \
+            auto-chunk-${{ matrix.job }}.mp4)
+          echo "frames=$FRAMES"
+          test "$FRAMES" = "${{ matrix.frames }}"
+          ffprobe -v error -select_streams v:0 \
+            -show_entries stream=width,height -of csv=p=0 \
+            auto-chunk-${{ matrix.job }}.mp4
+
+      - name: Upload chunk artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: auto-chunk-${{ matrix.job }}
+          path: auto-chunk-${{ matrix.job }}.mp4
+          retention-days: 7
+
+  publish:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download all chunk artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: auto-chunk-*
+          path: chunks
+          merge-multiple: true
+
+      - name: Download plan artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: auto-plan
+          path: plan
+
+      - name: Concatenate chunks and mux voiceover
+        run: |
+          ls -l chunks/
+          for f in $(ls chunks/auto-chunk-*.mp4 | sort -V); do echo "file '$f'" >> concat.txt; done
+          cat concat.txt
+          ffmpeg -y -v error -f concat -safe 0 -i concat.txt -c copy auto-video-only.mp4
+          ffmpeg -y -v error -i auto-video-only.mp4 -i plan/auto-out/vo.mp3 -map 0:v -map 1:a -c:v copy -c:a aac -shortest auto-final.mp4
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 auto-final.mp4
+
+      - name: Publish final video to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${{ needs.plan.outputs.release_tag }}" --title "AutoVideo ${{ needs.plan.outputs.release_tag }}" --notes "Automated AutoVideo render: $(cat plan/auto-out/title.txt)" || true
+          gh release upload "${{ needs.plan.outputs.release_tag }}" auto-final.mp4 --clobber
+
+      - name: Upload final video artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: auto-final
+          path: auto-final.mp4
+          retention-days: 7
+
+      - name: Check Social AI Scheduler settings
+        if: ${{ github.event_name == 'schedule' || inputs.publish == true }}
+        env:
+          SCHEDULER_API_BASE_URL: ${{ secrets.SCHEDULER_API_BASE_URL }}
+          SCHEDULER_API_KEY: ${{ secrets.SCHEDULER_API_KEY }}
+          SCHEDULER_PLATFORM: ${{ secrets.SCHEDULER_PLATFORM }}
+          SCHEDULER_ACCOUNT_ID: ${{ secrets.SCHEDULER_ACCOUNT_ID }}
+        run: |
+          if ! [[ "$SCHEDULER_API_BASE_URL" =~ ^https:// ]] || ! [[ "$SCHEDULER_PLATFORM" =~ ^(FACEBOOK|INSTAGRAM|YOUTUBE)$ ]] || [ -z "$SCHEDULER_API_KEY" ] || [ -z "$SCHEDULER_ACCOUNT_ID" ]; then
+            echo "::error::Set SCHEDULER_API_BASE_URL, SCHEDULER_PLATFORM (FACEBOOK/INSTAGRAM/YOUTUBE), SCHEDULER_ACCOUNT_ID, and SCHEDULER_API_KEY as Actions secrets."
+            exit 1
+          fi
+
+      - name: Submit video to Social AI Scheduler
+        if: ${{ github.event_name == 'schedule' || inputs.publish == true }}
+        env:
+          SCHEDULER_API_BASE_URL: ${{ secrets.SCHEDULER_API_BASE_URL }}
+          SCHEDULER_API_KEY: ${{ secrets.SCHEDULER_API_KEY }}
+          SCHEDULER_PLATFORM: ${{ secrets.SCHEDULER_PLATFORM }}
+          SCHEDULER_ACCOUNT_ID: ${{ secrets.SCHEDULER_ACCOUNT_ID }}
+        run: |
+          SCHEDULER_API_BASE_URL="${SCHEDULER_API_BASE_URL%/}"
+          response=$(curl --fail-with-body --silent --show-error \
+            -H "X-API-Key: $SCHEDULER_API_KEY" \
+            -F "file=@auto-final.mp4;type=video/mp4" \
+            --form-string "accountId=$SCHEDULER_ACCOUNT_ID" \
+            --form-string "platform=$SCHEDULER_PLATFORM" \
+            --form-string "aiGenerated=true" \
+            -F "title=<plan/auto-out/title.txt" \
+            -F "caption=<plan/auto-out/caption.txt" \
+            -F "description=<plan/auto-out/caption.txt" \
+            "$SCHEDULER_API_BASE_URL/api/direct-post")
+          python -c 'import json,sys; r=json.loads(sys.argv[1]); p=r.get("post",{}); assert p.get("id") and p.get("status")=="QUEUED", "Scheduler API did not return a queued post"; print("Queued in Social AI Scheduler:", p["id"], p["status"])' "$response"
