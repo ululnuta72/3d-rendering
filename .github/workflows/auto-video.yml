@@ -230,6 +230,9 @@ jobs:
           name: auto-plan
           path: plan
 
+      - name: Install ffmpeg (needed to concatenate chunks and mux the voiceover)
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
       - name: Concatenate chunks and mux voiceover
         run: |
           ls -l chunks/
