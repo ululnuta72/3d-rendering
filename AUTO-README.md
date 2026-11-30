@@ -64,9 +64,11 @@ Never put any of these in a file or in chat — secrets only.
 ## Voiceover: edge-tts (free default) or ElevenLabs
 
 Default engine is **edge-tts** (free, no key needed). The narration
-is sent as SSML, not plain text: prosody rate −4% plus a 350ms break
-after every sentence end, so it sounds less flat and robotic than
-the plain-text voice in the first test video. Word timings come from
+is sent as plain text with prosody rate −4% (slightly slower, so it
+sounds less flat and robotic than the plain-text voice in the first
+test video). Hand-built SSML must never be passed to edge-tts — the
+library escapes it and reads the markup aloud as narration (that
+bug cost a whole test run). Word timings come from
 edge-tts WordBoundary events, so the karaoke highlights each word
 exactly when it is spoken. Edge-tts only has two Indonesian voices
 (id-ID-ArdiNeural, id-ID-GadisNeural) — there is no better free
@@ -89,6 +91,87 @@ selected — the voice comes from `ELEVENLABS_VOICE_ID` instead. The
 model used is `eleven_multilingual_v2`. Usage is billed by
 ElevenLabs; the workflow fails loudly with a clear message if the
 key or the voice ID is missing.
+
+## DynamicVideo — AI images per shot
+
+Same automation as AutoVideo, but every shot's visual is an
+AI-generated image instead of the fixed template library — so any
+story can be told, not only the ones the template has assets for.
+
+## How a dynamic run works
+
+1. **Spec** (`spec` job): `scripts/generate_dynamic_spec.py` asks
+   the chat API to turn the brief into a JSON spec: narration lines
+   plus one shot per line, where each shot carries an `imagePrompt`
+   (a complete visual description: setting, action, mood, framing,
+   in English) and a `camera` (zoom-in / zoom-out / pan-left /
+   pan-right / static). The spec also has ONE `character` field: a
+   one-paragraph protagonist description, written once and repeated
+   verbatim in every image prompt.
+2. **Voiceover + images, in parallel** (`voiceover` and `images`
+   jobs, both need only `spec`): the voiceover job runs
+   `scripts/generate_vo.py` exactly like AutoVideo (same VO engines,
+   same word-boundary karaoke timings), passing
+   `--type-header-file src/videos/dynamic/types.ts` so the timed
+   spec is typed for the dynamic pipeline. The images job runs
+   `scripts/generate_images.py`, which downloads one image per shot
+   from Pollinations.ai and writes `images.json` (shot, file,
+   prompt, seed).
+3. **Render** (`render` job): the timed spec replaces
+   `src/videos/dynamic/spec.ts` and the shot images are copied to
+   `public/dynamic/`, then the render farm renders 120-frame chunks
+   of the `DynamicVideo` composition — one generated image per shot,
+   full-screen, with a Ken Burns camera move — and verifies each
+   chunk with ffprobe.
+4. **Publish** (`publish` job): same as AutoVideo — chunks are
+   concatenated, the voiceover is muxed in, the final
+   `dynamic-final.mp4` is uploaded to a GitHub Release
+   (`dynamic-<run_id>`) and as an artifact, and posted to SAS when
+   scheduled or `publish` is checked.
+
+The plan stage is parallel on purpose: voiceover and images do not
+depend on each other, so they run at the same time and the run is
+faster. Image generation itself stays sequential inside the `images`
+job — Pollinations' anonymous tier allows 1 request per 15 seconds,
+so the script sleeps 16s between requests (about 3 minutes for 10
+images). Do NOT parallelize the image requests.
+
+## Images: Pollinations.ai (free, no key)
+
+- No API key, no signup. Endpoint:
+  `GET https://image.pollinations.ai/prompt/{prompt}?width=1080&height=1920&model=flux&seed={seed}&private=true`.
+- Anonymous tier: 1 request per 15 seconds (the script sleeps 16s).
+  `private=true` keeps images out of Pollinations' public feed;
+  anonymous-tier images may still carry a small Pollinations logo.
+- A fixed style suffix is appended to every prompt (rich-color
+  cartoon illustration, bold outlines, vibrant colors, vertical
+  9:16, no text, no watermark), keeping the look close to the
+  AutoVideo template.
+- Each image is validated as a real JPEG (magic bytes + size) and
+  retried up to 3 times; the job fails loudly if any image cannot
+  be produced — no placeholder images.
+
+## Character consistency — the honest caveat
+
+Per-shot generation has no memory: the same protagonist will look
+slightly different from shot to shot (face, outfit details drift).
+The `character` field — the same description repeated verbatim in
+every prompt — is the only mitigation this pipeline has, and it
+reduces the drift but does not eliminate it. If a video needs a
+perfectly consistent character, use the AutoVideo template instead.
+
+## Run it manually / enable the schedule
+
+Actions tab → "Dynamic video (brief -> AI spec -> VO -> AI images
+-> render -> SAS)" → Run workflow. Same inputs as AutoVideo
+(brief, language id, 60 seconds, niche DYNAMIC, voice
+id-ID-ArdiNeural, voice engine edge-tts). Leave `publish`
+unchecked to render without posting.
+
+To schedule it: pick the niche, replace the placeholder brief in
+`config/scheduled-dynamic.json`, and uncomment the `schedule:`
+block at the top of `.github/workflows/dynamic-video.yml`. The
+AutoVideo pipeline is untouched by all of this.
 
 ## Enable the schedule
 
@@ -115,10 +198,29 @@ key or the voice ID is missing.
 - `scripts/generate_spec.py` — brief → spec (adapted from bm's
   `generate_job.py`: same ask_model, schema validation, CTA append,
   revise-for-duration).
-- `scripts/generate_vo.py` — spec → voiceover (edge-tts SSML +
-  WordBoundary karaoke timings, or ElevenLabs) + timed spec +
-  render matrix + SAS title/caption.
+- `scripts/generate_vo.py` — spec → voiceover (edge-tts plain text
+  + rate −4% + WordBoundary karaoke timings, or ElevenLabs) + timed
+  spec + render matrix + SAS title/caption. Accepts
+  `--type-header-file` / `--timed-spec-type` so the DynamicVideo
+  pipeline can reuse it with its own types.
 - `config/scheduled-auto.json` — placeholder scheduled config.
+- `src/videos/dynamic/` — the dynamic pipeline: `DynamicVideo.tsx`
+  (composition: one AI image per shot + Ken Burns camera + karaoke),
+  `types.ts` (the types, single source of truth), `spec.ts` (sample
+  spec; the images are `staticFile("dynamic/shot-NN.jpg")` and do
+  not exist locally).
+- `scripts/dynamic.schema.json` — JSON Schema for the AI-written
+  dynamic spec.
+- `scripts/generate_dynamic_spec.py` — brief → dynamic spec
+  (narration + imagePrompt per shot + one `character` description).
+- `scripts/generate_images.py` — spec → one Pollinations image per
+  shot (16s between requests, JPEG validation, manifest
+  `images.json`).
+- `.github/workflows/dynamic-video.yml` — the dynamic workflow:
+  `spec` → `voiceover` + `images` in parallel → render →
+  publish + SAS.
+- `config/scheduled-dynamic.json` — placeholder scheduled config
+  for the dynamic pipeline.
 
 ## Known limits
 
@@ -132,6 +234,12 @@ key or the voice ID is missing.
   compile-tested locally (the repo content cannot be executed here),
   so expect a fix cycle — check the plan job's spec.json and the
   render logs first if a run fails.
-- Total video length is capped at 120 seconds (the AutoVideo
-  composition is registered with 3600 frames); `generate_vo.py`
-  fails loudly if the VO runs longer.
+- Total video length is capped at 120 seconds (the AutoVideo and
+  DynamicVideo compositions are registered with 3600 frames);
+  `generate_vo.py` fails loudly if the VO runs longer.
+- DynamicVideo: the protagonist's face/outfit drifts between shots
+  (see the character-consistency caveat above); image generation is
+  the slowest step (~16s per shot, so a 60s video spends ~3 minutes
+  on images); Pollinations is a free third-party service — its
+  availability, rate limits, and logo policy may change, and the
+  images step fails loudly if it cannot deliver.

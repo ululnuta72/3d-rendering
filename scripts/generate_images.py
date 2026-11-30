@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""Generate one AI image per shot for a DynamicVideo spec.
+
+Image provider: Pollinations.ai — free, no API key, no signup.
+GET https://image.pollinations.ai/prompt/{urlencoded-prompt}
+    ?width=1080&height=1920&model=flux&seed={seed}&private=true
+
+Anonymous tier rate limit: 1 request per 15 seconds, so this script
+sleeps 16s between requests (about 3 minutes for 10 images). The
+`private=true` flag keeps generated images out of the public feed;
+anonymous-tier images may still carry a small Pollinations logo.
+
+Each shot's final prompt is: imagePrompt + ", " + character + ", " +
+STYLE_SUFFIX. The character description is repeated verbatim in
+every prompt — the only character-consistency lever this pipeline
+has; faces and outfits will still drift between shots, which is
+inherent to per-shot generation.
+
+Uses only the Python standard library (urllib). Fails loudly if any
+image cannot be produced after retries — no placeholder images.
+"""
+
+import argparse
+import json
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+BASE_URL = "https://image.pollinations.ai/prompt"
+WIDTH = 1080
+HEIGHT = 1920
+MODEL = "flux"
+RATE_LIMIT_SECONDS = 16
+MAX_ATTEMPTS = 3
+MIN_JPEG_BYTES = 10_000
+
+# Fixed style suffix appended to every prompt, keeping the look close
+# to the AutoVideo template the user already approved: rich-color
+# cartoon, bold outlines, vibrant colors, vertical framing, no text.
+STYLE_SUFFIX = (
+    "rich-color cartoon illustration, bold outlines, vibrant colors, "
+    "vertical 9:16 composition, no text, no watermark"
+)
+
+
+def build_url(prompt, seed):
+    query = urllib.parse.urlencode({
+        "width": WIDTH,
+        "height": HEIGHT,
+        "model": MODEL,
+        "seed": seed,
+        "private": "true",
+    })
+    return f"{BASE_URL}/{urllib.parse.quote(prompt, safe='')}?{query}"
+
+
+def download_image(url):
+    request = urllib.request.Request(url, headers={"User-Agent": "DynamicVideo/1.0"})
+    with urllib.request.urlopen(request, timeout=120) as response:
+        if response.status != 200:
+            raise RuntimeError(f"Pollinations returned HTTP {response.status}")
+        return response.read()
+
+
+def is_valid_jpeg(data):
+    return len(data) > MIN_JPEG_BYTES and data[:3] == b"\xff\xd8\xff"
+
+
+def fetch_shot(prompt, seed, out_path, first_request):
+    """Download one image with retries. Returns the byte count."""
+    url = build_url(prompt, seed)
+    last_error = None
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        if not first_request or attempt > 1:
+            # Anonymous tier: 1 request per 15 seconds. Sleep before
+            # every request except the very first one of the run.
+            time.sleep(RATE_LIMIT_SECONDS)
+        try:
+            data = download_image(url)
+        except Exception as error:
+            last_error = error
+            print(f"  attempt {attempt}/{MAX_ATTEMPTS} failed ({error})", file=sys.stderr)
+            continue
+        if not is_valid_jpeg(data):
+            last_error = RuntimeError(
+                f"downloaded data is not a valid JPEG ({len(data)} bytes)"
+            )
+            print(f"  attempt {attempt}/{MAX_ATTEMPTS} failed ({last_error})", file=sys.stderr)
+            continue
+        out_path.write_bytes(data)
+        return len(data)
+    raise SystemExit(f"::error::could not generate image after {MAX_ATTEMPTS} attempts: {last_error}")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--spec", type=Path, required=True, help="AI-written dynamic spec.json")
+    parser.add_argument("--out", type=Path, required=True, help="Output directory for shot-*.jpg + images.json")
+    args = parser.parse_args()
+
+    spec = json.loads(args.spec.read_text(encoding="utf-8"))
+    character = spec.get("character")
+    shots = spec.get("shots")
+    if not isinstance(character, str) or not character.strip():
+        raise SystemExit("spec has no character description")
+    if not isinstance(shots, list) or not shots:
+        raise SystemExit("spec has no shots")
+
+    out = args.out
+    out.mkdir(parents=True, exist_ok=True)
+
+    manifest = []
+    first_request = True
+    for i, shot in enumerate(shots):
+        image_prompt = shot.get("imagePrompt", "")
+        if not isinstance(image_prompt, str) or not image_prompt.strip():
+            raise SystemExit(f"shot {i} has no imagePrompt")
+        final_prompt = f"{image_prompt.strip()}, {character.strip()}, {STYLE_SUFFIX}"
+        seed = 1000 + i
+        out_path = out / f"shot-{i:02d}.jpg"
+        print(f"shot {i}: generating (seed {seed}) ...")
+        size = fetch_shot(final_prompt, seed, out_path, first_request)
+        first_request = False
+        print(f"shot {i}: {size} bytes -> {out_path.name}")
+        manifest.append({"shot": i, "file": out_path.name, "prompt": final_prompt, "seed": seed})
+
+    (out / "images.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    print(f"Generated {len(manifest)} images in {out}")
+
+
+if __name__ == "__main__":
+    main()
