@@ -347,6 +347,13 @@ jobs:
 
   publish:
     needs: [voiceover, render]
+    # Tanpa if: always(), job ini ikut ke-skip saat ada ancestor yang
+    # di-skip (spec/images di mode repo/full) — GitHub mengevaluasi
+    # kondisi default success() atas seluruh rantai needs, bukan hanya
+    # direct needs. Terbukti di run 46390956632: voiceover + 15 render
+    # sukses, publish tetap skipped dan tidak ada release. Pola yang
+    # sama seperti render job di atas.
+    if: ${{ always() && needs.voiceover.result == 'success' && needs.render.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
