@@ -15,6 +15,8 @@ the measured voiceover durations.
 import argparse
 import json
 import os
+import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -41,10 +43,14 @@ def parse_model_json(content):
     try:
         return json.loads(content)
     except json.JSONDecodeError as error:
-        raise RuntimeError(f"Chat API returned invalid JSON: {content[:300]!r}") from error
+        start = max(0, error.pos - 120)
+        snippet = content[start:error.pos + 120]
+        raise RuntimeError(
+            f"Chat API returned invalid JSON ({error.msg} at line {error.lineno} col {error.colno}): ...{snippet!r}..."
+        ) from error
 
 
-def ask_model(messages, output_schema, max_tokens):
+def ask_model(messages, output_schema, max_tokens, attempts=3):
     token = os.environ.get("OPENAI_API_KEY")
     if not token:
         raise ValueError("Set OPENAI_API_KEY in the environment")
@@ -65,18 +71,31 @@ def ask_model(messages, output_schema, max_tokens):
         headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
         method="POST",
     )
-    try:
-        with urllib.request.urlopen(request, timeout=180) as response:
-            try:
-                result = json.load(response)
-                content = result["choices"][0]["message"]["content"]
-            except (json.JSONDecodeError, KeyError, IndexError, TypeError) as error:
-                raise RuntimeError("Chat API returned an empty or malformed chat completion") from error
-            if not isinstance(content, str) or not content.strip():
-                raise RuntimeError("Chat API returned empty message content; check the provider/model response")
-            return parse_model_json(content)
-    except urllib.error.HTTPError as error:
-        raise RuntimeError(f"Chat API {error.code}: {error.read().decode()[:500]}") from error
+    last_error = None
+    for attempt in range(1, attempts + 1):
+        try:
+            with urllib.request.urlopen(request, timeout=180) as response:
+                try:
+                    result = json.load(response)
+                    content = result["choices"][0]["message"]["content"]
+                except (json.JSONDecodeError, KeyError, IndexError, TypeError) as error:
+                    raise RuntimeError("Chat API returned an empty or malformed chat completion") from error
+                if not isinstance(content, str) or not content.strip():
+                    raise RuntimeError("Chat API returned empty message content; check the provider/model response")
+                return parse_model_json(content)
+        except urllib.error.HTTPError as error:
+            raise RuntimeError(f"Chat API {error.code}: {error.read().decode()[:500]}") from error
+        except RuntimeError as error:
+            # Retry only malformed model JSON (the model sometimes emits a
+            # syntax slip even with response_format json_object); a fresh
+            # draw almost always parses. HTTP and other errors raise at once.
+            if "invalid JSON" not in str(error):
+                raise
+            last_error = error
+            print(f"ask_model attempt {attempt}/{attempts} got invalid JSON, retrying: {error}", file=sys.stderr)
+            if attempt < attempts:
+                time.sleep(5 * attempt)
+    raise last_error
 
 
 def schema():
@@ -228,7 +247,7 @@ def generate(brief, language, target_duration_seconds, niche, voice, output):
         "- Include a concise title (max 80 characters) and the niche label exactly as given.\n"
         "- Keep advice general on medical, financial, or legal topics and add a brief qualified-professional caveat when relevant.\n"
     )
-    raw = ask_model([{"role": "system", "content": system}, {"role": "user", "content": user}], schema(), min(6000, max(1400, word_target * 4)))
+    raw = ask_model([{"role": "system", "content": system}, {"role": "user", "content": user}], schema(), min(8000, max(2000, word_target * 5)))
     spec = check(raw)
     expected = {"language": language, "niche": niche, "voice": voice, "target_duration_seconds": target_duration_seconds}
     mismatches = {key: {"expected": value, "received": spec.get(key)}
@@ -265,7 +284,7 @@ def revise_for_duration(spec_path, actual_duration_seconds):
         revised = check(ask_model(
             [{"role": "system", "content": "Revise the existing video narration to fit its target duration. Return only schema-valid JSON."},
              {"role": "user", "content": prompt}],
-            schema(), min(6000, max(1400, desired_words * 4)),
+            schema(), min(8000, max(2000, desired_words * 5)),
         ))
     except Exception as error:
         print(f"Could not adjust narration; keeping the current spec: {error}")
