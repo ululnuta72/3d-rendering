@@ -3,12 +3,14 @@
 
 Image provider: Pollinations.ai — free, no API key, no signup.
 GET https://image.pollinations.ai/prompt/{urlencoded-prompt}
-    ?width=1080&height=1920&model=flux&seed={seed}&private=true
+    ?width=1080&height=1920&model=flux&seed={seed}
 
 Anonymous tier rate limit: 1 request per 15 seconds, so this script
-sleeps 16s between requests (about 3 minutes for 10 images). The
-`private=true` flag keeps generated images out of the public feed;
-anonymous-tier images may still carry a small Pollinations logo.
+sleeps 16s between requests (about 3 minutes for 10 images).
+Anonymous-tier images appear in the public Pollinations feed and may
+carry a small Pollinations logo. Do NOT pass private=true: it requires
+a registered account and returns HTTP 402 Payment Required for
+anonymous requests (proven 30 Nov 2026: flux+private=402, flux=200).
 
 Each shot's final prompt is: imagePrompt + ", " + character + ", " +
 STYLE_SUFFIX. The character description is repeated verbatim in
@@ -52,7 +54,6 @@ def build_url(prompt, seed):
         "height": HEIGHT,
         "model": MODEL,
         "seed": seed,
-        "private": "true",
     })
     return f"{BASE_URL}/{urllib.parse.quote(prompt, safe='')}?{query}"
 

@@ -139,10 +139,12 @@ images). Do NOT parallelize the image requests.
 ## Images: Pollinations.ai (free, no key)
 
 - No API key, no signup. Endpoint:
-  `GET https://image.pollinations.ai/prompt/{prompt}?width=1080&height=1920&model=flux&seed={seed}&private=true`.
+  `GET https://image.pollinations.ai/prompt/{prompt}?width=1080&height=1920&model=flux&seed={seed}`.
 - Anonymous tier: 1 request per 15 seconds (the script sleeps 16s).
-  `private=true` keeps images out of Pollinations' public feed;
-  anonymous-tier images may still carry a small Pollinations logo.
+  Do NOT pass `private=true`: it needs a registered account and
+  returns HTTP 402 for anonymous requests (proven 30 Nov 2026).
+  Anonymous-tier images appear in Pollinations' public feed and may
+  still carry a small Pollinations logo.
 - A fixed style suffix is appended to every prompt (rich-color
   cartoon illustration, bold outlines, vibrant colors, vertical
   9:16, no text, no watermark), keeping the look close to the

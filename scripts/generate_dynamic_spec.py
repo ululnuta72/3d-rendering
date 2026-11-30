@@ -166,19 +166,31 @@ def append_contextual_cta(spec):
         "Write one short, natural spoken call to action as the final line of this video. "
         "It must fit the topic, audience, language, tone, and preceding narration. "
         "Invite a relevant next action (such as follow for more or share an experience), without sounding generic or salesy. "
+        "Keep it to at most 120 characters — it is spoken as one narration line, and lines longer than 120 characters are rejected. "
         "Use Indonesian. Return only JSON with a single 'cta' string, no speaker labels.\n"
         f"Niche: {spec['niche']}\nLanguage: Indonesian\nTitle: {spec['title']}\nNarration:\n{dialogue}"
     )
-    result = ask_model(
-        [{"role": "system", "content": "Create a context-aware closing CTA for a short illustrated video. Return only the requested JSON."},
-         {"role": "user", "content": prompt}],
-        {"type": "object", "additionalProperties": False, "required": ["cta"],
-         "properties": {"cta": {"type": "string", "minLength": 1, "maxLength": 160}}},
-        300,
-    )
-    text = result.get("cta", "").strip() if isinstance(result, dict) else ""
-    if not text or len(text) > 160 or "\n" in text or "|" in text:
-        raise ValueError("Model returned an invalid CTA")
+    # The CTA is one narration line, so it must fit the same 120-char
+    # line limit check() enforces (a 160-char CTA schema caused the
+    # AutoVideo run 46373643953 to fail validation on 30 Nov 2026;
+    # the same latent bug lived here). Retry a few times on an
+    # invalid CTA instead of failing the whole run.
+    last_error = None
+    for attempt in range(1, 4):
+        result = ask_model(
+            [{"role": "system", "content": "Create a context-aware closing CTA for a short illustrated video. Return only the requested JSON."},
+             {"role": "user", "content": prompt}],
+            {"type": "object", "additionalProperties": False, "required": ["cta"],
+             "properties": {"cta": {"type": "string", "minLength": 1, "maxLength": 120}}},
+            300,
+        )
+        text = result.get("cta", "").strip() if isinstance(result, dict) else ""
+        if text and len(text) <= 120 and "\n" not in text and "|" not in text:
+            break
+        last_error = ValueError(f"Model returned an invalid CTA (attempt {attempt}/3): {text[:80]!r}")
+        print(f"CTA attempt {attempt}/3 invalid, retrying: {last_error}", file=sys.stderr)
+    else:
+        raise last_error
     last_shot = spec["shots"][-1]
     spec["lines"].append({"text": text})
     spec["shots"].append({
