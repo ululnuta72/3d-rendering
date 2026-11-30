@@ -69,712 +69,772 @@ export const SPEC: TimedLayeredSpec = {
   "language": "en",
   "lines": [
     {
-      "text": "You step into the lift, press seven, and the doors close behind you.",
+      "text": "You step into the lift,",
       "karaoke": [
         {
           "word": "You",
           "startFrame": 0,
-          "endFrame": 5
+          "endFrame": 6
         },
         {
           "word": "step",
-          "startFrame": 6,
-          "endFrame": 10
+          "startFrame": 7,
+          "endFrame": 13
         },
         {
           "word": "into",
-          "startFrame": 11,
-          "endFrame": 18
+          "startFrame": 14,
+          "endFrame": 20
         },
         {
           "word": "the",
-          "startFrame": 19,
-          "endFrame": 24
+          "startFrame": 21,
+          "endFrame": 25
         },
         {
           "word": "lift,",
-          "startFrame": 25,
-          "endFrame": 31
-        },
+          "startFrame": 26,
+          "endFrame": 33
+        }
+      ]
+    },
+    {
+      "text": "press seven,",
+      "karaoke": [
         {
           "word": "press",
-          "startFrame": 44,
-          "endFrame": 48
+          "startFrame": 49,
+          "endFrame": 63
         },
         {
           "word": "seven,",
-          "startFrame": 49,
-          "endFrame": 60
-        },
+          "startFrame": 64,
+          "endFrame": 78
+        }
+      ]
+    },
+    {
+      "text": "and the doors close behind you.",
+      "karaoke": [
         {
           "word": "and",
-          "startFrame": 71,
-          "endFrame": 76
+          "startFrame": 84,
+          "endFrame": 93
         },
         {
           "word": "the",
-          "startFrame": 77,
-          "endFrame": 79
+          "startFrame": 94,
+          "endFrame": 104
         },
         {
           "word": "doors",
-          "startFrame": 80,
-          "endFrame": 86
+          "startFrame": 105,
+          "endFrame": 115
         },
         {
           "word": "close",
-          "startFrame": 87,
-          "endFrame": 96
+          "startFrame": 116,
+          "endFrame": 125
         },
         {
           "word": "behind",
-          "startFrame": 97,
-          "endFrame": 108
+          "startFrame": 126,
+          "endFrame": 136
         },
         {
           "word": "you.",
-          "startFrame": 109,
-          "endFrame": 121
+          "startFrame": 137,
+          "endFrame": 146
         }
       ]
     },
     {
-      "text": "Day one. You press the help button and wait, calm as ever.",
+      "text": "Day one. You press the help button",
       "karaoke": [
         {
           "word": "Day",
-          "startFrame": 140,
-          "endFrame": 144
+          "startFrame": 156,
+          "endFrame": 159
         },
         {
           "word": "one.",
-          "startFrame": 145,
-          "endFrame": 151
+          "startFrame": 160,
+          "endFrame": 166
         },
         {
           "word": "You",
-          "startFrame": 166,
-          "endFrame": 169
+          "startFrame": 182,
+          "endFrame": 185
         },
         {
           "word": "press",
-          "startFrame": 170,
-          "endFrame": 175
+          "startFrame": 186,
+          "endFrame": 192
         },
         {
           "word": "the",
-          "startFrame": 176,
-          "endFrame": 181
+          "startFrame": 193,
+          "endFrame": 198
         },
         {
           "word": "help",
-          "startFrame": 182,
-          "endFrame": 184
-        },
-        {
-          "word": "button",
-          "startFrame": 185,
-          "endFrame": 195
-        },
-        {
-          "word": "and",
-          "startFrame": 196,
+          "startFrame": 199,
           "endFrame": 202
         },
         {
-          "word": "wait,",
+          "word": "button",
           "startFrame": 203,
-          "endFrame": 209
-        },
+          "endFrame": 212
+        }
+      ]
+    },
+    {
+      "text": "and wait, calm as ever.",
+      "karaoke": [
         {
-          "word": "calm",
-          "startFrame": 227,
-          "endFrame": 232
-        },
-        {
-          "word": "as",
-          "startFrame": 233,
+          "word": "and",
+          "startFrame": 235,
           "endFrame": 237
         },
         {
-          "word": "ever.",
+          "word": "wait,",
           "startFrame": 238,
           "endFrame": 244
+        },
+        {
+          "word": "calm",
+          "startFrame": 262,
+          "endFrame": 266
+        },
+        {
+          "word": "as",
+          "startFrame": 267,
+          "endFrame": 271
+        },
+        {
+          "word": "ever.",
+          "startFrame": 272,
+          "endFrame": 277
         }
       ]
     },
     {
-      "text": "Day two. No answer, so you start counting the ceiling lights, one by one.",
+      "text": "Day two. No answer.",
       "karaoke": [
         {
           "word": "Day",
-          "startFrame": 271,
-          "endFrame": 274
+          "startFrame": 301,
+          "endFrame": 303
         },
         {
           "word": "two.",
-          "startFrame": 275,
-          "endFrame": 281
+          "startFrame": 304,
+          "endFrame": 310
         },
         {
           "word": "No",
-          "startFrame": 297,
-          "endFrame": 302
-        },
-        {
-          "word": "answer,",
-          "startFrame": 303,
-          "endFrame": 312
-        },
-        {
-          "word": "so",
-          "startFrame": 326,
+          "startFrame": 325,
           "endFrame": 330
         },
         {
-          "word": "you",
+          "word": "answer.",
           "startFrame": 331,
-          "endFrame": 334
+          "endFrame": 340
+        }
+      ]
+    },
+    {
+      "text": "So you start counting the ceiling lights,",
+      "karaoke": [
+        {
+          "word": "So",
+          "startFrame": 363,
+          "endFrame": 367
         },
         {
-          "word": "start",
-          "startFrame": 335,
-          "endFrame": 339
-        },
-        {
-          "word": "counting",
-          "startFrame": 340,
-          "endFrame": 350
-        },
-        {
-          "word": "the",
-          "startFrame": 351,
-          "endFrame": 354
-        },
-        {
-          "word": "ceiling",
-          "startFrame": 355,
-          "endFrame": 361
-        },
-        {
-          "word": "lights,",
-          "startFrame": 362,
+          "word": "you",
+          "startFrame": 368,
           "endFrame": 370
         },
         {
+          "word": "start",
+          "startFrame": 371,
+          "endFrame": 376
+        },
+        {
+          "word": "counting",
+          "startFrame": 377,
+          "endFrame": 389
+        },
+        {
+          "word": "the",
+          "startFrame": 390,
+          "endFrame": 394
+        },
+        {
+          "word": "ceiling",
+          "startFrame": 395,
+          "endFrame": 403
+        },
+        {
+          "word": "lights,",
+          "startFrame": 404,
+          "endFrame": 413
+        }
+      ]
+    },
+    {
+      "text": "one by one.",
+      "karaoke": [
+        {
           "word": "one",
-          "startFrame": 383,
-          "endFrame": 388
+          "startFrame": 437,
+          "endFrame": 444
         },
         {
           "word": "by",
-          "startFrame": 389,
-          "endFrame": 393
+          "startFrame": 445,
+          "endFrame": 448
         },
         {
           "word": "one.",
-          "startFrame": 394,
-          "endFrame": 402
+          "startFrame": 449,
+          "endFrame": 457
         }
       ]
     },
     {
-      "text": "Day three. You talk to your own reflection in the mirror, and it waves back.",
+      "text": "Day three. You talk to your own reflection in the mirror,",
       "karaoke": [
         {
           "word": "Day",
-          "startFrame": 428,
-          "endFrame": 431
+          "startFrame": 479,
+          "endFrame": 483
         },
         {
           "word": "three.",
-          "startFrame": 432,
-          "endFrame": 439
+          "startFrame": 484,
+          "endFrame": 490
         },
         {
           "word": "You",
-          "startFrame": 455,
-          "endFrame": 459
+          "startFrame": 509,
+          "endFrame": 514
         },
         {
           "word": "talk",
-          "startFrame": 460,
-          "endFrame": 464
+          "startFrame": 515,
+          "endFrame": 519
         },
         {
           "word": "to",
-          "startFrame": 465,
-          "endFrame": 469
+          "startFrame": 520,
+          "endFrame": 524
         },
         {
           "word": "your",
-          "startFrame": 470,
-          "endFrame": 472
+          "startFrame": 525,
+          "endFrame": 526
         },
         {
           "word": "own",
-          "startFrame": 473,
-          "endFrame": 478
-        },
-        {
-          "word": "reflection",
-          "startFrame": 479,
-          "endFrame": 492
-        },
-        {
-          "word": "in",
-          "startFrame": 493,
-          "endFrame": 496
-        },
-        {
-          "word": "the",
-          "startFrame": 497,
-          "endFrame": 498
-        },
-        {
-          "word": "mirror,",
-          "startFrame": 499,
-          "endFrame": 505
-        },
-        {
-          "word": "and",
-          "startFrame": 520,
-          "endFrame": 522
-        },
-        {
-          "word": "it",
-          "startFrame": 523,
-          "endFrame": 525
-        },
-        {
-          "word": "waves",
-          "startFrame": 526,
+          "startFrame": 527,
           "endFrame": 532
         },
         {
-          "word": "back.",
+          "word": "reflection",
           "startFrame": 533,
-          "endFrame": 544
+          "endFrame": 546
+        },
+        {
+          "word": "in",
+          "startFrame": 547,
+          "endFrame": 551
+        },
+        {
+          "word": "the",
+          "startFrame": 552,
+          "endFrame": 553
+        },
+        {
+          "word": "mirror,",
+          "startFrame": 554,
+          "endFrame": 560
         }
       ]
     },
     {
-      "text": "Day four. You write rules on the board. Rule one: do not panic.",
+      "text": "and it waves back.",
+      "karaoke": [
+        {
+          "word": "and",
+          "startFrame": 578,
+          "endFrame": 586
+        },
+        {
+          "word": "it",
+          "startFrame": 587,
+          "endFrame": 589
+        },
+        {
+          "word": "waves",
+          "startFrame": 590,
+          "endFrame": 596
+        },
+        {
+          "word": "back.",
+          "startFrame": 597,
+          "endFrame": 606
+        }
+      ]
+    },
+    {
+      "text": "Day four. You write rules on the board.",
       "karaoke": [
         {
           "word": "Day",
-          "startFrame": 572,
-          "endFrame": 576
+          "startFrame": 630,
+          "endFrame": 636
         },
         {
           "word": "four.",
-          "startFrame": 577,
-          "endFrame": 583
+          "startFrame": 637,
+          "endFrame": 643
         },
         {
           "word": "You",
-          "startFrame": 599,
-          "endFrame": 603
+          "startFrame": 661,
+          "endFrame": 663
         },
         {
           "word": "write",
-          "startFrame": 604,
-          "endFrame": 607
+          "startFrame": 664,
+          "endFrame": 669
         },
         {
           "word": "rules",
-          "startFrame": 608,
-          "endFrame": 617
+          "startFrame": 670,
+          "endFrame": 679
         },
         {
           "word": "on",
-          "startFrame": 618,
-          "endFrame": 624
+          "startFrame": 680,
+          "endFrame": 689
         },
         {
           "word": "the",
-          "startFrame": 625,
-          "endFrame": 627
+          "startFrame": 690,
+          "endFrame": 691
         },
         {
           "word": "board.",
-          "startFrame": 628,
-          "endFrame": 633
-        },
+          "startFrame": 692,
+          "endFrame": 698
+        }
+      ]
+    },
+    {
+      "text": "Rule one: do not panic.",
+      "karaoke": [
         {
           "word": "Rule",
-          "startFrame": 654,
-          "endFrame": 657
+          "startFrame": 725,
+          "endFrame": 728
         },
         {
           "word": "one:",
-          "startFrame": 658,
-          "endFrame": 667
+          "startFrame": 729,
+          "endFrame": 739
         },
         {
           "word": "do",
-          "startFrame": 679,
-          "endFrame": 681
+          "startFrame": 754,
+          "endFrame": 758
         },
         {
           "word": "not",
-          "startFrame": 682,
-          "endFrame": 687
+          "startFrame": 759,
+          "endFrame": 766
         },
         {
           "word": "panic.",
-          "startFrame": 688,
-          "endFrame": 697
+          "startFrame": 767,
+          "endFrame": 778
         }
       ]
     },
     {
-      "text": "Day five. You guard your last sweet like it's treasure.",
+      "text": "Day five. You guard your last sweet",
       "karaoke": [
         {
           "word": "Day",
-          "startFrame": 727,
-          "endFrame": 737
+          "startFrame": 800,
+          "endFrame": 807
         },
         {
           "word": "five.",
-          "startFrame": 738,
-          "endFrame": 749
+          "startFrame": 808,
+          "endFrame": 816
         },
         {
           "word": "You",
-          "startFrame": 750,
-          "endFrame": 760
+          "startFrame": 834,
+          "endFrame": 840
         },
         {
           "word": "guard",
-          "startFrame": 761,
-          "endFrame": 771
+          "startFrame": 841,
+          "endFrame": 848
         },
         {
           "word": "your",
-          "startFrame": 772,
-          "endFrame": 783
+          "startFrame": 849,
+          "endFrame": 855
         },
         {
           "word": "last",
-          "startFrame": 784,
-          "endFrame": 794
-        },
-        {
-          "word": "sweet",
-          "startFrame": 795,
-          "endFrame": 805
-        },
-        {
-          "word": "like",
-          "startFrame": 806,
-          "endFrame": 817
-        },
-        {
-          "word": "it's",
-          "startFrame": 818,
-          "endFrame": 828
-        },
-        {
-          "word": "treasure.",
-          "startFrame": 829,
-          "endFrame": 840
-        }
-      ]
-    },
-    {
-      "text": "Day six. You hear a voice outside, and you shout until your throat is raw.",
-      "karaoke": [
-        {
-          "word": "Day",
-          "startFrame": 857,
+          "startFrame": 856,
           "endFrame": 864
         },
         {
-          "word": "six.",
-          "startFrame": 884,
-          "endFrame": 889
-        },
-        {
-          "word": "You",
-          "startFrame": 890,
-          "endFrame": 894
-        },
-        {
-          "word": "hear",
-          "startFrame": 895,
-          "endFrame": 898
-        },
-        {
-          "word": "a",
-          "startFrame": 899,
-          "endFrame": 903
-        },
-        {
-          "word": "voice",
-          "startFrame": 904,
-          "endFrame": 920
-        },
-        {
-          "word": "outside,",
-          "startFrame": 932,
-          "endFrame": 932
-        },
-        {
-          "word": "and",
-          "startFrame": 932,
-          "endFrame": 934
-        },
-        {
-          "word": "you",
-          "startFrame": 935,
-          "endFrame": 941
-        },
-        {
-          "word": "shout",
-          "startFrame": 942,
-          "endFrame": 951
-        },
-        {
-          "word": "until",
-          "startFrame": 952,
-          "endFrame": 955
-        },
-        {
-          "word": "your",
-          "startFrame": 956,
-          "endFrame": 964
-        },
-        {
-          "word": "throat",
-          "startFrame": 965,
-          "endFrame": 969
-        },
-        {
-          "word": "is",
-          "startFrame": 970,
-          "endFrame": 976
-        },
-        {
-          "word": "raw.",
-          "startFrame": 1001,
-          "endFrame": 1008
+          "word": "sweet",
+          "startFrame": 865,
+          "endFrame": 878
         }
       ]
     },
     {
-      "text": "Day seven. The doors finally open, and a guard is standing there, laughing.",
+      "text": "like it's treasure.",
+      "karaoke": [
+        {
+          "word": "like",
+          "startFrame": 900,
+          "endFrame": 906
+        },
+        {
+          "word": "it's",
+          "startFrame": 907,
+          "endFrame": 913
+        },
+        {
+          "word": "treasure.",
+          "startFrame": 914,
+          "endFrame": 923
+        }
+      ]
+    },
+    {
+      "text": "Day six. You hear a voice outside,",
       "karaoke": [
         {
           "word": "Day",
-          "startFrame": 1000,
-          "endFrame": 1012
+          "startFrame": 949,
+          "endFrame": 952
         },
         {
-          "word": "seven.",
-          "startFrame": 1013,
-          "endFrame": 1024
+          "word": "six.",
+          "startFrame": 953,
+          "endFrame": 963
         },
         {
-          "word": "The",
-          "startFrame": 1025,
-          "endFrame": 1037
+          "word": "You",
+          "startFrame": 977,
+          "endFrame": 982
         },
         {
-          "word": "doors",
-          "startFrame": 1038,
-          "endFrame": 1049
-        },
-        {
-          "word": "finally",
-          "startFrame": 1050,
-          "endFrame": 1062
-        },
-        {
-          "word": "open,",
-          "startFrame": 1063,
-          "endFrame": 1074
-        },
-        {
-          "word": "and",
-          "startFrame": 1075,
-          "endFrame": 1087
+          "word": "hear",
+          "startFrame": 983,
+          "endFrame": 986
         },
         {
           "word": "a",
-          "startFrame": 1088,
-          "endFrame": 1099
+          "startFrame": 987,
+          "endFrame": 990
         },
         {
-          "word": "guard",
-          "startFrame": 1100,
-          "endFrame": 1112
+          "word": "voice",
+          "startFrame": 991,
+          "endFrame": 996
+        },
+        {
+          "word": "outside,",
+          "startFrame": 997,
+          "endFrame": 1012
+        }
+      ]
+    },
+    {
+      "text": "and you shout until your throat is raw.",
+      "karaoke": [
+        {
+          "word": "and",
+          "startFrame": 1031,
+          "endFrame": 1037
+        },
+        {
+          "word": "you",
+          "startFrame": 1038,
+          "endFrame": 1040
+        },
+        {
+          "word": "shout",
+          "startFrame": 1041,
+          "endFrame": 1048
+        },
+        {
+          "word": "until",
+          "startFrame": 1049,
+          "endFrame": 1060
+        },
+        {
+          "word": "your",
+          "startFrame": 1061,
+          "endFrame": 1065
+        },
+        {
+          "word": "throat",
+          "startFrame": 1066,
+          "endFrame": 1074
         },
         {
           "word": "is",
-          "startFrame": 1113,
+          "startFrame": 1075,
+          "endFrame": 1079
+        },
+        {
+          "word": "raw.",
+          "startFrame": 1080,
+          "endFrame": 1086
+        }
+      ]
+    },
+    {
+      "text": "Day seven. The doors finally open,",
+      "karaoke": [
+        {
+          "word": "Day",
+          "startFrame": 1110,
+          "endFrame": 1113
+        },
+        {
+          "word": "seven.",
+          "startFrame": 1114,
           "endFrame": 1124
         },
         {
-          "word": "standing",
-          "startFrame": 1125,
-          "endFrame": 1137
-        },
-        {
-          "word": "there,",
+          "word": "The",
           "startFrame": 1138,
-          "endFrame": 1149
+          "endFrame": 1144
         },
         {
-          "word": "laughing.",
-          "startFrame": 1150,
-          "endFrame": 1161
+          "word": "doors",
+          "startFrame": 1145,
+          "endFrame": 1152
+        },
+        {
+          "word": "finally",
+          "startFrame": 1153,
+          "endFrame": 1167
+        },
+        {
+          "word": "open,",
+          "startFrame": 1168,
+          "endFrame": 1180
         }
       ]
     },
     {
-      "text": "Seven days? The guard laughs. The lift was only stuck for seven minutes.",
+      "text": "and a guard is standing there, laughing.",
       "karaoke": [
         {
-          "word": "Seven",
-          "startFrame": 1171,
-          "endFrame": 1182
-        },
-        {
-          "word": "days?",
-          "startFrame": 1183,
-          "endFrame": 1194
-        },
-        {
-          "word": "The",
-          "startFrame": 1195,
+          "word": "and",
+          "startFrame": 1203,
           "endFrame": 1205
         },
         {
-          "word": "guard",
+          "word": "a",
           "startFrame": 1206,
-          "endFrame": 1217
+          "endFrame": 1208
         },
         {
-          "word": "laughs.",
-          "startFrame": 1218,
-          "endFrame": 1229
+          "word": "guard",
+          "startFrame": 1209,
+          "endFrame": 1216
         },
         {
-          "word": "The",
-          "startFrame": 1230,
-          "endFrame": 1240
+          "word": "is",
+          "startFrame": 1217,
+          "endFrame": 1221
         },
         {
-          "word": "lift",
-          "startFrame": 1241,
-          "endFrame": 1252
+          "word": "standing",
+          "startFrame": 1222,
+          "endFrame": 1230
         },
         {
-          "word": "was",
-          "startFrame": 1253,
-          "endFrame": 1263
+          "word": "there,",
+          "startFrame": 1231,
+          "endFrame": 1239
         },
         {
-          "word": "only",
-          "startFrame": 1264,
-          "endFrame": 1275
-        },
-        {
-          "word": "stuck",
-          "startFrame": 1276,
-          "endFrame": 1287
-        },
-        {
-          "word": "for",
-          "startFrame": 1288,
-          "endFrame": 1298
-        },
-        {
-          "word": "seven",
-          "startFrame": 1299,
-          "endFrame": 1310
-        },
-        {
-          "word": "minutes.",
-          "startFrame": 1311,
-          "endFrame": 1322
+          "word": "laughing.",
+          "startFrame": 1255,
+          "endFrame": 1262
         }
       ]
     },
     {
-      "text": "Your beard was never real. Neither were the seven days. Only the panic was.",
+      "text": "Seven days? The guard laughs.",
       "karaoke": [
         {
-          "word": "Your",
-          "startFrame": 1331,
-          "endFrame": 1338
+          "word": "Seven",
+          "startFrame": 1288,
+          "endFrame": 1297
         },
         {
-          "word": "beard",
-          "startFrame": 1339,
-          "endFrame": 1345
+          "word": "days?",
+          "startFrame": 1298,
+          "endFrame": 1307
+        },
+        {
+          "word": "The",
+          "startFrame": 1326,
+          "endFrame": 1330
+        },
+        {
+          "word": "guard",
+          "startFrame": 1331,
+          "endFrame": 1337
+        },
+        {
+          "word": "laughs.",
+          "startFrame": 1338,
+          "endFrame": 1346
+        }
+      ]
+    },
+    {
+      "text": "The lift was only stuck for seven minutes.",
+      "karaoke": [
+        {
+          "word": "The",
+          "startFrame": 1372,
+          "endFrame": 1377
+        },
+        {
+          "word": "lift",
+          "startFrame": 1378,
+          "endFrame": 1383
         },
         {
           "word": "was",
-          "startFrame": 1346,
-          "endFrame": 1352
+          "startFrame": 1384,
+          "endFrame": 1387
         },
         {
-          "word": "never",
-          "startFrame": 1353,
-          "endFrame": 1357
-        },
-        {
-          "word": "real.",
-          "startFrame": 1358,
-          "endFrame": 1369
-        },
-        {
-          "word": "Neither",
-          "startFrame": 1387,
+          "word": "only",
+          "startFrame": 1388,
           "endFrame": 1393
         },
         {
-          "word": "were",
+          "word": "stuck",
           "startFrame": 1394,
-          "endFrame": 1399
-        },
-        {
-          "word": "the",
-          "startFrame": 1400,
           "endFrame": 1402
         },
         {
-          "word": "seven",
+          "word": "for",
           "startFrame": 1403,
-          "endFrame": 1409
+          "endFrame": 1408
         },
         {
-          "word": "days.",
-          "startFrame": 1410,
-          "endFrame": 1420
+          "word": "seven",
+          "startFrame": 1409,
+          "endFrame": 1416
         },
         {
-          "word": "Only",
-          "startFrame": 1439,
-          "endFrame": 1446
+          "word": "minutes.",
+          "startFrame": 1417,
+          "endFrame": 1425
+        }
+      ]
+    },
+    {
+      "text": "Your beard was never real. Neither were the seven days.",
+      "karaoke": [
+        {
+          "word": "Your",
+          "startFrame": 1449,
+          "endFrame": 1454
+        },
+        {
+          "word": "beard",
+          "startFrame": 1455,
+          "endFrame": 1461
+        },
+        {
+          "word": "was",
+          "startFrame": 1462,
+          "endFrame": 1467
+        },
+        {
+          "word": "never",
+          "startFrame": 1468,
+          "endFrame": 1473
+        },
+        {
+          "word": "real.",
+          "startFrame": 1474,
+          "endFrame": 1485
+        },
+        {
+          "word": "Neither",
+          "startFrame": 1502,
+          "endFrame": 1507
+        },
+        {
+          "word": "were",
+          "startFrame": 1508,
+          "endFrame": 1513
         },
         {
           "word": "the",
-          "startFrame": 1447,
-          "endFrame": 1451
+          "startFrame": 1514,
+          "endFrame": 1516
+        },
+        {
+          "word": "seven",
+          "startFrame": 1517,
+          "endFrame": 1524
+        },
+        {
+          "word": "days.",
+          "startFrame": 1525,
+          "endFrame": 1533
+        }
+      ]
+    },
+    {
+      "text": "Only the panic was.",
+      "karaoke": [
+        {
+          "word": "Only",
+          "startFrame": 1557,
+          "endFrame": 1568
+        },
+        {
+          "word": "the",
+          "startFrame": 1569,
+          "endFrame": 1579
         },
         {
           "word": "panic",
-          "startFrame": 1452,
-          "endFrame": 1460
+          "startFrame": 1580,
+          "endFrame": 1591
         },
         {
           "word": "was.",
-          "startFrame": 1461,
-          "endFrame": 1470
+          "startFrame": 1592,
+          "endFrame": 1603
         }
       ]
     },
@@ -783,48 +843,48 @@ export const SPEC: TimedLayeredSpec = {
       "karaoke": [
         {
           "word": "Follow",
-          "startFrame": 1499,
-          "endFrame": 1505
+          "startFrame": 1608,
+          "endFrame": 1615
         },
         {
           "word": "for",
-          "startFrame": 1506,
-          "endFrame": 1510
+          "startFrame": 1616,
+          "endFrame": 1623
         },
         {
           "word": "more",
-          "startFrame": 1511,
-          "endFrame": 1515
+          "startFrame": 1624,
+          "endFrame": 1632
         },
         {
           "word": "stories",
-          "startFrame": 1516,
-          "endFrame": 1527
+          "startFrame": 1633,
+          "endFrame": 1640
         },
         {
           "word": "that",
-          "startFrame": 1528,
-          "endFrame": 1533
+          "startFrame": 1641,
+          "endFrame": 1648
         },
         {
           "word": "mess",
-          "startFrame": 1534,
-          "endFrame": 1540
+          "startFrame": 1649,
+          "endFrame": 1656
         },
         {
           "word": "with",
-          "startFrame": 1541,
-          "endFrame": 1546
+          "startFrame": 1657,
+          "endFrame": 1664
         },
         {
           "word": "your",
-          "startFrame": 1547,
-          "endFrame": 1550
+          "startFrame": 1665,
+          "endFrame": 1672
         },
         {
           "word": "head.",
-          "startFrame": 1551,
-          "endFrame": 1557
+          "startFrame": 1673,
+          "endFrame": 1681
         }
       ]
     }
@@ -834,105 +894,213 @@ export const SPEC: TimedLayeredSpec = {
     {
       "bg": "bg-00.jpg",
       "bgMotion": "zoom-in",
-      "char": "char-00.png",
+      "char": "char-01.png",
       "charMotion": "static",
       "line": 0,
       "startFrame": 0,
-      "endFrame": 136
+      "endFrame": 48
     },
     {
-      "bg": "bg-00.jpg",
-      "bgMotion": "static",
-      "char": "char-01.png",
-      "charMotion": "bob",
+      "bg": "bg-05.jpg",
+      "bgMotion": "zoom-in",
+      "char": null,
+      "charMotion": "static",
       "line": 1,
-      "startFrame": 137,
-      "endFrame": 265
+      "startFrame": 49,
+      "endFrame": 83
     },
     {
       "bg": "bg-01.jpg",
       "bgMotion": "pan-left",
-      "char": "char-02.png",
+      "char": null,
       "charMotion": "static",
       "line": 2,
-      "startFrame": 266,
-      "endFrame": 423
+      "startFrame": 84,
+      "endFrame": 151
+    },
+    {
+      "bg": "bg-00.jpg",
+      "bgMotion": "zoom-in",
+      "char": "char-00.png",
+      "charMotion": "static",
+      "line": 3,
+      "startFrame": 152,
+      "endFrame": 229
+    },
+    {
+      "bg": "bg-00.jpg",
+      "bgMotion": "zoom-out",
+      "char": "char-01.png",
+      "charMotion": "bob",
+      "line": 4,
+      "startFrame": 230,
+      "endFrame": 295
+    },
+    {
+      "bg": "bg-01.jpg",
+      "bgMotion": "zoom-in",
+      "char": null,
+      "charMotion": "static",
+      "line": 5,
+      "startFrame": 296,
+      "endFrame": 359
+    },
+    {
+      "bg": "bg-00.jpg",
+      "bgMotion": "pan-left",
+      "char": "char-02.png",
+      "charMotion": "static",
+      "line": 6,
+      "startFrame": 360,
+      "endFrame": 434
+    },
+    {
+      "bg": "bg-06.jpg",
+      "bgMotion": "zoom-in",
+      "char": null,
+      "charMotion": "static",
+      "line": 7,
+      "startFrame": 435,
+      "endFrame": 474
     },
     {
       "bg": "bg-02.jpg",
       "bgMotion": "zoom-in",
       "char": "char-03.png",
       "charMotion": "bob",
-      "line": 3,
-      "startFrame": 424,
-      "endFrame": 568
+      "line": 8,
+      "startFrame": 475,
+      "endFrame": 578
+    },
+    {
+      "bg": "bg-02.jpg",
+      "bgMotion": "zoom-in",
+      "char": null,
+      "charMotion": "static",
+      "line": 9,
+      "startFrame": 579,
+      "endFrame": 627
     },
     {
       "bg": "bg-03.jpg",
-      "bgMotion": "static",
+      "bgMotion": "zoom-in",
       "char": "char-04.png",
       "charMotion": "static",
-      "line": 4,
-      "startFrame": 569,
-      "endFrame": 726
+      "line": 10,
+      "startFrame": 628,
+      "endFrame": 718
+    },
+    {
+      "bg": "bg-03.jpg",
+      "bgMotion": "zoom-in",
+      "char": null,
+      "charMotion": "static",
+      "line": 11,
+      "startFrame": 719,
+      "endFrame": 800
     },
     {
       "bg": "bg-00.jpg",
       "bgMotion": "zoom-in",
       "char": "char-05.png",
       "charMotion": "bob",
-      "line": 5,
-      "startFrame": 727,
-      "endFrame": 849
+      "line": 12,
+      "startFrame": 801,
+      "endFrame": 898
+    },
+    {
+      "bg": "bg-07.jpg",
+      "bgMotion": "zoom-in",
+      "char": null,
+      "charMotion": "static",
+      "line": 13,
+      "startFrame": 899,
+      "endFrame": 944
     },
     {
       "bg": "bg-01.jpg",
       "bgMotion": "pan-right",
       "char": "char-06.png",
       "charMotion": "bob",
-      "line": 6,
-      "startFrame": 850,
-      "endFrame": 999
+      "line": 14,
+      "startFrame": 945,
+      "endFrame": 1030
+    },
+    {
+      "bg": "bg-00.jpg",
+      "bgMotion": "zoom-in",
+      "char": "char-06.png",
+      "charMotion": "bob",
+      "line": 15,
+      "startFrame": 1031,
+      "endFrame": 1105
+    },
+    {
+      "bg": "bg-04.jpg",
+      "bgMotion": "zoom-in",
+      "char": null,
+      "charMotion": "static",
+      "line": 16,
+      "startFrame": 1106,
+      "endFrame": 1198
+    },
+    {
+      "bg": "bg-04.jpg",
+      "bgMotion": "zoom-in",
+      "char": "char-08.png",
+      "charMotion": "static",
+      "line": 17,
+      "startFrame": 1199,
+      "endFrame": 1283
+    },
+    {
+      "bg": "bg-04.jpg",
+      "bgMotion": "zoom-in",
+      "char": "char-10.png",
+      "charMotion": "static",
+      "line": 18,
+      "startFrame": 1284,
+      "endFrame": 1370
     },
     {
       "bg": "bg-04.jpg",
       "bgMotion": "zoom-in",
       "char": "char-07.png",
       "charMotion": "static",
-      "line": 7,
-      "startFrame": 1000,
-      "endFrame": 1170
-    },
-    {
-      "bg": "bg-04.jpg",
-      "bgMotion": "static",
-      "char": "char-08.png",
-      "charMotion": "static",
-      "line": 8,
-      "startFrame": 1171,
-      "endFrame": 1331
+      "line": 19,
+      "startFrame": 1371,
+      "endFrame": 1447
     },
     {
       "bg": "bg-00.jpg",
       "bgMotion": "zoom-out",
       "char": "char-09.png",
       "charMotion": "static",
-      "line": 9,
-      "startFrame": 1332,
-      "endFrame": 1496
+      "line": 20,
+      "startFrame": 1448,
+      "endFrame": 1556
+    },
+    {
+      "bg": "bg-00.jpg",
+      "bgMotion": "zoom-in",
+      "char": "char-09.png",
+      "charMotion": "static",
+      "line": 21,
+      "startFrame": 1557,
+      "endFrame": 1607
     },
     {
       "bg": "bg-00.jpg",
       "bgMotion": "zoom-out",
       "char": "char-00.png",
       "charMotion": "static",
-      "line": 10,
-      "startFrame": 1497,
-      "endFrame": 1571
+      "line": 22,
+      "startFrame": 1608,
+      "endFrame": 1681
     }
   ],
   "target_duration_seconds": 60,
   "title": "You're Trapped in a Lift for 7 Days",
   "voice": "avocado_v2:MAI_03",
-  "totalFrames": 1572
+  "totalFrames": 1682
 };
