@@ -12,10 +12,12 @@ before it); the last shot runs to the end of the audio. This is what
 keeps the cuts and karaoke in sync with the voice.
 
 Voiceover engines (--tts-engine):
-- edge-tts (default, free): the narration is sent as SSML — prosody
-  rate -4% plus a 350ms break after each sentence end, so it sounds
-  less flat than plain text. Word timings come from edge-tts
-  WordBoundary events, giving true word-by-word karaoke.
+- edge-tts (default, free): plain text is sent to Communicate with
+  rate -4% (slightly slower, sounds less flat). The library builds
+  the SSML envelope itself — hand-built SSML must NEVER be passed in,
+  because the library escapes it and the markup gets read aloud as
+  narration. Word timings come from edge-tts WordBoundary events,
+  giving true word-by-word karaoke.
 - elevenlabs (needs ELEVENLABS_API_KEY + ELEVENLABS_VOICE_ID): more
   natural voices, but a paid API. This endpoint gives no word
   timings, so karaoke falls back to an even split of the line's
@@ -30,20 +32,18 @@ import asyncio
 import json
 import math
 import os
-import re
 import subprocess
 import sys
 import time
 import urllib.error
 import urllib.request
-import xml.sax.saxutils
 from pathlib import Path
 
 FPS = 30
 CHUNK_FRAMES = 120
 GAP_SECONDS = 0.3
 MAX_TOTAL_FRAMES = 3600
-RATE = "+0%"
+RATE = "-4%"
 
 ELEVENLABS_MODEL = "eleven_multilingual_v2"
 ELEVENLABS_URL = "https://api.elevenlabs.io/v1/text-to-speech"
@@ -141,27 +141,15 @@ def ffprobe_duration(path):
     return float(out)
 
 
-def ssml_for_line(text, voice):
-    """SSML untuk satu baris narasi: prosodi sedikit lebih lambat (-4%)
-    supaya terdengar manusiawi, plus jeda 350ms setelah tiap akhir
-    kalimat. Teks di-escape dulu supaya & < > tidak merusak SSML.
-    Rate dikendalikan di dalam SSML, bukan lewat parameter Communicate
-    (yang diabaikan edge-tts untuk input SSML)."""
-    escaped = xml.sax.saxutils.escape(text)
-    with_breaks = re.sub(r"([.!?])([ \t]+|$)", r'\1<break time="350ms"/>\2', escaped)
-    return (
-        '<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="id-ID">'
-        f'<voice name="{voice}"><prosody rate="-4%" pitch="+0st">{with_breaks}</prosody></voice></speak>'
-    )
-
-
-async def _stream_edge_tts(ssml, voice, out_mp3):
+async def _stream_edge_tts(text, voice, out_mp3):
     """Stream satu baris dari edge-tts: tulis audio ke mp3 dan kumpulkan
-    WordBoundary (offset/durasi dalam tick 100ns -> detik). Tag SSML
-    tidak menghasilkan boundary, tapi jedanya ikut menggeser offset
-    kata berikutnya — jadi karaoke tetap sinkron dengan audio."""
+    WordBoundary (offset/durasi dalam tick 100ns -> detik). Teks HARUS
+    polos: Communicate meng-escape teks lalu membungkusnya sendiri ke
+    SSML (mkssml), jadi SSML buatan tangan akan DIBACAKAN sebagai teks
+    — di run 30 Nov 13:56 WIB itu membuat tiap baris jadi ~23 detik
+    dan total 7075 frame. Prosodi diatur lewat parameter rate di bawah."""
     import edge_tts
-    communicate = edge_tts.Communicate(ssml, voice, rate=RATE)
+    communicate = edge_tts.Communicate(text, voice, rate=RATE)
     boundaries = []
     with open(out_mp3, "wb") as f:
         async for chunk in communicate.stream():
@@ -177,11 +165,10 @@ async def _stream_edge_tts(ssml, voice, out_mp3):
 
 
 def synth_line_edge(text, voice, out_mp3):
-    ssml = ssml_for_line(text, voice)
     last = None
     for attempt in range(1, 6):  # Microsoft's endpoint sometimes answers 403 for a while; retry before failing
         try:
-            return asyncio.run(_stream_edge_tts(ssml, voice, out_mp3))
+            return asyncio.run(_stream_edge_tts(text, voice, out_mp3))
         except Exception as e:
             last = e
             print(f"edge-tts attempt {attempt}/5 failed ({e})", file=sys.stderr)
