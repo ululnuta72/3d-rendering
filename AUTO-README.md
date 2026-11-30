@@ -132,26 +132,44 @@ story can be told, not only the ones the template has assets for.
 The plan stage is parallel on purpose: voiceover and images do not
 depend on each other, so they run at the same time and the run is
 faster. Image generation itself stays sequential inside the `images`
-job — Pollinations' anonymous tier allows 1 request per 15 seconds,
-so the script sleeps 16s between requests (about 3 minutes for 10
-images). Do NOT parallelize the image requests.
+job — Pollinations' anonymous tier allows 1 request per 45 seconds
+per IP, so the script sleeps 46s between requests (about 8 minutes
+for 10 images) and retries 402/503 up to 5 times with a 60s wait.
+Do NOT parallelize the image requests.
+
+When Pollinations is too slow or saturated, use `assets_source:
+repo` instead: Muse writes the spec (`config/dynamic-spec.json`)
+and generates the images (`public/dynamic/shot-*.jpg`) and commits
+both to the repo, then the run is dispatched with `assets_source`
+set to `repo` — the spec and images jobs are skipped and render
+reads the images from the checkout. Muse-generated images have one
+big advantage over Pollinations: the first shot is used as a
+character reference for the rest, so the protagonist stays
+consistent across shots.
 
 ## Images: Pollinations.ai (free, no key)
 
 - No API key, no signup. Endpoint:
   `GET https://image.pollinations.ai/prompt/{prompt}?width=1080&height=1920&model=flux&seed={seed}`.
-- Anonymous tier: 1 request per 15 seconds (the script sleeps 16s).
-  Do NOT pass `private=true`: it needs a registered account and
-  returns HTTP 402 for anonymous requests (proven 30 Nov 2026).
-  Anonymous-tier images appear in Pollinations' public feed and may
-  still carry a small Pollinations logo.
+- Anonymous tier: 1 request per 45 seconds per IP (the script
+  sleeps 46s). A free API key (POLLINATIONS_API_KEY secret) raises
+  the 402 rate limit, but it does NOT fix HTTP 503 capacity errors
+  (proven 30 Nov 2026: run 46382720802 still hit 5x 503 with the
+  key set). If flux is saturated, try `model: turbo` — a different
+  model may run on a different capacity pool (proven 30 Nov 2026:
+  turbo generated all images in run 46385302363 despite several
+  503s, retried through). Do NOT pass `private=true`: it needs a
+  registered account and returns HTTP 402 for anonymous requests
+  (proven 30 Nov 2026). Anonymous-tier images appear in
+  Pollinations' public feed and may still carry a small
+  Pollinations logo.
 - A fixed style suffix is appended to every prompt (rich-color
   cartoon illustration, bold outlines, vibrant colors, vertical
   9:16, no text, no watermark), keeping the look close to the
   AutoVideo template.
 - Each image is validated as a real JPEG (magic bytes + size) and
-  retried up to 3 times; the job fails loudly if any image cannot
-  be produced — no placeholder images.
+  retried up to 5 times with a 60s wait; the job fails loudly if
+  any image cannot be produced — no placeholder images.
 
 ## Character consistency — the honest caveat
 

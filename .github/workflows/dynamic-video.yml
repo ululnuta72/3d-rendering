@@ -71,6 +71,12 @@ on:
         default: flux
         type: choice
         options: [flux, turbo]
+      assets_source:
+        description: Where the spec and images come from (auto = AI spec + Pollinations images in Actions; repo = use config/dynamic-spec.json + public/dynamic/shot-*.jpg committed to the repo, prepared by Muse)
+        required: false
+        default: auto
+        type: choice
+        options: [auto, repo]
       publish:
         description: Post the finished video to Social AI Scheduler
         required: false
@@ -92,6 +98,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Check model API secret
+        if: ${{ inputs.assets_source != 'repo' }}
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: test -n "$OPENAI_API_KEY" || { echo "::error::Add OPENAI_API_KEY to repository Actions secrets; it is used to turn the brief into a video spec."; exit 1; }
@@ -111,7 +118,10 @@ jobs:
           NICHE: ${{ inputs.niche }}
           VOICE: ${{ inputs.voice }}
         run: |
-          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+          if [ "${{ inputs.assets_source }}" = "repo" ]; then
+            cp config/dynamic-spec.json spec.json
+            python -c "import json, sys; sys.path.insert(0, 'scripts'); import generate_dynamic_spec as g; g.check(json.load(open('spec.json'))); print('repo spec valid')"
+          elif [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
             python scripts/generate_dynamic_spec.py --config config/scheduled-dynamic.json --output spec.json
           else
             if [ -z "$BRIEF" ]; then echo "::error::Enter a brief."; exit 1; fi
@@ -181,6 +191,8 @@ jobs:
 
   images:
     needs: spec
+    # Skipped when the images come from the repo (assets_source=repo).
+    if: ${{ inputs.assets_source != 'repo' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -221,6 +233,10 @@ jobs:
 
   render:
     needs: [voiceover, images]
+    # The images job is skipped when assets come from the repo, so
+    # this job must run anyway when voiceover succeeded: a skipped
+    # dependency would otherwise skip render too.
+    if: always() && needs.voiceover.result == 'success' && (needs.images.result == 'success' || needs.images.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -237,6 +253,7 @@ jobs:
           path: plan
 
       - name: Download images artifact
+        if: ${{ inputs.assets_source != 'repo' }}
         uses: actions/download-artifact@v4
         with:
           name: dynamic-images
@@ -244,10 +261,22 @@ jobs:
 
       - name: Install timed spec and AI images
         run: |
-          cp plan/auto-out/spec-timed.ts src/videos/dynamic/spec.ts
+          # Artifact layout gotcha (proven 30 Nov 2026, run 46385302363):
+          # upload-artifact with a single directory path (auto-out/,
+          # images/) stores the directory CONTENTS at the artifact
+          # root, so after download the files sit at plan/spec-timed.ts
+          # and img/shot-*.jpg — NOT plan/auto-out/... or
+          # img/images/.... AutoVideo keeps the nested path only
+          # because its plan job uploads two paths (spec.json +
+          # auto-out/), which preserves the directory name.
+          cp plan/spec-timed.ts src/videos/dynamic/spec.ts
           mkdir -p public/dynamic
-          cp img/images/shot-*.jpg public/dynamic/
-          ls -l public/dynamic/
+          if [ "${{ inputs.assets_source }}" = "repo" ]; then
+            ls -l public/dynamic/shot-*.jpg
+          else
+            cp img/shot-*.jpg public/dynamic/
+            ls -l public/dynamic/
+          fi
 
       - name: Setup Node 24
         uses: actions/setup-node@v4
@@ -329,14 +358,14 @@ jobs:
           for f in $(ls chunks/dynamic-chunk-*.mp4 | sort -V); do echo "file '$f'" >> concat.txt; done
           cat concat.txt
           ffmpeg -y -v error -f concat -safe 0 -i concat.txt -c copy dynamic-video-only.mp4
-          ffmpeg -y -v error -i dynamic-video-only.mp4 -i plan/auto-out/vo.mp3 -map 0:v -map 1:a -c:v copy -c:a aac -shortest dynamic-final.mp4
+          ffmpeg -y -v error -i dynamic-video-only.mp4 -i plan/vo.mp3 -map 0:v -map 1:a -c:v copy -c:a aac -shortest dynamic-final.mp4
           ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 dynamic-final.mp4
 
       - name: Publish final video to release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "${{ needs.voiceover.outputs.release_tag }}" --title "DynamicVideo ${{ needs.voiceover.outputs.release_tag }}" --notes "Automated DynamicVideo render: $(cat plan/auto-out/title.txt)" || true
+          gh release create "${{ needs.voiceover.outputs.release_tag }}" --title "DynamicVideo ${{ needs.voiceover.outputs.release_tag }}" --notes "Automated DynamicVideo render: $(cat plan/title.txt)" || true
           gh release upload "${{ needs.voiceover.outputs.release_tag }}" dynamic-final.mp4 --clobber
 
       - name: Upload final video artifact
@@ -374,8 +403,8 @@ jobs:
             --form-string "accountId=$SCHEDULER_ACCOUNT_ID" \
             --form-string "platform=$SCHEDULER_PLATFORM" \
             --form-string "aiGenerated=true" \
-            -F "title=<plan/auto-out/title.txt" \
-            -F "caption=<plan/auto-out/caption.txt" \
-            -F "description=<plan/auto-out/caption.txt" \
+            -F "title=<plan/title.txt" \
+            -F "caption=<plan/caption.txt" \
+            -F "description=<plan/caption.txt" \
             "$SCHEDULER_API_BASE_URL/api/direct-post")
           python -c 'import json,sys; r=json.loads(sys.argv[1]); p=r.get("post",{}); assert p.get("id") and p.get("status")=="QUEUED", "Scheduler API did not return a queued post"; print("Queued in Social AI Scheduler:", p["id"], p["status"])' "$response"
