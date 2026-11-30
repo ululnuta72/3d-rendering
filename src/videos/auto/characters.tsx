@@ -23,6 +23,7 @@ export type Palette = {
 const BOOT = "#3a2a1a";
 const TROUSER_DARK = "#1e1e22";
 const MOUTH_DARK = "#5a1e28";
+const BIKE_INK = "#241726"; // outline motor — sama seperti ink Character (pal.ink).
 
 export const PRESETS: Record<CharacterId, { palette: Palette; hairStyle: HairStyle }> = {
   host: {
