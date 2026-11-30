@@ -65,874 +65,824 @@ export type TimedLayeredSpec = {
 };
 
 export const SPEC: TimedLayeredSpec = {
-  "character": "Budi, a 40-year-old Indonesian ojek driver wearing a green helmet and green jacket, riding an old black motorbike, tired kind eyes, night-shift worker in Jakarta",
-  "language": "id",
+  "character": "Alex, a young man in his late 20s with short brown hair, wearing a grey hoodie and dark jeans, an ordinary guy in an ordinary apartment",
+  "language": "en",
   "lines": [
     {
-      "text": "Tengah malam, di gang gelap Jakarta, seorang tukang ojek menjemput penumpang terakhirnya.",
+      "text": "What if gravity just stopped — for ten seconds?",
       "karaoke": [
         {
-          "word": "Tengah",
+          "word": "What",
           "startFrame": 0,
-          "endFrame": 12
+          "endFrame": 6
         },
         {
-          "word": "malam,",
-          "startFrame": 13,
-          "endFrame": 25
+          "word": "if",
+          "startFrame": 7,
+          "endFrame": 10
         },
         {
-          "word": "di",
-          "startFrame": 26,
-          "endFrame": 38
+          "word": "gravity",
+          "startFrame": 11,
+          "endFrame": 20
         },
         {
-          "word": "gang",
-          "startFrame": 39,
-          "endFrame": 51
+          "word": "just",
+          "startFrame": 21,
+          "endFrame": 28
         },
         {
-          "word": "gelap",
-          "startFrame": 52,
-          "endFrame": 64
+          "word": "stopped",
+          "startFrame": 29,
+          "endFrame": 39
         },
         {
-          "word": "Jakarta,",
-          "startFrame": 65,
-          "endFrame": 77
+          "word": "—",
+          "startFrame": 40,
+          "endFrame": 60
         },
         {
-          "word": "seorang",
-          "startFrame": 78,
-          "endFrame": 91
+          "word": "for",
+          "startFrame": 61,
+          "endFrame": 69
         },
         {
-          "word": "tukang",
-          "startFrame": 92,
-          "endFrame": 104
+          "word": "ten",
+          "startFrame": 70,
+          "endFrame": 81
         },
         {
-          "word": "ojek",
-          "startFrame": 105,
-          "endFrame": 117
-        },
-        {
-          "word": "menjemput",
-          "startFrame": 118,
-          "endFrame": 130
-        },
-        {
-          "word": "penumpang",
-          "startFrame": 131,
-          "endFrame": 143
-        },
-        {
-          "word": "terakhirnya.",
-          "startFrame": 144,
-          "endFrame": 156
+          "word": "seconds?",
+          "startFrame": 107,
+          "endFrame": 115
         }
       ]
     },
     {
-      "text": "Penumpangnya seorang perempuan berbaju putih, berdiri diam di bawah lampu jalan yang redup.",
+      "text": "Right now, gravity is holding everything down. Your phone, your coffee, even you.",
       "karaoke": [
         {
-          "word": "Penumpangnya",
-          "startFrame": 170,
-          "endFrame": 189
+          "word": "Right",
+          "startFrame": 108,
+          "endFrame": 119
         },
         {
-          "word": "seorang",
-          "startFrame": 190,
-          "endFrame": 200
+          "word": "now,",
+          "startFrame": 120,
+          "endFrame": 132
         },
         {
-          "word": "perempuan",
-          "startFrame": 201,
-          "endFrame": 215
+          "word": "gravity",
+          "startFrame": 133,
+          "endFrame": 145
         },
         {
-          "word": "berbaju",
-          "startFrame": 216,
-          "endFrame": 231
+          "word": "is",
+          "startFrame": 146,
+          "endFrame": 158
         },
         {
-          "word": "putih,",
-          "startFrame": 232,
-          "endFrame": 244
+          "word": "holding",
+          "startFrame": 159,
+          "endFrame": 171
         },
         {
-          "word": "berdiri",
-          "startFrame": 256,
-          "endFrame": 265
+          "word": "everything",
+          "startFrame": 172,
+          "endFrame": 184
         },
         {
-          "word": "diam",
-          "startFrame": 266,
-          "endFrame": 279
+          "word": "down.",
+          "startFrame": 185,
+          "endFrame": 197
         },
         {
-          "word": "di",
-          "startFrame": 280,
-          "endFrame": 281
+          "word": "Your",
+          "startFrame": 198,
+          "endFrame": 209
         },
         {
-          "word": "bawah",
-          "startFrame": 282,
-          "endFrame": 289
+          "word": "phone,",
+          "startFrame": 210,
+          "endFrame": 222
         },
         {
-          "word": "lampu",
+          "word": "your",
+          "startFrame": 223,
+          "endFrame": 235
+        },
+        {
+          "word": "coffee,",
+          "startFrame": 236,
+          "endFrame": 248
+        },
+        {
+          "word": "even",
+          "startFrame": 249,
+          "endFrame": 261
+        },
+        {
+          "word": "you.",
+          "startFrame": 262,
+          "endFrame": 274
+        }
+      ]
+    },
+    {
+      "text": "But if it switched off, everything not tied down would start to float.",
+      "karaoke": [
+        {
+          "word": "But",
           "startFrame": 290,
-          "endFrame": 300
+          "endFrame": 292
         },
         {
-          "word": "jalan",
-          "startFrame": 301,
-          "endFrame": 308
+          "word": "if",
+          "startFrame": 293,
+          "endFrame": 294
         },
         {
-          "word": "yang",
-          "startFrame": 309,
-          "endFrame": 316
+          "word": "it",
+          "startFrame": 295,
+          "endFrame": 304
         },
         {
-          "word": "redup.",
-          "startFrame": 317,
-          "endFrame": 330
+          "word": "switched",
+          "startFrame": 305,
+          "endFrame": 314
+        },
+        {
+          "word": "off,",
+          "startFrame": 328,
+          "endFrame": 339
+        },
+        {
+          "word": "everything",
+          "startFrame": 340,
+          "endFrame": 347
+        },
+        {
+          "word": "not",
+          "startFrame": 348,
+          "endFrame": 355
+        },
+        {
+          "word": "tied",
+          "startFrame": 356,
+          "endFrame": 366
+        },
+        {
+          "word": "down",
+          "startFrame": 367,
+          "endFrame": 375
+        },
+        {
+          "word": "would",
+          "startFrame": 376,
+          "endFrame": 382
+        },
+        {
+          "word": "start",
+          "startFrame": 383,
+          "endFrame": 387
+        },
+        {
+          "word": "to",
+          "startFrame": 388,
+          "endFrame": 393
+        },
+        {
+          "word": "float.",
+          "startFrame": 416,
+          "endFrame": 425
         }
       ]
     },
     {
-      "text": "Tanpa banyak bicara, perempuan itu naik ke jok belakang, dan motor pun melaju menembus malam.",
+      "text": "Your coffee would hang in the air as a perfect, wobbling bubble.",
       "karaoke": [
         {
-          "word": "Tanpa",
-          "startFrame": 343,
-          "endFrame": 352
+          "word": "Your",
+          "startFrame": 426,
+          "endFrame": 433
         },
         {
-          "word": "banyak",
-          "startFrame": 353,
-          "endFrame": 363
+          "word": "coffee",
+          "startFrame": 434,
+          "endFrame": 440
         },
         {
-          "word": "bicara,",
-          "startFrame": 364,
-          "endFrame": 374
+          "word": "would",
+          "startFrame": 441,
+          "endFrame": 446
         },
         {
-          "word": "perempuan",
-          "startFrame": 375,
-          "endFrame": 385
+          "word": "hang",
+          "startFrame": 447,
+          "endFrame": 450
         },
         {
-          "word": "itu",
-          "startFrame": 386,
-          "endFrame": 395
+          "word": "in",
+          "startFrame": 451,
+          "endFrame": 453
         },
         {
-          "word": "naik",
-          "startFrame": 396,
-          "endFrame": 406
-        },
-        {
-          "word": "ke",
-          "startFrame": 407,
-          "endFrame": 417
-        },
-        {
-          "word": "jok",
-          "startFrame": 418,
-          "endFrame": 427
-        },
-        {
-          "word": "belakang,",
-          "startFrame": 428,
-          "endFrame": 438
-        },
-        {
-          "word": "dan",
-          "startFrame": 439,
-          "endFrame": 449
-        },
-        {
-          "word": "motor",
-          "startFrame": 450,
+          "word": "the",
+          "startFrame": 454,
           "endFrame": 459
         },
         {
-          "word": "pun",
+          "word": "air",
           "startFrame": 460,
-          "endFrame": 470
+          "endFrame": 465
         },
         {
-          "word": "melaju",
-          "startFrame": 471,
-          "endFrame": 481
+          "word": "as",
+          "startFrame": 466,
+          "endFrame": 467
         },
         {
-          "word": "menembus",
-          "startFrame": 482,
-          "endFrame": 492
+          "word": "a",
+          "startFrame": 468,
+          "endFrame": 480
         },
         {
-          "word": "malam.",
-          "startFrame": 493,
-          "endFrame": 502
+          "word": "perfect,",
+          "startFrame": 481,
+          "endFrame": 498
+        },
+        {
+          "word": "wobbling",
+          "startFrame": 499,
+          "endFrame": 508
+        },
+        {
+          "word": "bubble.",
+          "startFrame": 529,
+          "endFrame": 538
         }
       ]
     },
     {
-      "text": "Sepanjang jalan, Budi merasa jok belakangnya makin berat, seperti ada yang menekan bahunya.",
+      "text": "You would lift off your chair and drift slowly through the room.",
       "karaoke": [
         {
-          "word": "Sepanjang",
-          "startFrame": 514,
-          "endFrame": 529
+          "word": "You",
+          "startFrame": 539,
+          "endFrame": 541
         },
         {
-          "word": "jalan,",
-          "startFrame": 530,
-          "endFrame": 538
+          "word": "would",
+          "startFrame": 542,
+          "endFrame": 547
         },
         {
-          "word": "Budi",
-          "startFrame": 545,
-          "endFrame": 550
+          "word": "lift",
+          "startFrame": 548,
+          "endFrame": 554
         },
         {
-          "word": "merasa",
-          "startFrame": 551,
+          "word": "off",
+          "startFrame": 555,
           "endFrame": 559
         },
         {
-          "word": "jok",
+          "word": "your",
           "startFrame": 560,
-          "endFrame": 568
+          "endFrame": 567
         },
         {
-          "word": "belakangnya",
-          "startFrame": 569,
-          "endFrame": 582
+          "word": "chair",
+          "startFrame": 568,
+          "endFrame": 573
         },
         {
-          "word": "makin",
-          "startFrame": 583,
+          "word": "and",
+          "startFrame": 574,
+          "endFrame": 579
+        },
+        {
+          "word": "drift",
+          "startFrame": 580,
           "endFrame": 595
         },
         {
-          "word": "berat,",
+          "word": "slowly",
           "startFrame": 596,
+          "endFrame": 604
+        },
+        {
+          "word": "through",
+          "startFrame": 605,
           "endFrame": 607
         },
         {
-          "word": "seperti",
-          "startFrame": 613,
+          "word": "the",
+          "startFrame": 608,
           "endFrame": 616
         },
         {
-          "word": "ada",
-          "startFrame": 617,
-          "endFrame": 627
-        },
-        {
-          "word": "yang",
-          "startFrame": 628,
-          "endFrame": 634
-        },
-        {
-          "word": "menekan",
-          "startFrame": 635,
-          "endFrame": 645
-        },
-        {
-          "word": "bahunya.",
-          "startFrame": 646,
-          "endFrame": 659
+          "word": "room.",
+          "startFrame": 638,
+          "endFrame": 651
         }
       ]
     },
     {
-      "text": "Ia menoleh ke kaca spion, tapi yang terlihat hanya jalanan kosong di belakangnya.",
+      "text": "Outside, cars would bounce off the road, and rivers would lift away in giant blobs.",
       "karaoke": [
         {
-          "word": "Ia",
-          "startFrame": 679,
-          "endFrame": 685
+          "word": "Outside,",
+          "startFrame": 637,
+          "endFrame": 647
         },
         {
-          "word": "menoleh",
-          "startFrame": 686,
-          "endFrame": 699
+          "word": "cars",
+          "startFrame": 648,
+          "endFrame": 657
         },
         {
-          "word": "ke",
-          "startFrame": 700,
-          "endFrame": 702
+          "word": "would",
+          "startFrame": 658,
+          "endFrame": 668
         },
         {
-          "word": "kaca",
-          "startFrame": 703,
+          "word": "bounce",
+          "startFrame": 669,
+          "endFrame": 679
+        },
+        {
+          "word": "off",
+          "startFrame": 680,
+          "endFrame": 689
+        },
+        {
+          "word": "the",
+          "startFrame": 690,
+          "endFrame": 700
+        },
+        {
+          "word": "road,",
+          "startFrame": 701,
           "endFrame": 711
         },
         {
-          "word": "spion,",
+          "word": "and",
           "startFrame": 712,
-          "endFrame": 720
+          "endFrame": 721
         },
         {
-          "word": "tapi",
-          "startFrame": 731,
-          "endFrame": 736
+          "word": "rivers",
+          "startFrame": 722,
+          "endFrame": 732
         },
         {
-          "word": "yang",
-          "startFrame": 737,
-          "endFrame": 739
+          "word": "would",
+          "startFrame": 733,
+          "endFrame": 743
         },
         {
-          "word": "terlihat",
-          "startFrame": 740,
-          "endFrame": 751
+          "word": "lift",
+          "startFrame": 744,
+          "endFrame": 754
         },
         {
-          "word": "hanya",
-          "startFrame": 752,
-          "endFrame": 759
+          "word": "away",
+          "startFrame": 755,
+          "endFrame": 764
         },
         {
-          "word": "jalanan",
-          "startFrame": 760,
-          "endFrame": 773
+          "word": "in",
+          "startFrame": 765,
+          "endFrame": 775
         },
         {
-          "word": "kosong",
-          "startFrame": 774,
-          "endFrame": 783
+          "word": "giant",
+          "startFrame": 776,
+          "endFrame": 786
         },
         {
-          "word": "di",
-          "startFrame": 784,
-          "endFrame": 788
-        },
-        {
-          "word": "belakangnya.",
-          "startFrame": 789,
-          "endFrame": 805
+          "word": "blobs.",
+          "startFrame": 787,
+          "endFrame": 796
         }
       ]
     },
     {
-      "text": "Jantungnya berdegup kencang, tapi ia terus melaju, tak berani berhenti di tengah kegelapan.",
+      "text": "Even the air would start to escape — Earth slowly losing its sky.",
       "karaoke": [
         {
-          "word": "Jantungnya",
-          "startFrame": 824,
+          "word": "Even",
+          "startFrame": 805,
+          "endFrame": 814
+        },
+        {
+          "word": "the",
+          "startFrame": 815,
+          "endFrame": 819
+        },
+        {
+          "word": "air",
+          "startFrame": 820,
+          "endFrame": 824
+        },
+        {
+          "word": "would",
+          "startFrame": 825,
+          "endFrame": 829
+        },
+        {
+          "word": "start",
+          "startFrame": 830,
+          "endFrame": 836
+        },
+        {
+          "word": "to",
+          "startFrame": 837,
           "endFrame": 842
         },
         {
-          "word": "berdegup",
+          "word": "escape",
           "startFrame": 843,
-          "endFrame": 854
+          "endFrame": 851
         },
         {
-          "word": "kencang,",
-          "startFrame": 855,
-          "endFrame": 870
+          "word": "—",
+          "startFrame": 871,
+          "endFrame": 877
         },
         {
-          "word": "tapi",
+          "word": "Earth",
           "startFrame": 878,
-          "endFrame": 883
+          "endFrame": 894
         },
         {
-          "word": "ia",
-          "startFrame": 884,
-          "endFrame": 888
+          "word": "slowly",
+          "startFrame": 895,
+          "endFrame": 905
         },
         {
-          "word": "terus",
-          "startFrame": 889,
-          "endFrame": 895
+          "word": "losing",
+          "startFrame": 906,
+          "endFrame": 911
         },
         {
-          "word": "melaju,",
-          "startFrame": 896,
-          "endFrame": 909
+          "word": "its",
+          "startFrame": 912,
+          "endFrame": 921
         },
         {
-          "word": "tak",
-          "startFrame": 920,
-          "endFrame": 922
-        },
-        {
-          "word": "berani",
-          "startFrame": 923,
-          "endFrame": 930
-        },
-        {
-          "word": "berhenti",
-          "startFrame": 931,
-          "endFrame": 944
-        },
-        {
-          "word": "di",
-          "startFrame": 945,
-          "endFrame": 948
-        },
-        {
-          "word": "tengah",
-          "startFrame": 949,
-          "endFrame": 957
-        },
-        {
-          "word": "kegelapan.",
-          "startFrame": 958,
-          "endFrame": 972
+          "word": "sky.",
+          "startFrame": 944,
+          "endFrame": 951
         }
       ]
     },
     {
-      "text": "Akhirnya ia sampai di alamat tujuan, sebuah rumah tua yang lampunya sudah padam.",
+      "text": "And the planet would keep spinning, the ground sliding away beneath you.",
       "karaoke": [
         {
-          "word": "Akhirnya",
-          "startFrame": 995,
+          "word": "And",
+          "startFrame": 944,
+          "endFrame": 951
+        },
+        {
+          "word": "the",
+          "startFrame": 952,
+          "endFrame": 953
+        },
+        {
+          "word": "planet",
+          "startFrame": 954,
+          "endFrame": 961
+        },
+        {
+          "word": "would",
+          "startFrame": 962,
+          "endFrame": 967
+        },
+        {
+          "word": "keep",
+          "startFrame": 968,
+          "endFrame": 972
+        },
+        {
+          "word": "spinning,",
+          "startFrame": 973,
+          "endFrame": 982
+        },
+        {
+          "word": "the",
+          "startFrame": 998,
+          "endFrame": 999
+        },
+        {
+          "word": "ground",
+          "startFrame": 1000,
           "endFrame": 1008
         },
         {
-          "word": "ia",
+          "word": "sliding",
           "startFrame": 1009,
-          "endFrame": 1014
+          "endFrame": 1022
         },
         {
-          "word": "sampai",
-          "startFrame": 1015,
-          "endFrame": 1023
-        },
-        {
-          "word": "di",
-          "startFrame": 1024,
+          "word": "away",
+          "startFrame": 1023,
           "endFrame": 1030
         },
         {
-          "word": "alamat",
+          "word": "beneath",
           "startFrame": 1031,
           "endFrame": 1038
         },
         {
-          "word": "tujuan,",
+          "word": "you.",
           "startFrame": 1039,
-          "endFrame": 1053
+          "endFrame": 1046
+        }
+      ]
+    },
+    {
+      "text": "Then, ten seconds later, gravity snaps back on.",
+      "karaoke": [
+        {
+          "word": "Then,",
+          "startFrame": 1068,
+          "endFrame": 1080
         },
         {
-          "word": "sebuah",
-          "startFrame": 1064,
-          "endFrame": 1070
+          "word": "ten",
+          "startFrame": 1081,
+          "endFrame": 1092
         },
         {
-          "word": "rumah",
-          "startFrame": 1071,
-          "endFrame": 1075
-        },
-        {
-          "word": "tua",
-          "startFrame": 1076,
-          "endFrame": 1084
-        },
-        {
-          "word": "yang",
-          "startFrame": 1085,
-          "endFrame": 1091
-        },
-        {
-          "word": "lampunya",
-          "startFrame": 1092,
+          "word": "seconds",
+          "startFrame": 1093,
           "endFrame": 1105
         },
         {
-          "word": "sudah",
+          "word": "later,",
           "startFrame": 1106,
-          "endFrame": 1112
+          "endFrame": 1118
         },
         {
-          "word": "padam.",
-          "startFrame": 1113,
-          "endFrame": 1126
-        }
-      ]
-    },
-    {
-      "text": "Budi menoleh ke belakang untuk menagih ongkos, dan jok belakangnya kosong melompong.",
-      "karaoke": [
-        {
-          "word": "Budi",
-          "startFrame": 1145,
-          "endFrame": 1154
+          "word": "gravity",
+          "startFrame": 1119,
+          "endFrame": 1131
         },
         {
-          "word": "menoleh",
-          "startFrame": 1155,
-          "endFrame": 1166
+          "word": "snaps",
+          "startFrame": 1132,
+          "endFrame": 1143
         },
         {
-          "word": "ke",
-          "startFrame": 1167,
+          "word": "back",
+          "startFrame": 1144,
+          "endFrame": 1156
+        },
+        {
+          "word": "on.",
+          "startFrame": 1157,
           "endFrame": 1169
-        },
-        {
-          "word": "belakang",
-          "startFrame": 1170,
-          "endFrame": 1183
-        },
-        {
-          "word": "untuk",
-          "startFrame": 1184,
-          "endFrame": 1191
-        },
-        {
-          "word": "menagih",
-          "startFrame": 1192,
-          "endFrame": 1201
-        },
-        {
-          "word": "ongkos,",
-          "startFrame": 1202,
-          "endFrame": 1219
-        },
-        {
-          "word": "dan",
-          "startFrame": 1232,
-          "endFrame": 1237
-        },
-        {
-          "word": "jok",
-          "startFrame": 1238,
-          "endFrame": 1245
-        },
-        {
-          "word": "belakangnya",
-          "startFrame": 1246,
-          "endFrame": 1262
-        },
-        {
-          "word": "kosong",
-          "startFrame": 1263,
-          "endFrame": 1279
-        },
-        {
-          "word": "melompong.",
-          "startFrame": 1280,
-          "endFrame": 1296
         }
       ]
     },
     {
-      "text": "Tak ada siapa-siapa. Hanya udara dingin dan bau melati yang tertinggal di jok motornya.",
+      "text": "Everything that floated up comes crashing down. Cars, water, and you.",
       "karaoke": [
         {
-          "word": "Tak",
-          "startFrame": 1316,
-          "endFrame": 1325
+          "word": "Everything",
+          "startFrame": 1180,
+          "endFrame": 1189
         },
         {
-          "word": "ada",
-          "startFrame": 1326,
-          "endFrame": 1336
+          "word": "that",
+          "startFrame": 1190,
+          "endFrame": 1195
         },
         {
-          "word": "siapa-siapa.",
-          "startFrame": 1337,
-          "endFrame": 1350
+          "word": "floated",
+          "startFrame": 1196,
+          "endFrame": 1207
         },
         {
-          "word": "Hanya",
-          "startFrame": 1358,
-          "endFrame": 1361
+          "word": "up",
+          "startFrame": 1208,
+          "endFrame": 1213
         },
         {
-          "word": "udara",
-          "startFrame": 1362,
-          "endFrame": 1370
+          "word": "comes",
+          "startFrame": 1214,
+          "endFrame": 1220
         },
         {
-          "word": "dingin",
-          "startFrame": 1371,
-          "endFrame": 1381
+          "word": "crashing",
+          "startFrame": 1221,
+          "endFrame": 1235
         },
         {
-          "word": "dan",
-          "startFrame": 1382,
-          "endFrame": 1387
+          "word": "down.",
+          "startFrame": 1236,
+          "endFrame": 1244
         },
         {
-          "word": "bau",
-          "startFrame": 1388,
-          "endFrame": 1394
+          "word": "Cars,",
+          "startFrame": 1262,
+          "endFrame": 1270
         },
         {
-          "word": "melati",
-          "startFrame": 1395,
-          "endFrame": 1406
+          "word": "water,",
+          "startFrame": 1281,
+          "endFrame": 1287
         },
         {
-          "word": "yang",
-          "startFrame": 1407,
-          "endFrame": 1418
+          "word": "and",
+          "startFrame": 1298,
+          "endFrame": 1308
         },
         {
-          "word": "tertinggal",
-          "startFrame": 1419,
-          "endFrame": 1434
-        },
-        {
-          "word": "di",
-          "startFrame": 1435,
-          "endFrame": 1440
-        },
-        {
-          "word": "jok",
-          "startFrame": 1441,
-          "endFrame": 1446
-        },
-        {
-          "word": "motornya.",
-          "startFrame": 1447,
-          "endFrame": 1461
+          "word": "you.",
+          "startFrame": 1309,
+          "endFrame": 1314
         }
       ]
     },
     {
-      "text": "Sejak malam itu, Budi tak pernah lagi mengambil penumpang setelah tengah malam.",
-      "karaoke": [
-        {
-          "word": "Sejak",
-          "startFrame": 1475,
-          "endFrame": 1484
-        },
-        {
-          "word": "malam",
-          "startFrame": 1485,
-          "endFrame": 1494
-        },
-        {
-          "word": "itu,",
-          "startFrame": 1495,
-          "endFrame": 1505
-        },
-        {
-          "word": "Budi",
-          "startFrame": 1506,
-          "endFrame": 1515
-        },
-        {
-          "word": "tak",
-          "startFrame": 1516,
-          "endFrame": 1525
-        },
-        {
-          "word": "pernah",
-          "startFrame": 1526,
-          "endFrame": 1535
-        },
-        {
-          "word": "lagi",
-          "startFrame": 1536,
-          "endFrame": 1545
-        },
-        {
-          "word": "mengambil",
-          "startFrame": 1546,
-          "endFrame": 1556
-        },
-        {
-          "word": "penumpang",
-          "startFrame": 1557,
-          "endFrame": 1566
-        },
-        {
-          "word": "setelah",
-          "startFrame": 1567,
-          "endFrame": 1576
-        },
-        {
-          "word": "tengah",
-          "startFrame": 1577,
-          "endFrame": 1586
-        },
-        {
-          "word": "malam.",
-          "startFrame": 1587,
-          "endFrame": 1596
-        }
-      ]
-    },
-    {
-      "text": "Follow untuk kisah misteri lainnya, penumpang berikutnya mungkin duduk di belakangmu.",
+      "text": "Follow for more what-ifs — next time, what if the Moon just vanished?",
       "karaoke": [
         {
           "word": "Follow",
-          "startFrame": 1606,
-          "endFrame": 1617
+          "startFrame": 1340,
+          "endFrame": 1346
         },
         {
-          "word": "untuk",
-          "startFrame": 1618,
-          "endFrame": 1630
+          "word": "for",
+          "startFrame": 1347,
+          "endFrame": 1351
         },
         {
-          "word": "kisah",
-          "startFrame": 1631,
-          "endFrame": 1642
+          "word": "more",
+          "startFrame": 1352,
+          "endFrame": 1357
         },
         {
-          "word": "misteri",
-          "startFrame": 1643,
-          "endFrame": 1654
+          "word": "what-ifs",
+          "startFrame": 1358,
+          "endFrame": 1366
         },
         {
-          "word": "lainnya,",
-          "startFrame": 1655,
-          "endFrame": 1666
+          "word": "—",
+          "startFrame": 1367,
+          "endFrame": 1378
         },
         {
-          "word": "penumpang",
-          "startFrame": 1667,
-          "endFrame": 1678
+          "word": "next",
+          "startFrame": 1393,
+          "endFrame": 1396
         },
         {
-          "word": "berikutnya",
-          "startFrame": 1679,
-          "endFrame": 1690
+          "word": "time,",
+          "startFrame": 1397,
+          "endFrame": 1404
         },
         {
-          "word": "mungkin",
-          "startFrame": 1691,
-          "endFrame": 1702
+          "word": "what",
+          "startFrame": 1414,
+          "endFrame": 1418
         },
         {
-          "word": "duduk",
-          "startFrame": 1703,
-          "endFrame": 1714
+          "word": "if",
+          "startFrame": 1419,
+          "endFrame": 1421
         },
         {
-          "word": "di",
-          "startFrame": 1715,
-          "endFrame": 1726
+          "word": "the",
+          "startFrame": 1422,
+          "endFrame": 1424
         },
         {
-          "word": "belakangmu.",
-          "startFrame": 1727,
-          "endFrame": 1739
+          "word": "Moon",
+          "startFrame": 1425,
+          "endFrame": 1430
+        },
+        {
+          "word": "just",
+          "startFrame": 1431,
+          "endFrame": 1438
+        },
+        {
+          "word": "vanished?",
+          "startFrame": 1439,
+          "endFrame": 1450
         }
       ]
     }
   ],
-  "niche": "MISTERI",
+  "niche": "WHAT IF",
   "shots": [
     {
-      "line": 0,
       "bg": "bg-00.jpg",
-      "char": "char-00.png",
-      "charMotion": "ride-across",
-      "bgMotion": "pan-left",
-      "startFrame": 0,
-      "endFrame": 165
-    },
-    {
-      "line": 1,
-      "bg": "bg-01.jpg",
-      "char": "char-01.png",
-      "charMotion": "enter-right",
       "bgMotion": "zoom-in",
-      "startFrame": 166,
-      "endFrame": 342
+      "char": "char-00.png",
+      "charMotion": "static",
+      "line": 0,
+      "startFrame": 0,
+      "endFrame": 107
     },
     {
-      "line": 2,
+      "bg": "bg-01.jpg",
+      "bgMotion": "static",
+      "char": "char-01.png",
+      "charMotion": "static",
+      "line": 1,
+      "startFrame": 108,
+      "endFrame": 283
+    },
+    {
       "bg": "bg-02.jpg",
-      "char": "char-02.png",
-      "charMotion": "ride-across",
       "bgMotion": "pan-left",
-      "startFrame": 343,
-      "endFrame": 511
+      "char": "char-02.png",
+      "charMotion": "bob",
+      "line": 2,
+      "startFrame": 284,
+      "endFrame": 419
     },
     {
-      "line": 3,
       "bg": "bg-03.jpg",
+      "bgMotion": "zoom-in",
+      "char": null,
+      "charMotion": "static",
+      "line": 3,
+      "startFrame": 420,
+      "endFrame": 531
+    },
+    {
+      "bg": "bg-04.jpg",
+      "bgMotion": "zoom-out",
       "char": "char-03.png",
       "charMotion": "bob",
-      "bgMotion": "zoom-in",
-      "startFrame": 512,
-      "endFrame": 675
-    },
-    {
       "line": 4,
-      "bg": "bg-04.jpg",
-      "char": null,
-      "charMotion": "static",
-      "bgMotion": "pan-left",
-      "startFrame": 676,
-      "endFrame": 821
+      "startFrame": 532,
+      "endFrame": 636
     },
     {
-      "line": 5,
       "bg": "bg-05.jpg",
-      "char": "char-00.png",
-      "charMotion": "ride-across",
       "bgMotion": "pan-left",
-      "startFrame": 822,
-      "endFrame": 992
-    },
-    {
-      "line": 6,
-      "bg": "bg-06.jpg",
-      "char": "char-06.png",
-      "charMotion": "enter-left",
-      "bgMotion": "static",
-      "startFrame": 993,
-      "endFrame": 1140
-    },
-    {
-      "line": 7,
-      "bg": "bg-06.jpg",
-      "char": "char-07.png",
+      "char": "char-03.png",
       "charMotion": "bob",
-      "bgMotion": "static",
-      "startFrame": 1141,
-      "endFrame": 1312
+      "line": 5,
+      "startFrame": 637,
+      "endFrame": 805
     },
     {
-      "line": 8,
-      "bg": "bg-08.jpg",
+      "bg": "bg-06.jpg",
+      "bgMotion": "zoom-out",
       "char": null,
       "charMotion": "static",
+      "line": 6,
+      "startFrame": 806,
+      "endFrame": 944
+    },
+    {
+      "bg": "bg-05.jpg",
+      "bgMotion": "static",
+      "char": "char-04.png",
+      "charMotion": "bob",
+      "line": 7,
+      "startFrame": 945,
+      "endFrame": 1067
+    },
+    {
+      "bg": "bg-07.jpg",
       "bgMotion": "zoom-in",
-      "startFrame": 1313,
-      "endFrame": 1474
+      "char": "char-05.png",
+      "charMotion": "bob",
+      "line": 8,
+      "startFrame": 1068,
+      "endFrame": 1178
     },
     {
-      "line": 9,
-      "bg": "bg-09.jpg",
-      "char": "char-00.png",
-      "charMotion": "ride-across",
+      "bg": "bg-08.jpg",
       "bgMotion": "pan-right",
-      "startFrame": 1475,
-      "endFrame": 1605
+      "char": "char-05.png",
+      "charMotion": "static",
+      "line": 9,
+      "startFrame": 1179,
+      "endFrame": 1337
     },
     {
-      "line": 10,
       "bg": "bg-09.jpg",
+      "bgMotion": "zoom-out",
       "char": "char-00.png",
       "charMotion": "static",
-      "bgMotion": "zoom-out",
-      "startFrame": 1606,
-      "endFrame": 1739
+      "line": 10,
+      "startFrame": 1338,
+      "endFrame": 1469
     }
   ],
   "target_duration_seconds": 60,
-  "title": "Penumpang Terakhir di Gang Gelap",
-  "voice": "id-ID-ArdiNeural",
-  "totalFrames": 1740
+  "title": "What If Gravity Stopped for 10 Seconds?",
+  "voice": "avocado_v2:MAI_03",
+  "totalFrames": 1470
 };
