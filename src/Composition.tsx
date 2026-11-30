@@ -40,6 +40,7 @@ import { Video32 } from "./videos/v32/Video32";
 import { Video33 } from "./videos/v33/Video33";
 import { AutoVideo } from "./videos/auto/AutoVideo";
 import { DynamicVideo } from "./videos/dynamic/DynamicVideo";
+import { LayeredVideo } from "./videos/layered/LayeredVideo";
 
 export const MyComposition = () => {
   return (
@@ -367,6 +368,14 @@ export const MyComposition = () => {
       <Composition
         id="DynamicVideo"
         component={DynamicVideo}
+        durationInFrames={3600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="LayeredVideo"
+        component={LayeredVideo}
         durationInFrames={3600}
         fps={30}
         width={1080}

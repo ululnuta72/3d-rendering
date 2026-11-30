@@ -1,0 +1,245 @@
+# Layered video — animasi beneran dari aset berlapis buatan Muse.
+#
+# Arsitektur (pilihan user 30 Nov 2026, setelah video DynamicVideo
+# dinilai "cuma slideshow"): Muse yang generate SEMUA aset kreatif
+# (naskah + background + karakter PNG transparan + VO + timing),
+# GitHub Actions HANYA render + publish. Tiap shot punya dua layer:
+# background (public/layered/bg-NN.jpg) + karakter transparan
+# (public/layered/char-NN.png, background dihapus dengan magenta key),
+# dan komposisi LayeredVideo menganimasikan keduanya (karakter
+# melintas/masuk/bergoyang, background parallax).
+#
+# Semua aset sudah ada di repo sebelum run di-dispatch:
+#   config/layered-spec.json        — naskah + daftar shot berlapis
+#   public/layered/bg-*.jpg         — background per shot
+#   public/layered/char-*.png       — karakter transparan per pose
+#   layered-assets/spec-timed.ts    — spec + timing (dari
+#     tools/build_dynamic_assets.py, VO lokal + WhisperX)
+#   layered-assets/vo.mp3           — voiceover gabungan
+#   layered-assets/matrix.json      — matriks chunk render 120 frame
+#   layered-assets/title.txt, caption.txt
+# Jadi workflow ini TIDAK punya job spec/images — hanya voiceover
+# (memaketkan layered-assets/), render (LayeredVideo), publish.
+#
+# Pelajaran run 46390956632 (DynamicVideo full mode): job publish
+# HARUS punya `if: always()` karena GitHub mengevaluasi success()
+# atas SELURUH rantai needs — spec/images yang di-skip membuat
+# publish ikut ke-skip meski voiceover + render sukses. Pola yang
+# sama dipakai di render (needs voiceover yang... di sini voiceover
+# tidak punya needs yang di-skip, tapi gate-nya tetap ditulis
+# eksplisit supaya perilakunya jelas).
+
+name: Layered video
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Post the finished video to Social AI Scheduler
+        required: false
+        default: false
+        type: boolean
+
+  # schedule:
+  #   - cron: '7 0,12 * * *'
+  #     timezone: Asia/Jakarta
+
+jobs:
+  voiceover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      matrix: ${{ steps.vo.outputs.matrix }}
+      total_frames: ${{ steps.vo.outputs.total_frames }}
+      release_tag: ${{ steps.vo.outputs.release_tag }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install voiceover tools
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg jq
+
+      - name: Package repo voiceover assets
+        id: vo
+        run: |
+          mkdir -p auto-out
+          cp layered-assets/spec-timed.ts layered-assets/vo.mp3 layered-assets/matrix.json layered-assets/title.txt layered-assets/caption.txt auto-out/
+          ACTUAL=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 auto-out/vo.mp3)
+          echo "Voiceover from repo: ${ACTUAL}s."
+          echo "matrix=$(jq -c . auto-out/matrix.json)" >> "$GITHUB_OUTPUT"
+          echo "total_frames=$(jq '.include[-1].end + 1' auto-out/matrix.json)" >> "$GITHUB_OUTPUT"
+          echo "release_tag=layered-${{ github.run_id }}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload voiceover artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: layered-vo
+          path: auto-out/
+          retention-days: 7
+
+  render:
+    needs: voiceover
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.voiceover.outputs.matrix) }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download voiceover artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: layered-vo
+          path: plan
+
+      - name: Install timed spec and verify layered images
+        run: |
+          # Artifact layout gotcha (proven 30 Nov 2026, run 46385302363):
+          # upload-artifact with a single directory path stores the
+          # directory CONTENTS at the artifact root, so after download
+          # the files sit at plan/spec-timed.ts — NOT
+          # plan/auto-out/spec-timed.ts.
+          cp plan/spec-timed.ts src/videos/layered/spec.ts
+          # Layered images already live in the repo at
+          # public/layered/ — Remotion reads them via staticFile, so
+          # no copy is needed; just verify they are all present.
+          ls -l public/layered/bg-*.jpg public/layered/char-*.png
+
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Poppins fonts (karaoke text uses Poppins ExtraBold)
+        run: |
+          mkdir -p ~/.fonts
+          cp fonts/*.ttf ~/.fonts/
+          fc-cache -f
+          fc-list | grep -i poppins
+
+      - name: Install ffmpeg (needed for the ffprobe verification step)
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Ensure Chrome Headless Shell
+        run: npx remotion browser ensure
+
+      - name: Render frames ${{ matrix.start }}-${{ matrix.end }}
+        run: >
+          npx remotion render LayeredVideo
+          layered-chunk-${{ matrix.job }}.mp4
+          --frames=${{ matrix.start }}-${{ matrix.end }}
+          --concurrency=1
+          --timeout=300000
+
+      - name: Verify chunk (must be exactly ${{ matrix.frames }} frames, 1080x1920)
+        run: |
+          FRAMES=$(ffprobe -v error -count_frames -select_streams v:0 \
+            -show_entries stream=nb_read_frames -of csv=p=0 \
+            layered-chunk-${{ matrix.job }}.mp4)
+          echo "frames=$FRAMES"
+          test "$FRAMES" = "${{ matrix.frames }}"
+          ffprobe -v error -select_streams v:0 \
+            -show_entries stream=width,height -of csv=p=0 \
+            layered-chunk-${{ matrix.job }}.mp4
+
+      - name: Upload chunk artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: layered-chunk-${{ matrix.job }}
+          path: layered-chunk-${{ matrix.job }}.mp4
+          retention-days: 7
+
+  publish:
+    needs: [voiceover, render]
+    # Lihat catatan di atas: tanpa if: always(), job ini ikut
+    # ke-skip saat ada ancestor yang di-skip (terbukti di run
+    # 46390956632). Gate eksplisit ini menjamin publish jalan saat
+    # voiceover + render sukses.
+    if: ${{ always() && needs.voiceover.result == 'success' && needs.render.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download all chunk artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: layered-chunk-*
+          path: chunks
+          merge-multiple: true
+
+      - name: Download voiceover artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: layered-vo
+          path: plan
+
+      - name: Install ffmpeg (needed to concatenate chunks and mux the voiceover)
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Concatenate chunks and mux voiceover
+        run: |
+          ls -l chunks/
+          for f in $(ls chunks/layered-chunk-*.mp4 | sort -V); do echo "file '$f'" >> concat.txt; done
+          cat concat.txt
+          ffmpeg -y -v error -f concat -safe 0 -i concat.txt -c copy layered-video-only.mp4
+          ffmpeg -y -v error -i layered-video-only.mp4 -i plan/vo.mp3 -map 0:v -map 1:a -c:v copy -c:a aac -shortest layered-final.mp4
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 layered-final.mp4
+
+      - name: Publish final video to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${{ needs.voiceover.outputs.release_tag }}" --title "LayeredVideo ${{ needs.voiceover.outputs.release_tag }}" --notes "Automated LayeredVideo render: $(cat plan/title.txt)" || true
+          gh release upload "${{ needs.voiceover.outputs.release_tag }}" layered-final.mp4 --clobber
+
+      - name: Upload final video artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: layered-final
+          path: layered-final.mp4
+          retention-days: 7
+
+      - name: Check Social AI Scheduler settings
+        if: ${{ github.event_name == 'schedule' || inputs.publish == true }}
+        env:
+          SCHEDULER_API_BASE_URL: ${{ secrets.SCHEDULER_API_BASE_URL }}
+          SCHEDULER_API_KEY: ${{ secrets.SCHEDULER_API_KEY }}
+          SCHEDULER_PLATFORM: ${{ secrets.SCHEDULER_PLATFORM }}
+          SCHEDULER_ACCOUNT_ID: ${{ secrets.SCHEDULER_ACCOUNT_ID }}
+        run: |
+          if ! [[ "$SCHEDULER_API_BASE_URL" =~ ^https:// ]] || ! [[ "$SCHEDULER_PLATFORM" =~ ^(FACEBOOK|INSTAGRAM|YOUTUBE)$ ]] || [ -z "$SCHEDULER_API_KEY" ] || [ -z "$SCHEDULER_ACCOUNT_ID" ]; then
+            echo "::error::Set SCHEDULER_API_BASE_URL, SCHEDULER_PLATFORM (FACEBOOK/INSTAGRAM/YOUTUBE), SCHEDULER_ACCOUNT_ID, and SCHEDULER_API_KEY as Actions secrets."
+            exit 1
+          fi
+
+      - name: Submit video to Social AI Scheduler
+        if: ${{ github.event_name == 'schedule' || inputs.publish == true }}
+        env:
+          SCHEDULER_API_BASE_URL: ${{ secrets.SCHEDULER_API_BASE_URL }}
+          SCHEDULER_API_KEY: ${{ secrets.SCHEDULER_API_KEY }}
+          SCHEDULER_PLATFORM: ${{ secrets.SCHEDULER_PLATFORM }}
+          SCHEDULER_ACCOUNT_ID: ${{ secrets.SCHEDULER_ACCOUNT_ID }}
+        run: |
+          SCHEDULER_API_BASE_URL="${SCHEDULER_API_BASE_URL%/}"
+          response=$(curl --fail-with-body --silent --show-error \
+            -H "X-API-Key: $SCHEDULER_API_KEY" \
+            -F "file=@layered-final.mp4;type=video/mp4" \
+            --form-string "accountId=$SCHEDULER_ACCOUNT_ID" \
+            --form-string "platform=$SCHEDULER_PLATFORM" \
+            --form-string "aiGenerated=true" \
+            -F "title=<plan/title.txt" \
+            -F "caption=<plan/caption.txt" \
+            -F "description=<plan/caption.txt" \
+            "$SCHEDULER_API_BASE_URL/api/direct-post")
+          python -c 'import json,sys; r=json.loads(sys.argv[1]); p=r.get("post",{}); assert p.get("id") and p.get("status")=="QUEUED", "Scheduler API did not return a queued post"; print("Queued in Social AI Scheduler:", p["id"], p["status"])' "$response"
