@@ -12,7 +12,7 @@ import React from "react";
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { SPEC } from "./spec";
 import type { BgMotion, CharMotion, KaraokeWord, TimedLayeredShot } from "./types";
-import { KaraokeText, Vignette } from "../auto/karaoke";
+import { BigWordKaraoke, Vignette } from "../auto/karaoke";
 
 /** Adegan aktif pada frame f (di luar rentang: tahan adegan terakhir). */
 const shotAt = (f: number): { shot: TimedLayeredShot; index: number } => {
@@ -156,7 +156,7 @@ export const LayeredVideo: React.FC = () => {
           />
         </div>
       )}
-      <KaraokeText words={karaokeWords} frame={frame} />
+      <BigWordKaraoke words={karaokeWords} frame={frame} />
       <Vignette />
     </AbsoluteFill>
   );

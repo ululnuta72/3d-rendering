@@ -104,6 +104,52 @@ export const KaraokeText: React.FC<{ words: KaraokeWord[]; frame: number }> = ({
   );
 };
 
+/** Kata besar ala DuniaSilidi: hanya kata yang sedang terucap, tampil
+ *  BESAR (120px, 96px untuk kata panjang) di tengah-bawah frame, dengan
+ *  outline hitam tebal dan pop-in tiap ganti kata. Satu kata terlihat
+ *  dalam satu waktu — bukan seluruh baris. */
+export const BigWordKaraoke: React.FC<{ words: KaraokeWord[]; frame: number }> = ({ words, frame }) => {
+  const active = [...words].reverse().find((w) => w.startFrame <= frame) ?? words[0];
+  if (!active) return null;
+  const local = frame - active.startFrame;
+  const enter =
+    local < 6
+      ? interpolate(local, [0, 6], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: PREMIUM })
+      : 1;
+  const fontSize = active.word.length > 10 ? 96 : 120;
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 0,
+        right: 0,
+        top: 1120,
+        display: "flex",
+        justifyContent: "center",
+        zIndex: 6,
+      }}
+    >
+      <div
+        style={{
+          fontFamily: "Poppins, 'Poppins ExtraBold', Arial, sans-serif",
+          fontWeight: 800,
+          fontSize,
+          lineHeight: 1.1,
+          color: "#ffffff",
+          textShadow: OUTLINE_BIG,
+          transform: `scale(${0.9 + enter * 0.1}) translateY(${(1 - enter) * 16}px)`,
+          opacity: enter,
+          textAlign: "center",
+          paddingLeft: 40,
+          paddingRight: 40,
+        }}
+      >
+        {active.word}
+      </div>
+    </div>
+  );
+};
+
 /** Label waktu + tempat di awal tiap adegan. */
 export const DateLabel: React.FC<{ text: string }> = ({ text }) => (
   <div style={{ position: "absolute", left: 0, right: 0, top: 110, display: "flex", justifyContent: "center" }}>
