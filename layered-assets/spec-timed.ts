@@ -65,826 +65,1091 @@ export type TimedLayeredSpec = {
 };
 
 export const SPEC: TimedLayeredSpec = {
-  "character": "A man with an oversized round egg-shaped head taking up half his visible height, pale peach skin, two small black dot eyes, a small dark wavy moustache, no nose and no neck, short squat body in a red tunic with a thin yellow belt stripe, very long thin dark stick-like arms with small round hands, flat blue cap, simple flat 2D cartoon with thick black outlines and flat solid colours, almost no shading",
+  "character": "Adi, a young engineer with an oversized round egg-shaped head taking up half his visible height, pale peach skin, two small black dot eyes, a small dark wavy moustache, no nose and no neck, short squat body, blue hard hat, orange high-visibility vest, simple flat 2D cartoon with thick black outlines and flat solid colours, almost no shading",
   "language": "en",
   "lines": [
     {
-      "text": "You step into the lift,",
+      "text": "An engineer builds his dam bent like a bow.",
       "karaoke": [
         {
-          "word": "You",
+          "word": "An",
           "startFrame": 0,
-          "endFrame": 6
+          "endFrame": 5
         },
         {
-          "word": "step",
-          "startFrame": 7,
-          "endFrame": 13
+          "word": "engineer",
+          "startFrame": 6,
+          "endFrame": 15
         },
         {
-          "word": "into",
-          "startFrame": 14,
-          "endFrame": 20
+          "word": "builds",
+          "startFrame": 16,
+          "endFrame": 27
         },
         {
-          "word": "the",
-          "startFrame": 21,
-          "endFrame": 25
-        },
-        {
-          "word": "lift,",
-          "startFrame": 26,
+          "word": "his",
+          "startFrame": 28,
           "endFrame": 33
+        },
+        {
+          "word": "dam",
+          "startFrame": 34,
+          "endFrame": 39
+        },
+        {
+          "word": "bent",
+          "startFrame": 40,
+          "endFrame": 53
+        },
+        {
+          "word": "like",
+          "startFrame": 54,
+          "endFrame": 61
+        },
+        {
+          "word": "a",
+          "startFrame": 62,
+          "endFrame": 65
+        },
+        {
+          "word": "bow.",
+          "startFrame": 66,
+          "endFrame": 70
         }
       ]
     },
     {
-      "text": "press seven,",
+      "text": "His rival builds his straight as a ruler.",
       "karaoke": [
         {
-          "word": "press",
-          "startFrame": 49,
-          "endFrame": 63
+          "word": "His",
+          "startFrame": 86,
+          "endFrame": 88
         },
         {
-          "word": "seven,",
-          "startFrame": 64,
-          "endFrame": 78
-        }
-      ]
-    },
-    {
-      "text": "and the doors close behind you.",
-      "karaoke": [
-        {
-          "word": "and",
-          "startFrame": 84,
-          "endFrame": 93
+          "word": "rival",
+          "startFrame": 89,
+          "endFrame": 97
         },
         {
-          "word": "the",
-          "startFrame": 94,
-          "endFrame": 104
+          "word": "builds",
+          "startFrame": 98,
+          "endFrame": 108
         },
         {
-          "word": "doors",
-          "startFrame": 105,
-          "endFrame": 115
+          "word": "his",
+          "startFrame": 109,
+          "endFrame": 113
         },
         {
-          "word": "close",
-          "startFrame": 116,
-          "endFrame": 125
+          "word": "straight",
+          "startFrame": 114,
+          "endFrame": 126
         },
         {
-          "word": "behind",
-          "startFrame": 126,
+          "word": "as",
+          "startFrame": 127,
+          "endFrame": 133
+        },
+        {
+          "word": "a",
+          "startFrame": 134,
           "endFrame": 136
         },
         {
-          "word": "you.",
+          "word": "ruler.",
           "startFrame": 137,
           "endFrame": 146
         }
       ]
     },
     {
-      "text": "Day one. You press the help button",
+      "text": "A river behind them could drown a whole town.",
       "karaoke": [
         {
-          "word": "Day",
-          "startFrame": 156,
-          "endFrame": 159
+          "word": "A",
+          "startFrame": 159,
+          "endFrame": 161
         },
         {
-          "word": "one.",
-          "startFrame": 160,
-          "endFrame": 166
+          "word": "river",
+          "startFrame": 162,
+          "endFrame": 167
         },
         {
-          "word": "You",
-          "startFrame": 182,
-          "endFrame": 185
+          "word": "behind",
+          "startFrame": 168,
+          "endFrame": 177
         },
         {
-          "word": "press",
-          "startFrame": 186,
-          "endFrame": 192
+          "word": "them",
+          "startFrame": 178,
+          "endFrame": 183
         },
         {
-          "word": "the",
-          "startFrame": 193,
-          "endFrame": 198
+          "word": "could",
+          "startFrame": 184,
+          "endFrame": 188
         },
         {
-          "word": "help",
-          "startFrame": 199,
-          "endFrame": 202
+          "word": "drown",
+          "startFrame": 189,
+          "endFrame": 201
         },
         {
-          "word": "button",
-          "startFrame": 203,
+          "word": "a",
+          "startFrame": 202,
+          "endFrame": 208
+        },
+        {
+          "word": "whole",
+          "startFrame": 209,
           "endFrame": 212
+        },
+        {
+          "word": "town.",
+          "startFrame": 213,
+          "endFrame": 220
         }
       ]
     },
     {
-      "text": "and wait, calm as ever.",
+      "text": "The straight dam looks perfect. Thick. Solid. Serious.",
       "karaoke": [
         {
-          "word": "and",
-          "startFrame": 235,
+          "word": "The",
+          "startFrame": 236,
           "endFrame": 237
         },
         {
-          "word": "wait,",
+          "word": "straight",
           "startFrame": 238,
-          "endFrame": 244
+          "endFrame": 243
         },
         {
-          "word": "calm",
-          "startFrame": 262,
-          "endFrame": 266
+          "word": "dam",
+          "startFrame": 244,
+          "endFrame": 250
         },
         {
-          "word": "as",
-          "startFrame": 267,
-          "endFrame": 271
+          "word": "looks",
+          "startFrame": 251,
+          "endFrame": 256
         },
         {
-          "word": "ever.",
-          "startFrame": 272,
-          "endFrame": 277
-        }
-      ]
-    },
-    {
-      "text": "Day two. No answer.",
-      "karaoke": [
-        {
-          "word": "Day",
-          "startFrame": 301,
-          "endFrame": 303
+          "word": "perfect.",
+          "startFrame": 257,
+          "endFrame": 272
         },
         {
-          "word": "two.",
-          "startFrame": 304,
+          "word": "Thick.",
+          "startFrame": 284,
+          "endFrame": 290
+        },
+        {
+          "word": "Solid.",
+          "startFrame": 298,
           "endFrame": 310
         },
         {
-          "word": "No",
-          "startFrame": 325,
-          "endFrame": 330
-        },
-        {
-          "word": "answer.",
-          "startFrame": 331,
-          "endFrame": 340
+          "word": "Serious.",
+          "startFrame": 319,
+          "endFrame": 334
         }
       ]
     },
     {
-      "text": "So you start counting the ceiling lights,",
+      "text": "The curved one looks like a mistake.",
       "karaoke": [
         {
-          "word": "So",
-          "startFrame": 363,
-          "endFrame": 367
+          "word": "The",
+          "startFrame": 350,
+          "endFrame": 354
         },
         {
-          "word": "you",
-          "startFrame": 368,
-          "endFrame": 370
+          "word": "curved",
+          "startFrame": 355,
+          "endFrame": 369
         },
         {
-          "word": "start",
-          "startFrame": 371,
-          "endFrame": 376
+          "word": "one",
+          "startFrame": 370,
+          "endFrame": 375
         },
         {
-          "word": "counting",
-          "startFrame": 377,
-          "endFrame": 389
+          "word": "looks",
+          "startFrame": 376,
+          "endFrame": 388
         },
         {
-          "word": "the",
-          "startFrame": 390,
-          "endFrame": 394
+          "word": "like",
+          "startFrame": 389,
+          "endFrame": 395
         },
         {
-          "word": "ceiling",
-          "startFrame": 395,
-          "endFrame": 403
+          "word": "a",
+          "startFrame": 396,
+          "endFrame": 404
         },
         {
-          "word": "lights,",
-          "startFrame": 404,
+          "word": "mistake.",
+          "startFrame": 405,
           "endFrame": 413
         }
       ]
     },
     {
-      "text": "one by one.",
+      "text": "The boss laughs. 'A dam is a wall, not a smile.'",
       "karaoke": [
         {
-          "word": "one",
-          "startFrame": 437,
-          "endFrame": 444
+          "word": "The",
+          "startFrame": 432,
+          "endFrame": 433
         },
         {
-          "word": "by",
-          "startFrame": 445,
-          "endFrame": 448
+          "word": "boss",
+          "startFrame": 434,
+          "endFrame": 438
         },
         {
-          "word": "one.",
-          "startFrame": 449,
-          "endFrame": 457
+          "word": "laughs.",
+          "startFrame": 439,
+          "endFrame": 445
+        },
+        {
+          "word": "'A",
+          "startFrame": 463,
+          "endFrame": 465
+        },
+        {
+          "word": "dam",
+          "startFrame": 466,
+          "endFrame": 472
+        },
+        {
+          "word": "is",
+          "startFrame": 473,
+          "endFrame": 478
+        },
+        {
+          "word": "a",
+          "startFrame": 479,
+          "endFrame": 482
+        },
+        {
+          "word": "wall,",
+          "startFrame": 483,
+          "endFrame": 490
+        },
+        {
+          "word": "not",
+          "startFrame": 501,
+          "endFrame": 503
+        },
+        {
+          "word": "a",
+          "startFrame": 504,
+          "endFrame": 508
+        },
+        {
+          "word": "smile.'",
+          "startFrame": 509,
+          "endFrame": 519
         }
       ]
     },
     {
-      "text": "Day three. You talk to your own reflection in the mirror,",
+      "text": "The workers call the curved dam 'the banana.'",
       "karaoke": [
         {
-          "word": "Day",
-          "startFrame": 479,
-          "endFrame": 483
+          "word": "The",
+          "startFrame": 534,
+          "endFrame": 536
         },
         {
-          "word": "three.",
-          "startFrame": 484,
-          "endFrame": 490
+          "word": "workers",
+          "startFrame": 537,
+          "endFrame": 544
         },
         {
-          "word": "You",
-          "startFrame": 509,
-          "endFrame": 514
-        },
-        {
-          "word": "talk",
-          "startFrame": 515,
-          "endFrame": 519
-        },
-        {
-          "word": "to",
-          "startFrame": 520,
-          "endFrame": 524
-        },
-        {
-          "word": "your",
-          "startFrame": 525,
-          "endFrame": 526
-        },
-        {
-          "word": "own",
-          "startFrame": 527,
-          "endFrame": 532
-        },
-        {
-          "word": "reflection",
-          "startFrame": 533,
-          "endFrame": 546
-        },
-        {
-          "word": "in",
-          "startFrame": 547,
+          "word": "call",
+          "startFrame": 545,
           "endFrame": 551
         },
         {
           "word": "the",
           "startFrame": 552,
-          "endFrame": 553
+          "endFrame": 556
         },
         {
-          "word": "mirror,",
-          "startFrame": 554,
-          "endFrame": 560
-        }
-      ]
-    },
-    {
-      "text": "and it waves back.",
-      "karaoke": [
-        {
-          "word": "and",
-          "startFrame": 578,
-          "endFrame": 586
+          "word": "curved",
+          "startFrame": 557,
+          "endFrame": 568
         },
         {
-          "word": "it",
-          "startFrame": 587,
+          "word": "dam",
+          "startFrame": 569,
+          "endFrame": 576
+        },
+        {
+          "word": "'the",
+          "startFrame": 577,
           "endFrame": 589
         },
         {
-          "word": "waves",
+          "word": "banana.'",
           "startFrame": 590,
-          "endFrame": 596
-        },
-        {
-          "word": "back.",
-          "startFrame": 597,
-          "endFrame": 606
+          "endFrame": 601
         }
       ]
     },
     {
-      "text": "Day four. You write rules on the board.",
+      "text": "The engineer says nothing. He just keeps building.",
       "karaoke": [
         {
-          "word": "Day",
-          "startFrame": 630,
-          "endFrame": 636
+          "word": "The",
+          "startFrame": 617,
+          "endFrame": 618
         },
         {
-          "word": "four.",
-          "startFrame": 637,
+          "word": "engineer",
+          "startFrame": 619,
+          "endFrame": 624
+        },
+        {
+          "word": "says",
+          "startFrame": 625,
+          "endFrame": 631
+        },
+        {
+          "word": "nothing.",
+          "startFrame": 632,
           "endFrame": 643
         },
         {
-          "word": "You",
-          "startFrame": 661,
-          "endFrame": 663
+          "word": "He",
+          "startFrame": 651,
+          "endFrame": 653
         },
         {
-          "word": "write",
-          "startFrame": 664,
-          "endFrame": 669
+          "word": "just",
+          "startFrame": 654,
+          "endFrame": 657
         },
         {
-          "word": "rules",
-          "startFrame": 670,
+          "word": "keeps",
+          "startFrame": 658,
+          "endFrame": 668
+        },
+        {
+          "word": "building.",
+          "startFrame": 669,
           "endFrame": 679
+        }
+      ]
+    },
+    {
+      "text": "The straight dam finishes first. Everyone cheers.",
+      "karaoke": [
+        {
+          "word": "The",
+          "startFrame": 695,
+          "endFrame": 697
         },
         {
-          "word": "on",
-          "startFrame": 680,
-          "endFrame": 689
+          "word": "straight",
+          "startFrame": 698,
+          "endFrame": 706
+        },
+        {
+          "word": "dam",
+          "startFrame": 707,
+          "endFrame": 714
+        },
+        {
+          "word": "finishes",
+          "startFrame": 715,
+          "endFrame": 722
+        },
+        {
+          "word": "first.",
+          "startFrame": 723,
+          "endFrame": 731
+        },
+        {
+          "word": "Everyone",
+          "startFrame": 744,
+          "endFrame": 751
+        },
+        {
+          "word": "cheers.",
+          "startFrame": 752,
+          "endFrame": 759
+        }
+      ]
+    },
+    {
+      "text": "Water rises behind it. Not a crack.",
+      "karaoke": [
+        {
+          "word": "Water",
+          "startFrame": 773,
+          "endFrame": 783
+        },
+        {
+          "word": "rises",
+          "startFrame": 784,
+          "endFrame": 793
+        },
+        {
+          "word": "behind",
+          "startFrame": 794,
+          "endFrame": 803
+        },
+        {
+          "word": "it.",
+          "startFrame": 804,
+          "endFrame": 813
+        },
+        {
+          "word": "Not",
+          "startFrame": 814,
+          "endFrame": 824
+        },
+        {
+          "word": "a",
+          "startFrame": 825,
+          "endFrame": 834
+        },
+        {
+          "word": "crack.",
+          "startFrame": 835,
+          "endFrame": 844
+        }
+      ]
+    },
+    {
+      "text": "The curved dam creaks as the water rises.",
+      "karaoke": [
+        {
+          "word": "The",
+          "startFrame": 849,
+          "endFrame": 859
+        },
+        {
+          "word": "curved",
+          "startFrame": 860,
+          "endFrame": 870
+        },
+        {
+          "word": "dam",
+          "startFrame": 871,
+          "endFrame": 880
+        },
+        {
+          "word": "creaks",
+          "startFrame": 881,
+          "endFrame": 891
+        },
+        {
+          "word": "as",
+          "startFrame": 892,
+          "endFrame": 902
         },
         {
           "word": "the",
-          "startFrame": 690,
-          "endFrame": 691
+          "startFrame": 903,
+          "endFrame": 912
         },
         {
-          "word": "board.",
-          "startFrame": 692,
-          "endFrame": 698
-        }
-      ]
-    },
-    {
-      "text": "Rule one: do not panic.",
-      "karaoke": [
-        {
-          "word": "Rule",
-          "startFrame": 725,
-          "endFrame": 728
-        },
-        {
-          "word": "one:",
-          "startFrame": 729,
-          "endFrame": 739
-        },
-        {
-          "word": "do",
-          "startFrame": 754,
-          "endFrame": 758
-        },
-        {
-          "word": "not",
-          "startFrame": 759,
-          "endFrame": 766
-        },
-        {
-          "word": "panic.",
-          "startFrame": 767,
-          "endFrame": 778
-        }
-      ]
-    },
-    {
-      "text": "Day five. You guard your last sweet",
-      "karaoke": [
-        {
-          "word": "Day",
-          "startFrame": 800,
-          "endFrame": 807
-        },
-        {
-          "word": "five.",
-          "startFrame": 808,
-          "endFrame": 816
-        },
-        {
-          "word": "You",
-          "startFrame": 834,
-          "endFrame": 840
-        },
-        {
-          "word": "guard",
-          "startFrame": 841,
-          "endFrame": 848
-        },
-        {
-          "word": "your",
-          "startFrame": 849,
-          "endFrame": 855
-        },
-        {
-          "word": "last",
-          "startFrame": 856,
-          "endFrame": 864
-        },
-        {
-          "word": "sweet",
-          "startFrame": 865,
-          "endFrame": 878
-        }
-      ]
-    },
-    {
-      "text": "like it's treasure.",
-      "karaoke": [
-        {
-          "word": "like",
-          "startFrame": 900,
-          "endFrame": 906
-        },
-        {
-          "word": "it's",
-          "startFrame": 907,
-          "endFrame": 913
-        },
-        {
-          "word": "treasure.",
-          "startFrame": 914,
+          "word": "water",
+          "startFrame": 913,
           "endFrame": 923
+        },
+        {
+          "word": "rises.",
+          "startFrame": 924,
+          "endFrame": 933
         }
       ]
     },
     {
-      "text": "Day six. You hear a voice outside,",
+      "text": "The straight dam says nothing.",
       "karaoke": [
         {
-          "word": "Day",
-          "startFrame": 949,
-          "endFrame": 952
+          "word": "The",
+          "startFrame": 942,
+          "endFrame": 944
         },
         {
-          "word": "six.",
-          "startFrame": 953,
+          "word": "straight",
+          "startFrame": 945,
+          "endFrame": 955
+        },
+        {
+          "word": "dam",
+          "startFrame": 956,
           "endFrame": 963
         },
         {
-          "word": "You",
-          "startFrame": 977,
-          "endFrame": 982
+          "word": "says",
+          "startFrame": 964,
+          "endFrame": 973
         },
         {
-          "word": "hear",
-          "startFrame": 983,
-          "endFrame": 986
-        },
-        {
-          "word": "a",
-          "startFrame": 987,
-          "endFrame": 990
-        },
-        {
-          "word": "voice",
-          "startFrame": 991,
-          "endFrame": 996
-        },
-        {
-          "word": "outside,",
-          "startFrame": 997,
-          "endFrame": 1012
+          "word": "nothing.",
+          "startFrame": 974,
+          "endFrame": 988
         }
       ]
     },
     {
-      "text": "and you shout until your throat is raw.",
+      "text": "That night, the engineer puts two strips of paper on a table.",
       "karaoke": [
         {
-          "word": "and",
-          "startFrame": 1031,
-          "endFrame": 1037
+          "word": "That",
+          "startFrame": 1004,
+          "endFrame": 1008
         },
         {
-          "word": "you",
-          "startFrame": 1038,
-          "endFrame": 1040
+          "word": "night,",
+          "startFrame": 1009,
+          "endFrame": 1014
         },
         {
-          "word": "shout",
-          "startFrame": 1041,
-          "endFrame": 1048
+          "word": "the",
+          "startFrame": 1021,
+          "endFrame": 1024
         },
         {
-          "word": "until",
-          "startFrame": 1049,
-          "endFrame": 1060
+          "word": "engineer",
+          "startFrame": 1025,
+          "endFrame": 1033
         },
         {
-          "word": "your",
-          "startFrame": 1061,
-          "endFrame": 1065
+          "word": "puts",
+          "startFrame": 1034,
+          "endFrame": 1041
         },
         {
-          "word": "throat",
-          "startFrame": 1066,
+          "word": "two",
+          "startFrame": 1042,
+          "endFrame": 1053
+        },
+        {
+          "word": "strips",
+          "startFrame": 1054,
+          "endFrame": 1061
+        },
+        {
+          "word": "of",
+          "startFrame": 1062,
+          "endFrame": 1068
+        },
+        {
+          "word": "paper",
+          "startFrame": 1069,
           "endFrame": 1074
         },
         {
-          "word": "is",
+          "word": "on",
           "startFrame": 1075,
-          "endFrame": 1079
-        },
-        {
-          "word": "raw.",
-          "startFrame": 1080,
-          "endFrame": 1086
-        }
-      ]
-    },
-    {
-      "text": "Day seven. The doors finally open,",
-      "karaoke": [
-        {
-          "word": "Day",
-          "startFrame": 1110,
-          "endFrame": 1113
-        },
-        {
-          "word": "seven.",
-          "startFrame": 1114,
-          "endFrame": 1124
-        },
-        {
-          "word": "The",
-          "startFrame": 1138,
-          "endFrame": 1144
-        },
-        {
-          "word": "doors",
-          "startFrame": 1145,
-          "endFrame": 1152
-        },
-        {
-          "word": "finally",
-          "startFrame": 1153,
-          "endFrame": 1167
-        },
-        {
-          "word": "open,",
-          "startFrame": 1168,
-          "endFrame": 1180
-        }
-      ]
-    },
-    {
-      "text": "and a guard is standing there, laughing.",
-      "karaoke": [
-        {
-          "word": "and",
-          "startFrame": 1203,
-          "endFrame": 1205
+          "endFrame": 1084
         },
         {
           "word": "a",
-          "startFrame": 1206,
-          "endFrame": 1208
+          "startFrame": 1085,
+          "endFrame": 1086
         },
         {
-          "word": "guard",
-          "startFrame": 1209,
-          "endFrame": 1216
-        },
-        {
-          "word": "is",
-          "startFrame": 1217,
-          "endFrame": 1221
-        },
-        {
-          "word": "standing",
-          "startFrame": 1222,
-          "endFrame": 1230
-        },
-        {
-          "word": "there,",
-          "startFrame": 1231,
-          "endFrame": 1239
-        },
-        {
-          "word": "laughing.",
-          "startFrame": 1255,
-          "endFrame": 1262
+          "word": "table.",
+          "startFrame": 1087,
+          "endFrame": 1095
         }
       ]
     },
     {
-      "text": "Seven days? The guard laughs.",
+      "text": "One flat. One bent into an arch.",
       "karaoke": [
         {
-          "word": "Seven",
-          "startFrame": 1288,
+          "word": "One",
+          "startFrame": 1109,
+          "endFrame": 1113
+        },
+        {
+          "word": "flat.",
+          "startFrame": 1114,
+          "endFrame": 1122
+        },
+        {
+          "word": "One",
+          "startFrame": 1132,
+          "endFrame": 1141
+        },
+        {
+          "word": "bent",
+          "startFrame": 1142,
+          "endFrame": 1151
+        },
+        {
+          "word": "into",
+          "startFrame": 1152,
+          "endFrame": 1162
+        },
+        {
+          "word": "an",
+          "startFrame": 1163,
+          "endFrame": 1167
+        },
+        {
+          "word": "arch.",
+          "startFrame": 1168,
+          "endFrame": 1171
+        }
+      ]
+    },
+    {
+      "text": "He drops a coin on the flat one. It sags.",
+      "karaoke": [
+        {
+          "word": "He",
+          "startFrame": 1187,
+          "endFrame": 1189
+        },
+        {
+          "word": "drops",
+          "startFrame": 1190,
+          "endFrame": 1193
+        },
+        {
+          "word": "a",
+          "startFrame": 1194,
+          "endFrame": 1200
+        },
+        {
+          "word": "coin",
+          "startFrame": 1201,
+          "endFrame": 1205
+        },
+        {
+          "word": "on",
+          "startFrame": 1206,
+          "endFrame": 1212
+        },
+        {
+          "word": "the",
+          "startFrame": 1213,
+          "endFrame": 1215
+        },
+        {
+          "word": "flat",
+          "startFrame": 1216,
+          "endFrame": 1221
+        },
+        {
+          "word": "one.",
+          "startFrame": 1222,
+          "endFrame": 1227
+        },
+        {
+          "word": "It",
+          "startFrame": 1237,
+          "endFrame": 1240
+        },
+        {
+          "word": "sags.",
+          "startFrame": 1241,
+          "endFrame": 1258
+        }
+      ]
+    },
+    {
+      "text": "He drops coin after coin on the curved one.",
+      "karaoke": [
+        {
+          "word": "He",
+          "startFrame": 1270,
+          "endFrame": 1271
+        },
+        {
+          "word": "drops",
+          "startFrame": 1272,
+          "endFrame": 1277
+        },
+        {
+          "word": "coin",
+          "startFrame": 1278,
+          "endFrame": 1290
+        },
+        {
+          "word": "after",
+          "startFrame": 1291,
           "endFrame": 1297
         },
         {
-          "word": "days?",
+          "word": "coin",
           "startFrame": 1298,
           "endFrame": 1307
         },
         {
-          "word": "The",
-          "startFrame": 1326,
-          "endFrame": 1330
+          "word": "on",
+          "startFrame": 1308,
+          "endFrame": 1315
         },
         {
-          "word": "guard",
-          "startFrame": 1331,
-          "endFrame": 1337
+          "word": "the",
+          "startFrame": 1316,
+          "endFrame": 1321
         },
         {
-          "word": "laughs.",
-          "startFrame": 1338,
-          "endFrame": 1346
+          "word": "curved",
+          "startFrame": 1322,
+          "endFrame": 1333
+        },
+        {
+          "word": "one.",
+          "startFrame": 1334,
+          "endFrame": 1339
         }
       ]
     },
     {
-      "text": "The lift was only stuck for seven minutes.",
+      "text": "It holds them all.",
       "karaoke": [
         {
-          "word": "The",
+          "word": "It",
+          "startFrame": 1353,
+          "endFrame": 1356
+        },
+        {
+          "word": "holds",
+          "startFrame": 1357,
+          "endFrame": 1365
+        },
+        {
+          "word": "them",
+          "startFrame": 1366,
+          "endFrame": 1371
+        },
+        {
+          "word": "all.",
           "startFrame": 1372,
-          "endFrame": 1377
-        },
-        {
-          "word": "lift",
-          "startFrame": 1378,
-          "endFrame": 1383
-        },
-        {
-          "word": "was",
-          "startFrame": 1384,
-          "endFrame": 1387
-        },
-        {
-          "word": "only",
-          "startFrame": 1388,
-          "endFrame": 1393
-        },
-        {
-          "word": "stuck",
-          "startFrame": 1394,
-          "endFrame": 1402
-        },
-        {
-          "word": "for",
-          "startFrame": 1403,
-          "endFrame": 1408
-        },
-        {
-          "word": "seven",
-          "startFrame": 1409,
-          "endFrame": 1416
-        },
-        {
-          "word": "minutes.",
-          "startFrame": 1417,
-          "endFrame": 1425
+          "endFrame": 1380
         }
       ]
     },
     {
-      "text": "Your beard was never real. Neither were the seven days.",
+      "text": "The boss snorts. 'Paper is not concrete.'",
       "karaoke": [
         {
-          "word": "Your",
-          "startFrame": 1449,
-          "endFrame": 1454
+          "word": "The",
+          "startFrame": 1395,
+          "endFrame": 1395
         },
         {
-          "word": "beard",
-          "startFrame": 1455,
-          "endFrame": 1461
+          "word": "boss",
+          "startFrame": 1396,
+          "endFrame": 1401
         },
         {
-          "word": "was",
-          "startFrame": 1462,
+          "word": "snorts.",
+          "startFrame": 1402,
+          "endFrame": 1413
+        },
+        {
+          "word": "'Paper",
+          "startFrame": 1426,
+          "endFrame": 1435
+        },
+        {
+          "word": "is",
+          "startFrame": 1436,
+          "endFrame": 1443
+        },
+        {
+          "word": "not",
+          "startFrame": 1444,
+          "endFrame": 1452
+        },
+        {
+          "word": "concrete.'",
+          "startFrame": 1453,
           "endFrame": 1467
-        },
+        }
+      ]
+    },
+    {
+      "text": "The engineer just smiles. The shape is the same.",
+      "karaoke": [
         {
-          "word": "never",
-          "startFrame": 1468,
-          "endFrame": 1473
-        },
-        {
-          "word": "real.",
-          "startFrame": 1474,
+          "word": "The",
+          "startFrame": 1483,
           "endFrame": 1485
         },
         {
-          "word": "Neither",
-          "startFrame": 1502,
-          "endFrame": 1507
+          "word": "engineer",
+          "startFrame": 1486,
+          "endFrame": 1491
         },
         {
-          "word": "were",
-          "startFrame": 1508,
-          "endFrame": 1513
+          "word": "just",
+          "startFrame": 1492,
+          "endFrame": 1498
         },
         {
-          "word": "the",
-          "startFrame": 1514,
-          "endFrame": 1516
+          "word": "smiles.",
+          "startFrame": 1499,
+          "endFrame": 1505
         },
         {
-          "word": "seven",
-          "startFrame": 1517,
-          "endFrame": 1524
+          "word": "The",
+          "startFrame": 1518,
+          "endFrame": 1521
         },
         {
-          "word": "days.",
-          "startFrame": 1525,
+          "word": "shape",
+          "startFrame": 1522,
           "endFrame": 1533
-        }
-      ]
-    },
-    {
-      "text": "Only the panic was.",
-      "karaoke": [
+        },
         {
-          "word": "Only",
-          "startFrame": 1557,
-          "endFrame": 1568
+          "word": "is",
+          "startFrame": 1534,
+          "endFrame": 1540
         },
         {
           "word": "the",
-          "startFrame": 1569,
-          "endFrame": 1579
+          "startFrame": 1541,
+          "endFrame": 1543
         },
         {
-          "word": "panic",
-          "startFrame": 1580,
-          "endFrame": 1591
-        },
-        {
-          "word": "was.",
-          "startFrame": 1592,
-          "endFrame": 1603
+          "word": "same.",
+          "startFrame": 1544,
+          "endFrame": 1550
         }
       ]
     },
     {
-      "text": "Follow for more stories that mess with your head.",
+      "text": "Meanwhile, the river keeps rising.",
       "karaoke": [
         {
-          "word": "Follow",
-          "startFrame": 1608,
-          "endFrame": 1615
+          "word": "Meanwhile,",
+          "startFrame": 1561,
+          "endFrame": 1575
         },
         {
-          "word": "for",
-          "startFrame": 1616,
-          "endFrame": 1623
+          "word": "the",
+          "startFrame": 1576,
+          "endFrame": 1589
         },
         {
-          "word": "more",
-          "startFrame": 1624,
+          "word": "river",
+          "startFrame": 1590,
+          "endFrame": 1603
+        },
+        {
+          "word": "keeps",
+          "startFrame": 1604,
+          "endFrame": 1618
+        },
+        {
+          "word": "rising.",
+          "startFrame": 1619,
           "endFrame": 1632
+        }
+      ]
+    },
+    {
+      "text": "The straight dam groans. A crack runs down its face.",
+      "karaoke": [
+        {
+          "word": "The",
+          "startFrame": 1638,
+          "endFrame": 1647
         },
         {
-          "word": "stories",
-          "startFrame": 1633,
-          "endFrame": 1640
+          "word": "straight",
+          "startFrame": 1648,
+          "endFrame": 1657
         },
         {
-          "word": "that",
-          "startFrame": 1641,
-          "endFrame": 1648
+          "word": "dam",
+          "startFrame": 1658,
+          "endFrame": 1667
         },
         {
-          "word": "mess",
-          "startFrame": 1649,
-          "endFrame": 1656
+          "word": "groans.",
+          "startFrame": 1668,
+          "endFrame": 1677
         },
         {
-          "word": "with",
-          "startFrame": 1657,
-          "endFrame": 1664
+          "word": "A",
+          "startFrame": 1678,
+          "endFrame": 1687
         },
         {
-          "word": "your",
-          "startFrame": 1665,
-          "endFrame": 1672
+          "word": "crack",
+          "startFrame": 1688,
+          "endFrame": 1697
         },
         {
-          "word": "head.",
-          "startFrame": 1673,
-          "endFrame": 1681
+          "word": "runs",
+          "startFrame": 1698,
+          "endFrame": 1707
+        },
+        {
+          "word": "down",
+          "startFrame": 1708,
+          "endFrame": 1718
+        },
+        {
+          "word": "its",
+          "startFrame": 1719,
+          "endFrame": 1728
+        },
+        {
+          "word": "face.",
+          "startFrame": 1729,
+          "endFrame": 1738
+        }
+      ]
+    },
+    {
+      "text": "The water finds the crack. And pushes.",
+      "karaoke": [
+        {
+          "word": "The",
+          "startFrame": 1743,
+          "endFrame": 1746
+        },
+        {
+          "word": "water",
+          "startFrame": 1747,
+          "endFrame": 1754
+        },
+        {
+          "word": "finds",
+          "startFrame": 1755,
+          "endFrame": 1765
+        },
+        {
+          "word": "the",
+          "startFrame": 1766,
+          "endFrame": 1770
+        },
+        {
+          "word": "crack.",
+          "startFrame": 1771,
+          "endFrame": 1777
+        },
+        {
+          "word": "And",
+          "startFrame": 1778,
+          "endFrame": 1794
+        },
+        {
+          "word": "pushes.",
+          "startFrame": 1795,
+          "endFrame": 1806
+        }
+      ]
+    },
+    {
+      "text": "The river hits hardest. The curved dam holds.",
+      "karaoke": [
+        {
+          "word": "The",
+          "startFrame": 1822,
+          "endFrame": 1824
+        },
+        {
+          "word": "river",
+          "startFrame": 1825,
+          "endFrame": 1830
+        },
+        {
+          "word": "hits",
+          "startFrame": 1831,
+          "endFrame": 1839
+        },
+        {
+          "word": "hardest.",
+          "startFrame": 1840,
+          "endFrame": 1848
+        },
+        {
+          "word": "The",
+          "startFrame": 1861,
+          "endFrame": 1863
+        },
+        {
+          "word": "curved",
+          "startFrame": 1864,
+          "endFrame": 1870
+        },
+        {
+          "word": "dam",
+          "startFrame": 1871,
+          "endFrame": 1878
+        },
+        {
+          "word": "holds.",
+          "startFrame": 1879,
+          "endFrame": 1890
+        }
+      ]
+    },
+    {
+      "text": "The straight dam takes the same river — and bursts.",
+      "karaoke": [
+        {
+          "word": "The",
+          "startFrame": 1905,
+          "endFrame": 1912
+        },
+        {
+          "word": "straight",
+          "startFrame": 1913,
+          "endFrame": 1921
+        },
+        {
+          "word": "dam",
+          "startFrame": 1922,
+          "endFrame": 1929
+        },
+        {
+          "word": "takes",
+          "startFrame": 1930,
+          "endFrame": 1938
+        },
+        {
+          "word": "the",
+          "startFrame": 1939,
+          "endFrame": 1946
+        },
+        {
+          "word": "same",
+          "startFrame": 1947,
+          "endFrame": 1955
+        },
+        {
+          "word": "river",
+          "startFrame": 1956,
+          "endFrame": 1963
+        },
+        {
+          "word": "—",
+          "startFrame": 1964,
+          "endFrame": 1972
+        },
+        {
+          "word": "and",
+          "startFrame": 1973,
+          "endFrame": 1980
+        },
+        {
+          "word": "bursts.",
+          "startFrame": 1981,
+          "endFrame": 1989
         }
       ]
     }
@@ -892,215 +1157,224 @@ export const SPEC: TimedLayeredSpec = {
   "niche": "WHAT IF",
   "shots": [
     {
-      "bg": "bg-00.jpg",
+      "bg": "bg-02.jpg",
       "bgMotion": "zoom-in",
-      "char": "char-01.png",
-      "charMotion": "static",
+      "char": "char-00.png",
+      "charMotion": "bob",
       "line": 0,
       "startFrame": 0,
-      "endFrame": 48
-    },
-    {
-      "bg": "bg-05.jpg",
-      "bgMotion": "zoom-in",
-      "char": null,
-      "charMotion": "static",
-      "line": 1,
-      "startFrame": 49,
       "endFrame": 83
     },
     {
       "bg": "bg-01.jpg",
       "bgMotion": "pan-left",
-      "char": null,
+      "char": "char-01.png",
       "charMotion": "static",
-      "line": 2,
+      "line": 1,
       "startFrame": 84,
-      "endFrame": 151
-    },
-    {
-      "bg": "bg-00.jpg",
-      "bgMotion": "zoom-in",
-      "char": "char-00.png",
-      "charMotion": "static",
-      "line": 3,
-      "startFrame": 152,
-      "endFrame": 229
+      "endFrame": 157
     },
     {
       "bg": "bg-00.jpg",
       "bgMotion": "zoom-out",
-      "char": "char-01.png",
-      "charMotion": "bob",
-      "line": 4,
-      "startFrame": 230,
-      "endFrame": 295
+      "char": null,
+      "charMotion": "static",
+      "line": 2,
+      "startFrame": 158,
+      "endFrame": 233
     },
     {
       "bg": "bg-01.jpg",
       "bgMotion": "zoom-in",
       "char": null,
       "charMotion": "static",
-      "line": 5,
-      "startFrame": 296,
-      "endFrame": 359
+      "line": 3,
+      "startFrame": 234,
+      "endFrame": 347
     },
     {
-      "bg": "bg-00.jpg",
-      "bgMotion": "pan-left",
-      "char": "char-02.png",
-      "charMotion": "static",
-      "line": 6,
-      "startFrame": 360,
-      "endFrame": 434
-    },
-    {
-      "bg": "bg-06.jpg",
-      "bgMotion": "zoom-in",
+      "bg": "bg-02.jpg",
+      "bgMotion": "pan-right",
       "char": null,
       "charMotion": "static",
-      "line": 7,
-      "startFrame": 435,
-      "endFrame": 474
+      "line": 4,
+      "startFrame": 348,
+      "endFrame": 428
+    },
+    {
+      "bg": "bg-03.jpg",
+      "bgMotion": "zoom-in",
+      "char": "char-02.png",
+      "charMotion": "static",
+      "line": 5,
+      "startFrame": 429,
+      "endFrame": 531
     },
     {
       "bg": "bg-02.jpg",
       "bgMotion": "zoom-in",
       "char": "char-03.png",
       "charMotion": "bob",
-      "line": 8,
-      "startFrame": 475,
-      "endFrame": 578
+      "line": 6,
+      "startFrame": 532,
+      "endFrame": 614
     },
     {
-      "bg": "bg-02.jpg",
+      "bg": "bg-03.jpg",
+      "bgMotion": "pan-left",
+      "char": "char-00.png",
+      "charMotion": "bob",
+      "line": 7,
+      "startFrame": 615,
+      "endFrame": 692
+    },
+    {
+      "bg": "bg-01.jpg",
+      "bgMotion": "zoom-out",
+      "char": "char-04.png",
+      "charMotion": "bob",
+      "line": 8,
+      "startFrame": 693,
+      "endFrame": 772
+    },
+    {
+      "bg": "bg-05.jpg",
       "bgMotion": "zoom-in",
       "char": null,
       "charMotion": "static",
       "line": 9,
-      "startFrame": 579,
-      "endFrame": 627
+      "startFrame": 773,
+      "endFrame": 848
     },
     {
-      "bg": "bg-03.jpg",
-      "bgMotion": "zoom-in",
-      "char": "char-04.png",
+      "bg": "bg-02.jpg",
+      "bgMotion": "pan-left",
+      "char": null,
       "charMotion": "static",
       "line": 10,
-      "startFrame": 628,
-      "endFrame": 718
+      "startFrame": 849,
+      "endFrame": 938
     },
     {
-      "bg": "bg-03.jpg",
+      "bg": "bg-01.jpg",
       "bgMotion": "zoom-in",
       "char": null,
       "charMotion": "static",
       "line": 11,
-      "startFrame": 719,
-      "endFrame": 800
+      "startFrame": 939,
+      "endFrame": 1001
     },
     {
-      "bg": "bg-00.jpg",
+      "bg": "bg-04.jpg",
       "bgMotion": "zoom-in",
       "char": "char-05.png",
-      "charMotion": "bob",
+      "charMotion": "static",
       "line": 12,
-      "startFrame": 801,
-      "endFrame": 898
+      "startFrame": 1002,
+      "endFrame": 1104
+    },
+    {
+      "bg": "bg-04.jpg",
+      "bgMotion": "zoom-in",
+      "char": null,
+      "charMotion": "static",
+      "line": 13,
+      "startFrame": 1105,
+      "endFrame": 1185
+    },
+    {
+      "bg": "bg-06.jpg",
+      "bgMotion": "zoom-in",
+      "char": null,
+      "charMotion": "static",
+      "line": 14,
+      "startFrame": 1186,
+      "endFrame": 1267
     },
     {
       "bg": "bg-07.jpg",
       "bgMotion": "zoom-in",
       "char": null,
       "charMotion": "static",
-      "line": 13,
-      "startFrame": 899,
-      "endFrame": 944
-    },
-    {
-      "bg": "bg-01.jpg",
-      "bgMotion": "pan-right",
-      "char": "char-06.png",
-      "charMotion": "bob",
-      "line": 14,
-      "startFrame": 945,
-      "endFrame": 1030
-    },
-    {
-      "bg": "bg-00.jpg",
-      "bgMotion": "zoom-in",
-      "char": "char-06.png",
-      "charMotion": "bob",
       "line": 15,
-      "startFrame": 1031,
-      "endFrame": 1105
+      "startFrame": 1268,
+      "endFrame": 1350
     },
     {
-      "bg": "bg-04.jpg",
-      "bgMotion": "zoom-in",
+      "bg": "bg-07.jpg",
+      "bgMotion": "zoom-out",
       "char": null,
       "charMotion": "static",
       "line": 16,
-      "startFrame": 1106,
-      "endFrame": 1198
+      "startFrame": 1351,
+      "endFrame": 1391
     },
     {
-      "bg": "bg-04.jpg",
+      "bg": "bg-03.jpg",
       "bgMotion": "zoom-in",
-      "char": "char-08.png",
+      "char": "char-06.png",
       "charMotion": "static",
       "line": 17,
-      "startFrame": 1199,
-      "endFrame": 1283
+      "startFrame": 1392,
+      "endFrame": 1481
     },
     {
-      "bg": "bg-04.jpg",
-      "bgMotion": "zoom-in",
-      "char": "char-10.png",
-      "charMotion": "static",
-      "line": 18,
-      "startFrame": 1284,
-      "endFrame": 1370
-    },
-    {
-      "bg": "bg-04.jpg",
+      "bg": "bg-03.jpg",
       "bgMotion": "zoom-in",
       "char": "char-07.png",
       "charMotion": "static",
-      "line": 19,
-      "startFrame": 1371,
-      "endFrame": 1447
+      "line": 18,
+      "startFrame": 1482,
+      "endFrame": 1560
     },
     {
-      "bg": "bg-00.jpg",
-      "bgMotion": "zoom-out",
-      "char": "char-09.png",
+      "bg": "bg-05.jpg",
+      "bgMotion": "zoom-in",
+      "char": null,
+      "charMotion": "static",
+      "line": 19,
+      "startFrame": 1561,
+      "endFrame": 1637
+    },
+    {
+      "bg": "bg-08.jpg",
+      "bgMotion": "zoom-in",
+      "char": null,
       "charMotion": "static",
       "line": 20,
-      "startFrame": 1448,
-      "endFrame": 1556
+      "startFrame": 1638,
+      "endFrame": 1742
     },
     {
-      "bg": "bg-00.jpg",
-      "bgMotion": "zoom-in",
-      "char": "char-09.png",
+      "bg": "bg-08.jpg",
+      "bgMotion": "pan-right",
+      "char": null,
       "charMotion": "static",
       "line": 21,
-      "startFrame": 1557,
-      "endFrame": 1607
+      "startFrame": 1743,
+      "endFrame": 1820
     },
     {
-      "bg": "bg-00.jpg",
+      "bg": "bg-02.jpg",
       "bgMotion": "zoom-out",
-      "char": "char-00.png",
+      "char": null,
       "charMotion": "static",
       "line": 22,
-      "startFrame": 1608,
-      "endFrame": 1681
+      "startFrame": 1821,
+      "endFrame": 1904
+    },
+    {
+      "bg": "bg-09.jpg",
+      "bgMotion": "zoom-in",
+      "char": null,
+      "charMotion": "static",
+      "line": 23,
+      "startFrame": 1905,
+      "endFrame": 1989
     }
   ],
-  "target_duration_seconds": 60,
-  "title": "You're Trapped in a Lift for 7 Days",
+  "target_duration_seconds": 66,
+  "title": "Why Perfect Dams Don't Work",
   "voice": "avocado_v2:MAI_03",
-  "totalFrames": 1682
+  "totalFrames": 1990
 };
