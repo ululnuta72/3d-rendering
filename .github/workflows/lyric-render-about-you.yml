@@ -1,0 +1,100 @@
+# Lyric video render — "About You" (The 1975), vscode-lyric-studio sample.
+#
+# Why this runs on GitHub Actions instead of locally:
+# the 120fps master (1260 frames, SwiftShader software GL) needs ~4h and
+# >1 GB RAM, but the local VM only has ~214-989 MB available — 40 local
+# attempts all died (early crash "page.evaluate: Target page, context or
+# browser has been closed", or the ~frame-126 wall). The standard runner
+# for a PUBLIC repo is 4 vCPU + 16 GB RAM, free, 6h/job limit.
+#
+# What it does (single job, no matrix — the render loop is sequential):
+#   1. Node 24 + Playwright 1.65.2 (pinned to the version the sample was
+#      built and lint-verified with locally) + Chromium + ffmpeg.
+#   2. Start the lyric studio server (server.mjs, port 4174) and wait
+#      until it answers.
+#   3. Render the 120fps master with render_120fps.mjs (headless Chromium,
+#      frame-by-frame __seek + toDataURL piped to ffmpeg, Rec.709 CRF 14,
+#      AAC 320k; the script ffprobe-verifies the output itself).
+#   4. TikTok HD 60fps via tiktok_prep.mjs + a 720p lite for phone viewing.
+#   5. Publish all three files to a GitHub Release (tag
+#      lyric-about-you-<run_id>) and as a 7-day artifact backup.
+#
+# Trigger: manual (workflow_dispatch) only. Dispatch from the API after
+# pushing this file; the run takes ~4h at local speed (possibly faster
+# on 4 vCPU). Audio is already in the repo (assets/edit.wav, iTunes 30s
+# preview) — nothing is downloaded at render time.
+
+name: Lyric render — About You
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install Playwright + Chromium
+        working-directory: lyric-studio/about-you
+        run: |
+          npm install
+          npx playwright install chromium --with-deps
+
+      - name: Install ffmpeg
+        run: |
+          command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          ffmpeg -version | head -1
+          ffprobe -version | head -1
+
+      - name: Start studio server
+        working-directory: lyric-studio/about-you
+        run: |
+          node server.mjs > server.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -sf -o /dev/null http://127.0.0.1:4174/; then echo "server up after ${i}s"; break; fi
+            sleep 1
+          done
+          curl -sf -o /dev/null http://127.0.0.1:4174/ || { echo "server did not start"; cat server.log; exit 1; }
+
+      - name: Render 120fps master
+        working-directory: lyric-studio/about-you
+        env:
+          STUDIO_URL: http://127.0.0.1:4174/?capture=1
+          AUDIO_WAV: ./assets/edit.wav
+          OUTPUT_MP4: ./about-you_vscode_120fps_fhd.mp4
+        run: node render_120fps.mjs
+
+      - name: TikTok HD 60fps + 720p lite
+        working-directory: lyric-studio/about-you
+        run: |
+          node tiktok_prep.mjs about-you_vscode_120fps_fhd.mp4 about-you_TIKTOK_HD_60FPS.mp4
+          ffmpeg -y -v error -i about-you_TIKTOK_HD_60FPS.mp4 -vf scale=720:1280 -c:v libx264 -preset medium -crf 23 -c:a aac -b:a 128k -movflags +faststart about-you_lite_720p.mp4
+          ls -lh *.mp4
+
+      - name: Publish to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="lyric-about-you-${{ github.run_id }}"
+          gh release create "$TAG" --title "Lyric render — About You ${{ github.run_id }}" --notes "vscode-lyric-studio sample: About You — The 1975 (10.5s, 1080x1920 @120fps master + TikTok HD 60fps + 720p lite)" || true
+          gh release upload "$TAG" lyric-studio/about-you/about-you_vscode_120fps_fhd.mp4 lyric-studio/about-you/about-you_TIKTOK_HD_60FPS.mp4 lyric-studio/about-you/about-you_lite_720p.mp4 --clobber
+
+      - name: Upload artifacts (backup)
+        uses: actions/upload-artifact@v4
+        with:
+          name: lyric-about-you
+          path: |
+            lyric-studio/about-you/about-you_vscode_120fps_fhd.mp4
+            lyric-studio/about-you/about-you_TIKTOK_HD_60FPS.mp4
+            lyric-studio/about-you/about-you_lite_720p.mp4
+          retention-days: 7
