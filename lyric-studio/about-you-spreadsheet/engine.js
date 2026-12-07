@@ -4,8 +4,13 @@
 //   createTypographyEngine(canvas) -> { meta, renderAtTime(t), resetState() }
 //   renderAtTime(t) is a PURE function of t (deterministic per frame) and
 //   returns { finite: true }. The render script drives it via window.__seek.
-// No camera movement by design (a spreadsheet screen recording doesn't move;
-// motion comes from typing, the selection border, chart growth, status bar).
+// V2 (7 Des 2026 — user verdict on v1: "no effects at all"): the camera is
+// ALWAYS moving — slow drift + zoom into the active cell on each sung word,
+// a quick zoom to the formula bar on each line change — and every beat
+// (BPM 96) punches: the active cell pulses, the chart bars SLAM, a row
+// sweep crosses the active row. The cursor FLIES (eased glide) between
+// cells instead of jumping. Camera = canvas transforms, all eased, all a
+// pure function of t (deterministic per frame, seek-safe).
 // No WebGL — plain 2D canvas, so per-frame cost is tiny (text + rects).
 // ============================================================================
 
@@ -59,6 +64,93 @@ const cellRect = (row, col) => ({
   w: LAYOUT.colWidths[col],
   h: LAYOUT.rowH,
 });
+
+// --- V2 camera -------------------------------------------------------------
+// Keyframes { t, cx, cy, s, ease } — ease applies to the segment STARTING
+// at this keyframe: 'hold' = sit on the shot, rush to the next at the end
+// (one shot per sung word); 'smooth' = smoothstep across the whole segment
+// (drifts, line-change zooms, outro pull-backs). Cell centers: A2 (135,408),
+// B2 (275,408), C2 (410,408), D2 (515,408), E2 (610,408), F2 (780,408),
+// H2 #DIV/0! (992,408), A3 (135,504), B3 (275,504); formula bar (540,166);
+// chart (540,850). No static hold longer than ~2s; framing changes every
+// 2-3s. Scale never drops below 1.0 (never zoom out past the full sheet).
+const CAM_KEYS = [
+  { t: 0.00, cx: 540, cy: 960, s: 1.00, ease: 'smooth' }, // full sheet
+  { t: 0.28, cx: 135, cy: 408, s: 1.30, ease: 'hold' },   // Do
+  { t: 0.56, cx: 275, cy: 408, s: 1.30, ease: 'hold' },   // you
+  { t: 0.88, cx: 410, cy: 408, s: 1.30, ease: 'hold' },   // think
+  { t: 1.50, cx: 515, cy: 408, s: 1.35, ease: 'hold' },   // I
+  { t: 2.52, cx: 610, cy: 408, s: 1.30, ease: 'hold' },   // have
+  { t: 3.12, cx: 886, cy: 408, s: 1.25, ease: 'smooth' }, // forgotten + #DIV/0!
+  { t: 4.00, cx: 780, cy: 408, s: 1.35, ease: 'smooth' }, // settle on F2
+  { t: 5.27, cx: 540, cy: 166, s: 1.55, ease: 'smooth' }, // formula bar, line change
+  { t: 5.70, cx: 135, cy: 504, s: 1.30, ease: 'hold' },   // About
+  { t: 6.40, cx: 275, cy: 504, s: 1.35, ease: 'hold' },   // you?
+  { t: 7.26, cx: 540, cy: 850, s: 1.15, ease: 'smooth' }, // pull back to chart
+  { t: 9.00, cx: 540, cy: 850, s: 1.10, ease: 'smooth' }, // settle, Saved
+  { t: 10.50, cx: 540, cy: 960, s: 1.05, ease: 'smooth' },// final wide
+];
+
+function cameraAt(t) {
+  if (t <= CAM_KEYS[0].t) return CAM_KEYS[0];
+  for (let i = 0; i < CAM_KEYS.length - 1; i++) {
+    const a = CAM_KEYS[i];
+    const b = CAM_KEYS[i + 1];
+    if (t >= a.t && t <= b.t) {
+      const u = (t - a.t) / (b.t - a.t);
+      const e = a.ease === 'hold' ? smoothstep(0.7, 1.0, u) : smoothstep(0, 1, u);
+      return {
+        cx: a.cx + (b.cx - a.cx) * e,
+        cy: a.cy + (b.cy - a.cy) * e,
+        s: a.s + (b.s - a.s) * e,
+      };
+    }
+  }
+  return CAM_KEYS[CAM_KEYS.length - 1];
+}
+
+// --- V2 beat punch (BPM 96, beat every 0.625s, phase 0.6083) ---------------
+const BEAT_INTERVAL = 60 / META.bpm;
+function beatPulseAt(t) {
+  // 1.0 exactly on the beat, linear decay to 0 over 0.22s. 0 before the
+  // first beat of the clip.
+  const k = Math.floor((t - META.beatPhase) / BEAT_INTERVAL);
+  if (k < 0) return 0;
+  return Math.max(0, 1 - (t - (META.beatPhase + k * BEAT_INTERVAL)) / 0.22);
+}
+function beatSweepAt(t) {
+  // 0..1 progress through the current beat interval (row-sweep position).
+  const k = Math.floor((t - META.beatPhase) / BEAT_INTERVAL);
+  if (k < 0) return 0;
+  return clamp((t - (META.beatPhase + k * BEAT_INTERVAL)) / BEAT_INTERVAL, 0, 1);
+}
+
+// --- V2 flying cursor ------------------------------------------------------
+// Selection rect (TOP-LEFT corner + size) gliding from the previous
+// word's cell to the current word's cell over 0.18s after each onset —
+// pure function of t. The draw code uses x/y as top-left, so this must
+// return top-left, not the cell center.
+function selectionRectAt(t) {
+  let idx = -1;
+  for (let i = 0; i < WORDS.length; i++) {
+    if (t >= WORDS[i].t0 && t < WORDS[i].t1) { idx = i; break; }
+  }
+  if (idx === -1) idx = t < WORDS[0].t0 ? 0 : WORDS.length - 1;
+  const w = WORDS[idx];
+  const cur = cellRect(w.row, w.col);
+  const curC = { x: cur.x, y: cur.y, w: cur.w, h: cur.h };
+  if (idx === 0 || t - w.t0 >= 0.18) return curC;
+  const prev = WORDS[idx - 1];
+  const pr = cellRect(prev.row, prev.col);
+  const prevC = { x: pr.x, y: pr.y, w: pr.w, h: pr.h };
+  const u = easeOutCubic((t - w.t0) / 0.18);
+  return {
+    x: prevC.x + (curC.x - prevC.x) * u,
+    y: prevC.y + (curC.y - prevC.y) * u,
+    w: prevC.w + (curC.w - prevC.w) * u,
+    h: curC.h,
+  };
+}
 
 function activeWordAt(t) {
   for (const w of WORDS) if (t >= w.t0 && t < w.t1) return w;
@@ -197,21 +289,34 @@ export async function createTypographyEngine(canvas) {
     text('LYRICS', colX[0] + LAYOUT.cellPadX, rowTop(0) + LAYOUT.rowH / 2,
       `400 24px ${FONT}`, C.rowNum);
 
-    // Word cells
+    // Row sweep on every beat: a translucent green band glides across the
+    // active row, left to right, once per beat interval.
+    if (active && t >= META.beatPhase) {
+      const sweep = beatSweepAt(t);
+      const bandX = LAYOUT.gutterW + sweep * (W - LAYOUT.gutterW);
+      ctx.fillStyle = `rgba(51,196,129,${(0.10 * (1 - sweep)).toFixed(3)})`;
+      ctx.fillRect(bandX - 60, rowTop(active.row), 120, LAYOUT.rowH);
+    }
+
+    // Word cells — the selection border FLIES (glides) between cells; the
+    // active word punches on every beat (text scale + border + fill).
+    const sel = active ? selectionRectAt(t) : null;
+    const pulse = active ? beatPulseAt(t) : 0;
     for (const w of WORDS) {
       if (t < w.t0) continue;
       const r = cellRect(w.row, w.col);
       const isActive = active === w;
-      if (isActive) {
-        rect(r.x, r.y, r.w, r.h, C.greenFill);
+      if (isActive && sel) {
+        ctx.fillStyle = `rgba(51,196,129,${(0.10 + 0.10 * pulse).toFixed(3)})`;
+        ctx.fillRect(sel.x, sel.y, sel.w, sel.h);
         ctx.strokeStyle = C.greenBright;
-        ctx.lineWidth = 3;
-        ctx.strokeRect(r.x + 1.5, r.y + 1.5, r.w - 3, r.h - 3);
+        ctx.lineWidth = 3 + 3 * pulse;
+        ctx.strokeRect(sel.x + 1.5, sel.y + 1.5, sel.w - 3, sel.h - 3);
       }
-      // Pop-in on onset (first 0.08s)
+      // Pop-in on onset (first 0.08s) + beat punch on the active word
       const popAge = t - w.t0;
       const px = popAge < 0.08 ? 1 + 0.10 * (1 - popAge / 0.08) : 1;
-      const fs = Math.round(LAYOUT.fontPx * px);
+      const fs = Math.round(LAYOUT.fontPx * px * (isActive ? 1 + 0.07 * pulse : 1));
       ctx.font = `600 ${fs}px ${FONT}`;
       ctx.fillStyle = '#ffffff';
       ctx.textAlign = 'left';
@@ -263,10 +368,13 @@ export async function createTypographyEngine(canvas) {
     WORDS.forEach((w, i) => {
       const dur = w.t1 - w.t0;
       const full = (dur / CHART.maxValue) * maxH;
-      const grow = easeOutCubic((t - w.t0) / (w.t1 - w.t0));
-      const h = full * grow;
-      const bx = x0 + i * (barW + gap);
+      // SLAM: 70% of the height in the first 0.18s, the rest settles over
+      // the word — plus a beat punch on the bar being sung.
+      const age = t - w.t0;
+      const grow = 0.7 * smoothstep(0, 0.18, age) + 0.3 * easeOutCubic(age / dur);
       const isNow = t >= w.t0 && t < w.t1;
+      const h = full * grow * (isNow ? 1 + 0.06 * beatPulseAt(t) : 1);
+      const bx = x0 + i * (barW + gap);
       const isDone = t >= w.t1;
       if (h > 0.5) {
         rect(bx, baseY - h, barW, h, isNow ? C.barNow : C.barDone);
@@ -313,10 +421,16 @@ export async function createTypographyEngine(canvas) {
     const t = clamp(rawT, 0, META.duration);
     const fadeIn = smoothstep(0, 0.15, t);
     const fadeOut = 1 - smoothstep(10.05, 10.5, t);
+    const cam = cameraAt(t);
     ctx.save();
     ctx.globalAlpha = fadeIn * fadeOut;
     ctx.clearRect(0, 0, W, H);
-    rect(0, 0, W, H, C.gridBg);
+    // Oversized background so zoomed edges never show a gap (max zoom 1.55
+    // on the formula bar shows scene y down to -453).
+    rect(-400, -700, W + 800, H + 1400, C.gridBg);
+    ctx.translate(W / 2, H / 2);
+    ctx.scale(cam.s, cam.s);
+    ctx.translate(-cam.cx, -cam.cy);
     drawChrome(t);
     drawGrid(t);
     drawChart(t);

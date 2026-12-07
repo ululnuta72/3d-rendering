@@ -29,8 +29,12 @@
 //   - EXACTLY ONE error joke: helper cell H2 shows #DIV/0! (=1/0) appearing
 //     on the word "forgotten" — "can't divide the feeling". Everything else
 //     stays clean.
-//   - NO camera movement (a spreadsheet screen recording doesn't move; the
-//     motion comes from typing, border jumps, chart growth). Flat 2D canvas.
+//   - V2 (7 Des 2026 — user verdict on v1: "no effects at all"): camera
+//     ALWAYS moving (drift + zoom to the active cell per word, zoom to the
+//     formula bar on line change), beat punch every 0.625s (BPM 96: active
+//     cell pulses, chart bars SLAM, row sweep), cursor FLIES between cells.
+//     See engine.js CAM_KEYS / beatPulseAt / selectionRectAt. All word
+//     timings, formulas, chart data and the #DIV/0! joke UNCHANGED from v1.
 // ============================================================================
 
 export const META = {

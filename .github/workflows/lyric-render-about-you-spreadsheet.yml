@@ -6,15 +6,12 @@
 # typography, 1080x1920 @120fps), but the audience is everyone who has
 # ever opened a spreadsheet — not just programmers.
 #
-# Engine: NEW 2D canvas engine (no WebGL) — same render contract as the
-# vscode engine (createTypographyEngine -> { meta, renderAtTime, resetState },
-# window.__seek(t), #stage canvas). Diagnostic 1s render locally: 120/120
-# frames in 10.0s (~18.4 render-fps, ~180x faster per frame than the vscode
-# WebGL engine), so the full 1260-frame render should take only a few
-# minutes on the runner — but it still runs here, never locally, because
-# the local VM cannot hold a long Chrome + SwiftShader render (40 crashes
-# on the vscode sample). Standard runner for a PUBLIC repo: 4 vCPU + 16 GB
-# RAM, free, 6h/job limit.
+# V2 (7 Des 2026 — user verdict on v1: "no effects at all"): engine now
+# has a camera that is always moving (drift + zoom to the active cell per
+# word, zoom to the formula bar on line change), a beat punch every 0.625s
+# (BPM 96: active cell pulses, chart bars SLAM, row sweep), and a cursor
+# that FLIES between cells. Output filenames are v2-distinct so v1 files
+# in the release history are not overwritten.
 #
 # What it does (single job, no matrix — the render loop is sequential):
 #   1. Node 24 + Playwright 1.65.2 (pinned) + Chromium + ffmpeg.
@@ -78,14 +75,14 @@ jobs:
         env:
           STUDIO_URL: http://127.0.0.1:4174/?capture=1
           AUDIO_WAV: ./assets/edit.wav
-          OUTPUT_MP4: ./about-you_spreadsheet_120fps_fhd.mp4
+          OUTPUT_MP4: ./about-you_spreadsheet_v2_120fps_fhd.mp4
         run: node render_120fps.mjs
 
       - name: TikTok HD 60fps + 720p lite
         working-directory: lyric-studio/about-you-spreadsheet
         run: |
-          node tiktok_prep.mjs about-you_spreadsheet_120fps_fhd.mp4 about-you_spreadsheet_TIKTOK_HD_60FPS.mp4
-          ffmpeg -y -v error -i about-you_spreadsheet_TIKTOK_HD_60FPS.mp4 -vf scale=720:1280 -c:v libx264 -preset medium -crf 23 -c:a aac -b:a 128k -movflags +faststart about-you_spreadsheet_lite_720p.mp4
+          node tiktok_prep.mjs about-you_spreadsheet_v2_120fps_fhd.mp4 about-you_spreadsheet_v2_TIKTOK_HD_60FPS.mp4
+          ffmpeg -y -v error -i about-you_spreadsheet_v2_TIKTOK_HD_60FPS.mp4 -vf scale=720:1280 -c:v libx264 -preset medium -crf 23 -c:a aac -b:a 128k -movflags +faststart about-you_spreadsheet_v2_lite_720p.mp4
           ls -lh *.mp4
 
       - name: Publish to release
@@ -93,15 +90,15 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="lyric-spreadsheet-about-you-${{ github.run_id }}"
-          gh release create "$TAG" --title "Lyric render — About You (spreadsheet) ${{ github.run_id }}" --notes "Spreadsheet Lyric Studio demo: About You — The 1975 (10.5s, 1080x1920 @120fps master + TikTok HD 60fps + 720p lite)" || true
-          gh release upload "$TAG" lyric-studio/about-you-spreadsheet/about-you_spreadsheet_120fps_fhd.mp4 lyric-studio/about-you-spreadsheet/about-you_spreadsheet_TIKTOK_HD_60FPS.mp4 lyric-studio/about-you-spreadsheet/about-you_spreadsheet_lite_720p.mp4 --clobber
+          gh release create "$TAG" --title "Lyric render — About You (spreadsheet v2) ${{ github.run_id }}" --notes "Spreadsheet Lyric Studio demo v2 (with effects): About You — The 1975 (10.5s, 1080x1920 @120fps master + TikTok HD 60fps + 720p lite)" || true
+          gh release upload "$TAG" lyric-studio/about-you-spreadsheet/about-you_spreadsheet_v2_120fps_fhd.mp4 lyric-studio/about-you-spreadsheet/about-you_spreadsheet_v2_TIKTOK_HD_60FPS.mp4 lyric-studio/about-you-spreadsheet/about-you_spreadsheet_v2_lite_720p.mp4 --clobber
 
       - name: Upload artifacts (backup)
         uses: actions/upload-artifact@v4
         with:
           name: lyric-about-you-spreadsheet
           path: |
-            lyric-studio/about-you-spreadsheet/about-you_spreadsheet_120fps_fhd.mp4
-            lyric-studio/about-you-spreadsheet/about-you_spreadsheet_TIKTOK_HD_60FPS.mp4
-            lyric-studio/about-you-spreadsheet/about-you_spreadsheet_lite_720p.mp4
+            lyric-studio/about-you-spreadsheet/about-you_spreadsheet_v2_120fps_fhd.mp4
+            lyric-studio/about-you-spreadsheet/about-you_spreadsheet_v2_TIKTOK_HD_60FPS.mp4
+            lyric-studio/about-you-spreadsheet/about-you_spreadsheet_v2_lite_720p.mp4
           retention-days: 7
