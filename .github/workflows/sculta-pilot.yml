@@ -1,0 +1,40 @@
+name: Sculta pilot render
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Install fonts and ffmpeg
+        run: |
+          mkdir -p ~/.fonts && cp fonts/*.ttf ~/.fonts/ && fc-cache -f
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: npx remotion browser ensure
+      - name: Render ScultaProp
+        run: npx remotion render ScultaProp sculta-pilot.mp4 --concurrency=1 --timeout=300000
+      - name: Verify output
+        run: |
+          ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=width,height,nb_read_frames -show_entries format=duration -of default=noprint_wrappers=1 sculta-pilot.mp4
+          ls -la sculta-pilot.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sculta-pilot-${{ github.run_id }}
+          path: sculta-pilot.mp4
+          retention-days: 7
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "sculta-pilot-${{ github.run_id }}" sculta-pilot.mp4 --title "Sculta pilot ${{ github.run_id }}" --notes "Arch dam prop modeled with Sculta (sculta-pilot/dam.sculta), rendered in Remotion three.js."

@@ -41,6 +41,7 @@ import { Video33 } from "./videos/v33/Video33";
 import { AutoVideo } from "./videos/auto/AutoVideo";
 import { DynamicVideo } from "./videos/dynamic/DynamicVideo";
 import { LayeredVideo } from "./videos/layered/LayeredVideo";
+import { ScultaProp } from "./videos/sculta/ScultaProp";
 
 export const MyComposition = () => {
   return (
@@ -377,6 +378,14 @@ export const MyComposition = () => {
         id="LayeredVideo"
         component={LayeredVideo}
         durationInFrames={3600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="ScultaProp"
+        component={ScultaProp}
+        durationInFrames={90}
         fps={30}
         width={1080}
         height={1920}
