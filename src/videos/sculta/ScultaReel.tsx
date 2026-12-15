@@ -37,6 +37,12 @@ const loadSet = (name: string): Promise<THREE.Group> => {
             if ((obj as THREE.Mesh).isMesh) {
               obj.castShadow = true;
               obj.receiveShadow = true;
+              // Smooth shading on round parts (flat export looks faceted).
+              if (/wheel_|char_head|char_cap|dynamo|alternator|bulb|palm_trunk|_tank|core_ball|cloud|tree\d/.test(obj.name)) {
+                const mesh = obj as THREE.Mesh;
+                mesh.geometry = mesh.geometry.clone();
+                mesh.geometry.computeVertexNormals();
+              }
             }
           });
           resolve(gltf.scene);
@@ -558,18 +564,19 @@ const ShotScene: React.FC<{ shot: TimedScultaShot }> = ({ shot }) => {
   }
 
   return (
-    <AbsoluteFill style={{ backgroundColor: "#a8d4f0" }}>
+    <AbsoluteFill style={{ backgroundColor: "#7ec8f7" }}>
       <ThreeCanvas
         width={width}
         height={height}
         camera={{ fov: 42, near: 0.05, far: 700, position: shot.camera.from }}
         shadows
+        gl={{ antialias: true }}
       >
-        <fog attach="fog" args={["#a8d4f0", 190, 420]} />
-        <hemisphereLight args={["#cfe8ff", "#6a7256", 0.95]} />
+        <fog attach="fog" args={["#7ec8f7", 260, 520]} />
+        <hemisphereLight args={["#eaf6ff", "#7a8a5e", 1.25]} />
         <directionalLight
           position={[70, 110, 55]}
-          intensity={1.75}
+          intensity={2.3}
           castShadow
           shadow-mapSize-width={2048}
           shadow-mapSize-height={2048}
