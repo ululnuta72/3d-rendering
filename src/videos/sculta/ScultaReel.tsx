@@ -3,7 +3,7 @@
 // with a moving camera, character PNG overlay, big-word karaoke.
 // Special anims: ruler-crash (proof), shake (groaning tower),
 // tip-1/tip-2 (rival crane tips over, cut mid-fall).
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   AbsoluteFill,
   continueRender,
@@ -276,6 +276,7 @@ const prepareStage = (scene: THREE.Group, setName = "set-hydro"): StageRefs => {
   for (let n = 1; n <= 6; n++) {
     const g = new THREE.Group();
     g.position.set(...centers[n]);
+    g.userData.baseY = centers[n][1];
     stages.set(n, g);
   }
   const wheel = new THREE.Group();
@@ -300,10 +301,12 @@ const applyStage = (refs: StageRefs, stage: number, t: number, pop = true) => {
   for (const [n, g] of refs.stages) {
     g.visible = n <= stage;
     if (n === stage && pop) {
-      const s = t < 0.25 ? interpolate(t, [0, 0.25], [0.01, 1.12]) : interpolate(t, [0.25, 0.45], [1.12, 1], { extrapolateRight: "clamp" });
+      const s = interpolate(t, [0, 0.22, 0.34, 0.48], [0.01, 1.14, 0.96, 1], { extrapolateRight: "clamp" });
       g.scale.setScalar(Math.max(s, 0.01));
+      g.position.y = (g.userData.baseY ?? g.position.y) + interpolate(t, [0, 0.3], [5.5, 0], { easing: Easing.out(Easing.quad), extrapolateRight: "clamp" });
     } else {
       g.scale.setScalar(1);
+      if (g.userData.baseY !== undefined) g.position.y = g.userData.baseY;
     }
   }
   refs.wheel.visible = stage >= 1;
@@ -367,6 +370,79 @@ const applyAnim = (scene: THREE.Group, shot: TimedScultaShot, local: number, dur
   return scene;
 };
 
+
+/** Ambient life: idle bob, waving arm, drifting clouds, swaying trees,
+ * bobbing boat, driving car, pulsing arrows/sun. Base transforms are
+ * captured once per clone; offsets are pure functions of global frame
+ * so motion is continuous across shot cuts. */
+const polishLife = (root: THREE.Object3D, frame: number) => {
+  const t = frame / 30;
+  root.traverse((obj) => {
+    const name = obj.name;
+    if (!name) return;
+    if (obj.userData.basePos === undefined) {
+      obj.userData.basePos = obj.position.clone();
+      obj.userData.baseRotZ = obj.rotation.z;
+      obj.userData.baseScale = obj.scale.x;
+    }
+    const base = obj.userData.basePos as THREE.Vector3;
+    if (name.startsWith("char_")) {
+      obj.position.y = base.y + Math.sin(t * 2.2) * 0.09;
+      if (name === "char_armR") obj.rotation.z = obj.userData.baseRotZ + Math.sin(t * 3.4) * 0.38;
+      if (name === "char_head" || name === "char_hat" || name === "char_hatbrim")
+        obj.rotation.z = obj.userData.baseRotZ + Math.sin(t * 1.7) * 0.07;
+    } else if (name.startsWith("cloud")) {
+      obj.position.x = base.x + Math.sin(t * 0.11 + base.x) * 2.4;
+    } else if (/^tree\d/.test(name)) {
+      obj.rotation.z = obj.userData.baseRotZ + Math.sin(t * 1.3 + base.x) * 0.035;
+    } else if (name.startsWith("stage6_boat") || name === "stage6_mast") {
+      obj.position.y = base.y + Math.sin(t * 1.6) * 0.22;
+      obj.rotation.z = obj.userData.baseRotZ + Math.sin(t * 1.6 + 0.6) * 0.03;
+      obj.position.x = base.x + Math.sin(t * 0.22) * 3.2;
+    } else if (name.startsWith("stage5_car")) {
+      const drive = ((t * 2.6) % 26) - 13;
+      obj.position.x = base.x + drive;
+      if (name.includes("wheel")) obj.rotation.z = obj.userData.baseRotZ - t * 2.7;
+    } else if (name.startsWith("stage6_car")) {
+      const drive = 13 - ((t * 2.2 + 9) % 26);
+      obj.position.x = base.x + drive - 13;
+      if (name.includes("wheel")) obj.rotation.z = obj.userData.baseRotZ + t * 2.3;
+    } else if (name.startsWith("stage3_arrow")) {
+      const dir = base.x < 0 ? 1 : -1;
+      obj.position.x = base.x + dir * (0.55 + Math.sin(t * 3.2) * 0.55);
+    } else if (name === "sun") {
+      const s = obj.userData.baseScale * (1 + Math.sin(t * 1.9) * 0.045);
+      obj.scale.setScalar(s);
+    }
+  });
+};
+
+/** Gradient sky dome (deep blue zenith to warm horizon). */
+const SkyDome: React.FC = () => {
+  const mat = useMemo(() => {
+    return new THREE.ShaderMaterial({
+      side: THREE.BackSide,
+      depthWrite: false,
+      uniforms: {
+        top: { value: new THREE.Color("#2f7fe0") },
+        mid: { value: new THREE.Color("#7ec8f7") },
+        bot: { value: new THREE.Color("#ffe9c4") },
+      },
+      vertexShader: "varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+      fragmentShader:
+        "varying vec3 vP; uniform vec3 top; uniform vec3 mid; uniform vec3 bot;" +
+        "void main(){ float h = normalize(vP).y;" +
+        " vec3 c = h > 0.12 ? mix(mid, top, smoothstep(0.12, 0.65, h)) : mix(bot, mid, smoothstep(-0.08, 0.12, h));" +
+        " gl_FragColor = vec4(c, 1.0); }",
+    });
+  }, []);
+  return (
+    <mesh material={mat} renderOrder={-10}>
+      <sphereGeometry args={[320, 24, 16]} />
+    </mesh>
+  );
+};
+
 const SetModel: React.FC<{
   shot: TimedScultaShot;
   local: number;
@@ -401,6 +477,7 @@ const SetModel: React.FC<{
   // Re-apply anim each frame by rotating the prepared root.
   useEffect(() => {
     if (!root) return;
+    polishLife(root, shot.startFrame + local);
     const t = Math.min(Math.max(local / Math.max(dur - 1, 1), 0), 1);
     if (shot.anim && CLIMB_ANIMS.includes(shot.anim)) {
       const refs = root.userData.climbRefs as ClimbRefs | undefined;
@@ -579,9 +656,15 @@ const ShotScene: React.FC<{ shot: TimedScultaShot }> = ({ shot }) => {
         camera={{ fov: 42, near: 0.05, far: 700, position: shot.camera.from }}
         shadows
         gl={{ antialias: true }}
+        onCreated={({ gl }) => {
+          gl.toneMapping = THREE.ACESFilmicToneMapping;
+          gl.toneMappingExposure = 1.18;
+        }}
       >
-        <fog attach="fog" args={["#7ec8f7", 260, 520]} />
-        <hemisphereLight args={["#eaf6ff", "#7a8a5e", 1.25]} />
+        <fog attach="fog" args={["#a8d8f5", 280, 560]} />
+        <SkyDome />
+        <hemisphereLight args={["#eaf6ff", "#8a9a68", 1.35]} />
+        <directionalLight position={[-60, 40, -70]} intensity={0.55} color="#ffe3b3" />
         <directionalLight
           position={[70, 110, 55]}
           intensity={2.3}
