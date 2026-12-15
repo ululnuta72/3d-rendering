@@ -249,7 +249,9 @@ const SetModel: React.FC<{ shot: TimedScultaShot; local: number; dur: number }> 
         if (!alive) return;
         const clone = scene.clone(true) as THREE.Group;
         setRoot(applyAnim(clone, shot, 0, dur));
-        continueRender(handle);
+        // continueRender happens in the root effect below, after the
+        // state commit — calling it here raced the first frame of
+        // each render chunk (1 blank-sky frame every 120 frames).
       })
       .catch((err) => {
         console.error(`Set load failed: ${shot.set}`, err);
@@ -260,6 +262,11 @@ const SetModel: React.FC<{ shot: TimedScultaShot; local: number; dur: number }> 
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [shot.set]);
+
+  useEffect(() => {
+    if (root) continueRender(handle);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [root]);
 
   // Re-apply anim each frame by rotating the prepared root.
   useEffect(() => {
