@@ -303,7 +303,7 @@ const applyStage = (refs: StageRefs, stage: number, t: number, pop = true) => {
     if (n === stage && pop) {
       const s = interpolate(t, [0, 0.22, 0.34, 0.48], [0.01, 1.14, 0.96, 1], { extrapolateRight: "clamp" });
       g.scale.setScalar(Math.max(s, 0.01));
-      g.position.y = (g.userData.baseY ?? g.position.y) + interpolate(t, [0, 0.3], [5.5, 0], { easing: Easing.out(Easing.quad), extrapolateRight: "clamp" });
+      g.position.y = (g.userData.baseY ?? g.position.y) + interpolate(t, [0, 0.22], [0, 0], { easing: Easing.out(Easing.quad), extrapolateRight: "clamp" });
     } else {
       g.scale.setScalar(1);
       if (g.userData.baseY !== undefined) g.position.y = g.userData.baseY;
@@ -407,6 +407,11 @@ const polishLife = (root: THREE.Object3D, frame: number) => {
       const drive = 13 - ((t * 2.2 + 9) % 26);
       obj.position.x = base.x + drive - 13;
       if (name.includes("wheel")) obj.rotation.z = obj.userData.baseRotZ + t * 2.3;
+    } else if (name.startsWith("stage3_flow")) {
+      const dir = base.x < 0 ? 1 : -1;
+      obj.position.x = base.x + dir * ((t * 2.4 + Math.abs(base.x)) % 2.2);
+      const s = obj.userData.baseScale * (0.85 + Math.sin(t * 5 + base.x) * 0.18);
+      obj.scale.setScalar(s);
     } else if (name.startsWith("stage3_arrow")) {
       const dir = base.x < 0 ? 1 : -1;
       obj.position.x = base.x + dir * (0.55 + Math.sin(t * 3.2) * 0.55);
@@ -542,24 +547,29 @@ const LabelPlate: React.FC<{ text: string; local: number }> = ({ text, local }) 
         right: 0,
         display: "flex",
         justifyContent: "center",
-        transform: `scale(${scale}) rotate(-2deg)`,
+        transform: `scale(${scale})`,
       }}
     >
-      <div
-        style={{
-          backgroundColor: "#ffd21f",
-          color: "#141414",
-          fontFamily: "Poppins, sans-serif",
-          fontWeight: 800,
-          fontSize: text.length > 18 ? 54 : 68,
-          padding: "14px 36px",
-          borderRadius: 18,
-          border: "6px solid #141414",
-          textAlign: "center",
-          maxWidth: 920,
-        }}
-      >
-        {text}
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+        <div
+          style={{
+            backgroundColor: "#ffffff",
+            color: "#141414",
+            fontFamily: "Poppins, sans-serif",
+            fontWeight: 800,
+            fontSize: text.length > 18 ? 50 : 62,
+            padding: "12px 40px",
+            borderRadius: 999,
+            border: "5px solid #141414",
+            textAlign: "center",
+            maxWidth: 920,
+            boxShadow: "0 10px 24px rgba(0,0,0,0.25)",
+          }}
+        >
+          {text}
+        </div>
+        <div style={{ width: 6, height: 120, backgroundColor: "#ffffff", borderLeft: "3px solid #141414", borderRight: "3px solid #141414" }} />
+        <div style={{ width: 26, height: 26, borderRadius: 999, backgroundColor: "#ffd21f", border: "5px solid #141414", marginTop: -6 }} />
       </div>
     </div>
   );

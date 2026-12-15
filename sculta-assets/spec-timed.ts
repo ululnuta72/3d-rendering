@@ -195,137 +195,137 @@ export const SPEC: TimedScultaSpec = {
       ]
     },
     {
-      "text": "In summer heat, steel and concrete grow. A long deck can grow by inches.",
+      "text": "In summer heat, steel grows. A long deck can grow by inches.",
       "karaoke": [
         {
           "word": "In",
           "startFrame": 219,
-          "endFrame": 229
+          "endFrame": 230
         },
         {
           "word": "summer",
-          "startFrame": 230,
-          "endFrame": 239
+          "startFrame": 231,
+          "endFrame": 243
         },
         {
           "word": "heat,",
-          "startFrame": 240,
-          "endFrame": 250
+          "startFrame": 244,
+          "endFrame": 255
         },
         {
           "word": "steel",
-          "startFrame": 251,
-          "endFrame": 260
+          "startFrame": 256,
+          "endFrame": 267
         },
         {
-          "word": "and",
-          "startFrame": 261,
-          "endFrame": 271
-        },
-        {
-          "word": "concrete",
-          "startFrame": 272,
-          "endFrame": 281
-        },
-        {
-          "word": "grow.",
-          "startFrame": 282,
-          "endFrame": 292
+          "word": "grows.",
+          "startFrame": 268,
+          "endFrame": 280
         },
         {
           "word": "A",
-          "startFrame": 293,
-          "endFrame": 303
+          "startFrame": 281,
+          "endFrame": 292
         },
         {
           "word": "long",
-          "startFrame": 304,
-          "endFrame": 313
+          "startFrame": 293,
+          "endFrame": 304
         },
         {
           "word": "deck",
-          "startFrame": 314,
-          "endFrame": 324
+          "startFrame": 305,
+          "endFrame": 317
         },
         {
           "word": "can",
-          "startFrame": 325,
-          "endFrame": 334
+          "startFrame": 318,
+          "endFrame": 329
         },
         {
           "word": "grow",
-          "startFrame": 335,
-          "endFrame": 345
+          "startFrame": 330,
+          "endFrame": 341
         },
         {
           "word": "by",
-          "startFrame": 346,
-          "endFrame": 355
+          "startFrame": 342,
+          "endFrame": 354
         },
         {
           "word": "inches.",
-          "startFrame": 356,
+          "startFrame": 355,
           "endFrame": 366
         }
       ]
     },
     {
-      "text": "With nowhere to go, that force cracks concrete and buckles steel.",
+      "text": "But never lock both ends solid. The force cracks concrete and buckles steel.",
       "karaoke": [
         {
-          "word": "With",
-          "startFrame": 370,
-          "endFrame": 373
+          "word": "But",
+          "startFrame": 367,
+          "endFrame": 376
         },
         {
-          "word": "nowhere",
-          "startFrame": 374,
+          "word": "never",
+          "startFrame": 377,
           "endFrame": 386
         },
         {
-          "word": "to",
+          "word": "lock",
           "startFrame": 387,
-          "endFrame": 391
+          "endFrame": 395
         },
         {
-          "word": "go,",
-          "startFrame": 392,
-          "endFrame": 397
+          "word": "both",
+          "startFrame": 396,
+          "endFrame": 405
         },
         {
-          "word": "that",
-          "startFrame": 408,
-          "endFrame": 410
+          "word": "ends",
+          "startFrame": 406,
+          "endFrame": 414
+        },
+        {
+          "word": "solid.",
+          "startFrame": 415,
+          "endFrame": 424
+        },
+        {
+          "word": "The",
+          "startFrame": 425,
+          "endFrame": 434
         },
         {
           "word": "force",
-          "startFrame": 411,
-          "endFrame": 420
+          "startFrame": 435,
+          "endFrame": 443
         },
         {
           "word": "cracks",
-          "startFrame": 421,
-          "endFrame": 433
+          "startFrame": 444,
+          "endFrame": 453
         },
         {
           "word": "concrete",
-          "startFrame": 434,
-          "endFrame": 450
+          "startFrame": 454,
+          "endFrame": 462
         },
         {
           "word": "and",
-          "startFrame": 451,
-          "endFrame": 457
-        },
-        {
-          "word": "buckles",
-          "startFrame": 458,
+          "startFrame": 463,
           "endFrame": 472
         },
         {
-          "word": "steel.",
+          "word": "buckles",
           "startFrame": 473,
-          "endFrame": 483
+          "endFrame": 482
+        },
+        {
+          "word": "steel.",
+          "startFrame": 483,
+          "endFrame": 491
         }
       ]
     },
@@ -395,61 +395,46 @@ export const SPEC: TimedScultaSpec = {
       ]
     },
     {
-      "text": "In summer, the gap closes. In winter, it opens back up.",
+      "text": "Summer closes it. Winter opens it back up.",
       "karaoke": [
         {
-          "word": "In",
+          "word": "Summer",
           "startFrame": 619,
-          "endFrame": 629
+          "endFrame": 633
         },
         {
-          "word": "summer,",
-          "startFrame": 630,
-          "endFrame": 639
+          "word": "closes",
+          "startFrame": 634,
+          "endFrame": 647
         },
         {
-          "word": "the",
-          "startFrame": 640,
-          "endFrame": 649
+          "word": "it.",
+          "startFrame": 648,
+          "endFrame": 661
         },
         {
-          "word": "gap",
-          "startFrame": 650,
-          "endFrame": 660
-        },
-        {
-          "word": "closes.",
-          "startFrame": 661,
-          "endFrame": 670
-        },
-        {
-          "word": "In",
-          "startFrame": 671,
-          "endFrame": 680
-        },
-        {
-          "word": "winter,",
-          "startFrame": 681,
-          "endFrame": 691
-        },
-        {
-          "word": "it",
-          "startFrame": 692,
-          "endFrame": 701
+          "word": "Winter",
+          "startFrame": 662,
+          "endFrame": 675
         },
         {
           "word": "opens",
-          "startFrame": 702,
-          "endFrame": 711
+          "startFrame": 676,
+          "endFrame": 689
+        },
+        {
+          "word": "it",
+          "startFrame": 690,
+          "endFrame": 704
         },
         {
           "word": "back",
-          "startFrame": 712,
-          "endFrame": 722
+          "startFrame": 705,
+          "endFrame": 718
         },
         {
           "word": "up.",
-          "startFrame": 723,
+          "startFrame": 719,
           "endFrame": 732
         }
       ]
@@ -580,256 +565,231 @@ export const SPEC: TimedScultaSpec = {
       ]
     },
     {
-      "text": "The teeth slide past each other, and your tires never notice.",
+      "text": "The teeth slide past each other. Your tires never notice.",
       "karaoke": [
         {
           "word": "The",
-          "startFrame": 965,
-          "endFrame": 966
-        },
-        {
-          "word": "teeth",
-          "startFrame": 967,
+          "startFrame": 963,
           "endFrame": 973
         },
         {
-          "word": "slide",
+          "word": "teeth",
           "startFrame": 974,
-          "endFrame": 984
+          "endFrame": 983
+        },
+        {
+          "word": "slide",
+          "startFrame": 984,
+          "endFrame": 994
         },
         {
           "word": "past",
-          "startFrame": 985,
-          "endFrame": 993
+          "startFrame": 995,
+          "endFrame": 1005
         },
         {
           "word": "each",
-          "startFrame": 994,
-          "endFrame": 1000
+          "startFrame": 1006,
+          "endFrame": 1016
         },
         {
-          "word": "other,",
-          "startFrame": 1001,
-          "endFrame": 1007
+          "word": "other.",
+          "startFrame": 1017,
+          "endFrame": 1027
         },
         {
-          "word": "and",
-          "startFrame": 1018,
-          "endFrame": 1021
-        },
-        {
-          "word": "your",
-          "startFrame": 1022,
-          "endFrame": 1026
+          "word": "Your",
+          "startFrame": 1028,
+          "endFrame": 1038
         },
         {
           "word": "tires",
-          "startFrame": 1027,
-          "endFrame": 1035
+          "startFrame": 1039,
+          "endFrame": 1048
         },
         {
           "word": "never",
-          "startFrame": 1036,
-          "endFrame": 1050
+          "startFrame": 1049,
+          "endFrame": 1059
         },
         {
           "word": "notice.",
-          "startFrame": 1051,
-          "endFrame": 1061
+          "startFrame": 1060,
+          "endFrame": 1070
         }
       ]
     },
     {
-      "text": "Underneath, the whole deck rests on sliding pads. These are called bearings.",
+      "text": "Underneath, the deck rests on sliding pads. These are called bearings.",
       "karaoke": [
         {
           "word": "Underneath,",
           "startFrame": 1072,
-          "endFrame": 1082
+          "endFrame": 1083
         },
         {
           "word": "the",
-          "startFrame": 1083,
-          "endFrame": 1093
-        },
-        {
-          "word": "whole",
-          "startFrame": 1094,
-          "endFrame": 1104
+          "startFrame": 1084,
+          "endFrame": 1095
         },
         {
           "word": "deck",
-          "startFrame": 1105,
-          "endFrame": 1116
+          "startFrame": 1096,
+          "endFrame": 1107
         },
         {
           "word": "rests",
-          "startFrame": 1117,
-          "endFrame": 1127
+          "startFrame": 1108,
+          "endFrame": 1120
         },
         {
           "word": "on",
-          "startFrame": 1128,
-          "endFrame": 1138
+          "startFrame": 1121,
+          "endFrame": 1132
         },
         {
           "word": "sliding",
-          "startFrame": 1139,
-          "endFrame": 1149
+          "startFrame": 1133,
+          "endFrame": 1144
         },
         {
           "word": "pads.",
-          "startFrame": 1150,
-          "endFrame": 1160
+          "startFrame": 1145,
+          "endFrame": 1156
         },
         {
           "word": "These",
-          "startFrame": 1161,
-          "endFrame": 1172
+          "startFrame": 1157,
+          "endFrame": 1169
         },
         {
           "word": "are",
-          "startFrame": 1173,
-          "endFrame": 1183
+          "startFrame": 1170,
+          "endFrame": 1181
         },
         {
           "word": "called",
-          "startFrame": 1184,
-          "endFrame": 1194
+          "startFrame": 1182,
+          "endFrame": 1193
         },
         {
           "word": "bearings.",
-          "startFrame": 1195,
+          "startFrame": 1194,
           "endFrame": 1205
         }
       ]
     },
     {
-      "text": "The bearings carry thousands of tons, while letting the bridge breathe.",
+      "text": "They carry thousands of tons, while letting the bridge breathe.",
       "karaoke": [
         {
-          "word": "The",
+          "word": "They",
           "startFrame": 1207,
-          "endFrame": 1217
-        },
-        {
-          "word": "bearings",
-          "startFrame": 1218,
-          "endFrame": 1229
+          "endFrame": 1219
         },
         {
           "word": "carry",
-          "startFrame": 1230,
-          "endFrame": 1240
+          "startFrame": 1220,
+          "endFrame": 1231
         },
         {
           "word": "thousands",
-          "startFrame": 1241,
-          "endFrame": 1252
+          "startFrame": 1232,
+          "endFrame": 1244
         },
         {
           "word": "of",
-          "startFrame": 1253,
-          "endFrame": 1263
+          "startFrame": 1245,
+          "endFrame": 1256
         },
         {
           "word": "tons,",
-          "startFrame": 1264,
-          "endFrame": 1275
+          "startFrame": 1257,
+          "endFrame": 1269
         },
         {
           "word": "while",
-          "startFrame": 1276,
-          "endFrame": 1286
+          "startFrame": 1270,
+          "endFrame": 1281
         },
         {
           "word": "letting",
-          "startFrame": 1287,
-          "endFrame": 1297
+          "startFrame": 1282,
+          "endFrame": 1294
         },
         {
           "word": "the",
-          "startFrame": 1298,
-          "endFrame": 1309
+          "startFrame": 1295,
+          "endFrame": 1307
         },
         {
           "word": "bridge",
-          "startFrame": 1310,
-          "endFrame": 1320
+          "startFrame": 1308,
+          "endFrame": 1319
         },
         {
           "word": "breathe.",
-          "startFrame": 1321,
+          "startFrame": 1320,
           "endFrame": 1332
         }
       ]
     },
     {
-      "text": "That thump you feel on every bridge? That's the joint, doing its job.",
+      "text": "That thump on every bridge? That's the joint, doing its job.",
       "karaoke": [
         {
           "word": "That",
           "startFrame": 1333,
-          "endFrame": 1343
+          "endFrame": 1344
         },
         {
           "word": "thump",
-          "startFrame": 1344,
-          "endFrame": 1353
-        },
-        {
-          "word": "you",
-          "startFrame": 1354,
-          "endFrame": 1363
-        },
-        {
-          "word": "feel",
-          "startFrame": 1364,
-          "endFrame": 1373
+          "startFrame": 1345,
+          "endFrame": 1356
         },
         {
           "word": "on",
-          "startFrame": 1374,
-          "endFrame": 1383
+          "startFrame": 1357,
+          "endFrame": 1369
         },
         {
           "word": "every",
-          "startFrame": 1384,
-          "endFrame": 1394
+          "startFrame": 1370,
+          "endFrame": 1381
         },
         {
           "word": "bridge?",
-          "startFrame": 1395,
-          "endFrame": 1404
+          "startFrame": 1382,
+          "endFrame": 1393
         },
         {
           "word": "That's",
-          "startFrame": 1405,
-          "endFrame": 1414
+          "startFrame": 1394,
+          "endFrame": 1405
         },
         {
           "word": "the",
-          "startFrame": 1415,
-          "endFrame": 1424
+          "startFrame": 1406,
+          "endFrame": 1417
         },
         {
           "word": "joint,",
-          "startFrame": 1425,
-          "endFrame": 1434
+          "startFrame": 1418,
+          "endFrame": 1429
         },
         {
           "word": "doing",
-          "startFrame": 1435,
-          "endFrame": 1444
+          "startFrame": 1430,
+          "endFrame": 1441
         },
         {
           "word": "its",
-          "startFrame": 1445,
-          "endFrame": 1455
+          "startFrame": 1442,
+          "endFrame": 1453
         },
         {
           "word": "job.",
-          "startFrame": 1456,
+          "startFrame": 1454,
           "endFrame": 1465
         }
       ]
@@ -890,57 +850,62 @@ export const SPEC: TimedScultaSpec = {
       ]
     },
     {
-      "text": "What should we build next? Tell me in the comments.",
+      "text": "Dare to drive over it now? Tell me in the comments.",
       "karaoke": [
         {
-          "word": "What",
-          "startFrame": 1577,
-          "endFrame": 1584
+          "word": "Dare",
+          "startFrame": 1575,
+          "endFrame": 1582
         },
         {
-          "word": "should",
-          "startFrame": 1585,
-          "endFrame": 1589
+          "word": "to",
+          "startFrame": 1583,
+          "endFrame": 1590
         },
         {
-          "word": "we",
-          "startFrame": 1590,
-          "endFrame": 1593
+          "word": "drive",
+          "startFrame": 1591,
+          "endFrame": 1598
         },
         {
-          "word": "build",
-          "startFrame": 1594,
-          "endFrame": 1601
+          "word": "over",
+          "startFrame": 1599,
+          "endFrame": 1606
         },
         {
-          "word": "next?",
-          "startFrame": 1602,
-          "endFrame": 1611
+          "word": "it",
+          "startFrame": 1607,
+          "endFrame": 1614
+        },
+        {
+          "word": "now?",
+          "startFrame": 1615,
+          "endFrame": 1622
         },
         {
           "word": "Tell",
-          "startFrame": 1630,
-          "endFrame": 1633
+          "startFrame": 1623,
+          "endFrame": 1630
         },
         {
           "word": "me",
-          "startFrame": 1634,
-          "endFrame": 1638
+          "startFrame": 1631,
+          "endFrame": 1637
         },
         {
           "word": "in",
-          "startFrame": 1639,
-          "endFrame": 1640
+          "startFrame": 1638,
+          "endFrame": 1645
         },
         {
           "word": "the",
-          "startFrame": 1641,
-          "endFrame": 1642
+          "startFrame": 1646,
+          "endFrame": 1653
         },
         {
           "word": "comments.",
-          "startFrame": 1643,
-          "endFrame": 1650
+          "startFrame": 1654,
+          "endFrame": 1661
         }
       ]
     }
@@ -1073,7 +1038,7 @@ export const SPEC: TimedScultaSpec = {
       "char": null,
       "charPos": null,
       "anim": "stage2s",
-      "label": "NOWHERE TO GO",
+      "label": "NEVER LOCK IT SOLID",
       "sub": "phrase",
       "startFrame": 367,
       "endFrame": 492
@@ -1139,7 +1104,7 @@ export const SPEC: TimedScultaSpec = {
       "char": null,
       "charPos": null,
       "anim": "stage3s",
-      "label": "SUMMER CLOSES, WINTER OPENS",
+      "label": "SUMMER CLOSES IT",
       "sub": "phrase",
       "startFrame": 619,
       "endFrame": 733
@@ -1403,7 +1368,7 @@ export const SPEC: TimedScultaSpec = {
       "char": null,
       "charPos": null,
       "anim": "stage6s",
-      "label": "BUILD WHAT NEXT?",
+      "label": "DARE TO CROSS?",
       "sub": "phrase",
       "startFrame": 1575,
       "endFrame": 1662

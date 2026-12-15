@@ -130,5 +130,22 @@ e.box("stage6_truckbox", 7.5, 3.8, 4.0, 26.5, 2.6, 18.2, mat("truckbox_m", WHITE
 for i, dx in enumerate([-1, 1, 4.5]):
     e.cyl(f"stage6_truckwheel{i}", 1.0, 0.6, 21 + dx * 1.6, 0.75, 16.2, mat(f"truckw{i}_m", DARK, rough=0.9), axis="y", segs=28)
 
+
+# --- v4 Whynotbuild pass: flow chevrons, warning sign, toolbox ---
+for i, x in enumerate([-14, -10, -6]):
+    e.raw(f"stage3_flowL{i} = cone(r0=1.0, r1=0.05, h=2.4, at=({x}, 0, 17.6), rot=(0, 90, 0)) | {mat(f'flowL{i}_m', (1.0, 0.45, 0.05), rough=0.6)}")
+for i, x in enumerate([14, 10, 6]):
+    e.raw(f"stage3_flowR{i} = cone(r0=1.0, r1=0.05, h=2.4, at=({x}, 0, 17.6), rot=(0, -90, 0)) | {mat(f'flowR{i}_m', (1.0, 0.45, 0.05), rough=0.6)}")
+# warning sign near gap
+e.cyl("stage2_signpost", 0.22, 4.6, -4.2, -4.6, 18.2, mat("signpost_m", STEEL, rough=0.5, metal=0.6), segs=12)
+e.box("stage2_sign", 3.4, 0.35, 2.4, -4.2, -4.6, 21.2, mat("sign_m", YELLOW, rough=0.7))
+e.box("stage2_signbar", 0.55, 0.42, 1.5, -4.2, -4.75, 21.45, mat("signbar_m", DARK, rough=0.8))
+e.sphere if False else None
+sphere(e, "stage2_signdot", 0.34, -4.2, -4.85, 20.35, mat("signdot_m", DARK, rough=0.8))
+# toolbox + wrench by character
+e.box("toolbox", 3.0, 1.7, 1.5, -7.2, -3.6, 16.65, mat("toolbox_m", RED, rough=0.6))
+e.box("toolbox_lid", 3.1, 1.8, 0.45, -7.2, -3.6, 17.6, mat("toolboxlid_m", (0.7, 0.12, 0.1), rough=0.6))
+e.cyl("toolbox_handle", 0.16, 2.0, -7.2, -3.6, 18.15, mat("handle_m", DARK, rough=0.6), axis="x", segs=10)
+
 write("set-bridge", e.lines)
 print("done")

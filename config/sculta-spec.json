@@ -13,16 +13,16 @@
    "text": "It looks broken. But that gap is saving the bridge."
   },
   {
-   "text": "In summer heat, steel and concrete grow. A long deck can grow by inches."
+   "text": "In summer heat, steel grows. A long deck can grow by inches."
   },
   {
-   "text": "With nowhere to go, that force cracks concrete and buckles steel."
+   "text": "But never lock both ends solid. The force cracks concrete and buckles steel."
   },
   {
    "text": "So engineers leave a planned gap. This is called an expansion joint."
   },
   {
-   "text": "In summer, the gap closes. In winter, it opens back up."
+   "text": "Summer closes it. Winter opens it back up."
   },
   {
    "text": "But cars still have to drive over it, without falling in."
@@ -31,22 +31,22 @@
    "text": "So they add interlocking steel teeth. This is called a finger joint."
   },
   {
-   "text": "The teeth slide past each other, and your tires never notice."
+   "text": "The teeth slide past each other. Your tires never notice."
   },
   {
-   "text": "Underneath, the whole deck rests on sliding pads. These are called bearings."
+   "text": "Underneath, the deck rests on sliding pads. These are called bearings."
   },
   {
-   "text": "The bearings carry thousands of tons, while letting the bridge breathe."
+   "text": "They carry thousands of tons, while letting the bridge breathe."
   },
   {
-   "text": "That thump you feel on every bridge? That's the joint, doing its job."
+   "text": "That thump on every bridge? That's the joint, doing its job."
   },
   {
    "text": "The bridge was never broken. It was built to move."
   },
   {
-   "text": "What should we build next? Tell me in the comments."
+   "text": "Dare to drive over it now? Tell me in the comments."
   }
  ],
  "shots": [
@@ -171,7 +171,7 @@
    "char": null,
    "charPos": null,
    "anim": "stage2s",
-   "label": "NOWHERE TO GO",
+   "label": "NEVER LOCK IT SOLID",
    "sub": "phrase"
   },
   {
@@ -233,7 +233,7 @@
    "char": null,
    "charPos": null,
    "anim": "stage3s",
-   "label": "SUMMER CLOSES, WINTER OPENS",
+   "label": "SUMMER CLOSES IT",
    "sub": "phrase"
   },
   {
@@ -481,7 +481,7 @@
    "char": null,
    "charPos": null,
    "anim": "stage6s",
-   "label": "BUILD WHAT NEXT?",
+   "label": "DARE TO CROSS?",
    "sub": "phrase"
   }
  ]
