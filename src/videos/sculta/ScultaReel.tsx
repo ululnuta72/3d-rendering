@@ -189,6 +189,65 @@ const applyClimb = (refs: ClimbRefs, anim: string, t: number) => {
   }
 };
 
+/** TBM anims (set-tbm-close). cutter_* rotates around tunnel axis
+ * (x=6, y=13), tbm_* advances +X, ringnew_* slides into place,
+ * grout_* scales up. */
+const TBM_ANIMS = ["spin", "shield", "pressure", "advance", "ring", "grout", "dig"];
+
+type TbmRefs = { cutter: THREE.Group; tbm: THREE.Group; ringnew: THREE.Group; grout: THREE.Group };
+
+const prepareTbm = (scene: THREE.Group): TbmRefs => {
+  const cutter = new THREE.Group();
+  cutter.position.set(6, 13, 0);
+  const tbm = new THREE.Group();
+  const ringnew = new THREE.Group();
+  const grout = new THREE.Group();
+  grout.position.set(-5.35, 13, 0);
+  const found: THREE.Object3D[] = [];
+  scene.traverse((obj) => {
+    if (obj.name) found.push(obj);
+  });
+  for (const node of found) {
+    if (node.name.startsWith("cutter_")) cutter.attach(node);
+    else if (node.name.startsWith("tbm_")) tbm.attach(node);
+    else if (node.name.startsWith("ringnew_")) ringnew.attach(node);
+    else if (node.name.startsWith("grout_")) grout.attach(node);
+  }
+  scene.add(cutter, tbm, ringnew, grout);
+  return { cutter, tbm, ringnew, grout };
+};
+
+const applyTbm = (refs: TbmRefs, anim: string, t: number) => {
+  const inOut = (x: number) => interpolate(x, [0, 1], [0, 1], { easing: Easing.inOut(Easing.cubic) });
+  let spin = 0;
+  let adv = 0;
+  let ringX = 0;
+  let groutS = 1;
+  if (anim === "spin") {
+    spin = 2.4 * t;
+    adv = 0.5 * t;
+  } else if (anim === "shield" || anim === "pressure") {
+    spin = 1.2 * t;
+  } else if (anim === "advance") {
+    spin = 2.0 * t;
+    adv = 1.9 * inOut(t);
+  } else if (anim === "ring") {
+    spin = 0.4 * t;
+    ringX = 1.9 * (1 - inOut(t));
+    groutS = 0.3;
+  } else if (anim === "grout") {
+    groutS = 0.3 + 0.7 * inOut(t);
+  } else if (anim === "dig") {
+    spin = 3.2 * t;
+    adv = 1.9 * t;
+  }
+  refs.cutter.rotation.x = spin;
+  refs.cutter.position.x = 6 + adv;
+  refs.tbm.position.x = adv;
+  refs.ringnew.position.x = ringX;
+  refs.grout.scale.set(1, groutS, groutS);
+};
+
 /** Apply the shot's special animation to a cloned set scene. */
 const applyAnim = (scene: THREE.Group, shot: TimedScultaShot, local: number, dur: number) => {
   const t = Math.min(Math.max(local / Math.max(dur - 1, 1), 0), 1);
@@ -196,6 +255,12 @@ const applyAnim = (scene: THREE.Group, shot: TimedScultaShot, local: number, dur
     const refs = prepareClimb(scene);
     scene.userData.climbRefs = refs;
     applyClimb(refs, shot.anim, t);
+    return scene;
+  }
+  if (shot.anim && TBM_ANIMS.includes(shot.anim)) {
+    const refs = prepareTbm(scene);
+    scene.userData.tbmRefs = refs;
+    applyTbm(refs, shot.anim, t);
     return scene;
   }
   if (shot.anim === "tip-1" || shot.anim === "tip-2") {
@@ -272,6 +337,9 @@ const SetModel: React.FC<{
     if (shot.anim && CLIMB_ANIMS.includes(shot.anim)) {
       const refs = root.userData.climbRefs as ClimbRefs | undefined;
       if (refs) applyClimb(refs, shot.anim, t);
+    } else if (shot.anim && TBM_ANIMS.includes(shot.anim)) {
+      const refs = root.userData.tbmRefs as TbmRefs | undefined;
+      if (refs) applyTbm(refs, shot.anim, t);
     } else if (shot.anim === "tip-1") {
       root.rotation.z = interpolate(t, [0, 1], [0, -0.07], { easing: Easing.in(Easing.quad) });
     } else if (shot.anim === "tip-2") {

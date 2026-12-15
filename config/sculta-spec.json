@@ -1,5 +1,5 @@
 {
- "title": "How Does a Tower Crane Grow Taller by Itself?",
+ "title": "How Does a Tunnel Machine Dig Under a River?",
  "niche": "CONSTRUCTION",
  "language": "en",
  "voice": "avocado_v2:MAI_03",
@@ -7,68 +7,68 @@
  "character": "none",
  "lines": [
   {
-   "text": "This crane is about to lift itself. No bigger crane is coming."
+   "text": "This machine is digging a tunnel under a river."
   },
   {
-   "text": "And for a few minutes, it won't be attached to anything."
+   "text": "Above it: millions of tons of water, waiting for one crack."
   },
   {
-   "text": "Around the top of the mast sits a steel cage."
+   "text": "So how does the river not flood in?"
   },
   {
-   "text": "First, the whole top is unbolted from the mast."
+   "text": "At the front, a spinning cutterhead chews through soil and rock."
   },
   {
-   "text": "A hundred tons, balanced on one hydraulic ram."
+   "text": "Behind it, a steel shield holds the ground back."
   },
   {
-   "text": "The trolley is parked at exactly the right spot. One mistake, and it tips."
+   "text": "The chamber stays pressurized, pushing against the water."
   },
   {
-   "text": "Then the ram pushes the entire top upward."
+   "text": "Hydraulic jacks shove the machine forward, one ring at a time."
   },
   {
-   "text": "A gap opens in the mast, one section tall."
+   "text": "Workers bolt curved concrete segments into a ring."
   },
   {
-   "text": "The new section rolls in on a rail."
+   "text": "Grout is pumped behind the ring, sealing every gap."
   },
   {
-   "text": "It is pinned in place, top and bottom."
+   "text": "The finished tunnel is watertight before the shield moves on."
   },
   {
-   "text": "The ram lets go. The crane stands taller."
+   "text": "Meter by meter, the machine eats its way under the river."
   },
   {
-   "text": "Repeat every week, and the crane climbs with the building."
+   "text": "It can dig for years without ever seeing daylight."
   },
   {
-   "text": "Next time you see one, look for the cage."
+   "text": "Next time you ride under a river, thank the shield."
   }
  ],
  "shots": [
   {
    "line": 0,
-   "set": "set-climb-wide",
+   "set": "set-tbm-wide",
    "camera": {
     "from": [
-     26,
-     10,
-     58
+     30,
+     20,
+     62
     ],
     "to": [
+     26,
      22,
-     14,
-     50
+     54
     ],
     "lookFrom": [
-     6,
-     20,
+     0,
+     16,
      0
     ],
     "lookTo": [
-     4,
-     23,
+     0,
+     16,
      0
     ]
    },
@@ -78,26 +78,26 @@
   },
   {
    "line": 1,
-   "set": "set-climb-wide",
+   "set": "set-tbm-wide",
    "camera": {
     "from": [
-     -16,
-     4,
-     34
+     24,
+     14,
+     50
     ],
     "to": [
-     -13,
-     7,
-     29
+     20,
+     18,
+     44
     ],
     "lookFrom": [
      0,
-     26,
+     20,
      0
     ],
     "lookTo": [
      0,
-     27,
+     26,
      0
     ]
    },
@@ -107,26 +107,26 @@
   },
   {
    "line": 2,
-   "set": "set-climb-close",
+   "set": "set-tbm-close",
    "camera": {
     "from": [
-     13,
-     26,
-     20
+     16,
+     16,
+     34
     ],
     "to": [
-     11,
-     27,
-     17
+     13,
+     16,
+     29
     ],
     "lookFrom": [
      0,
-     22,
+     14,
      0
     ],
     "lookTo": [
      0,
-     23,
+     14,
      0
     ]
    },
@@ -136,258 +136,258 @@
   },
   {
    "line": 3,
-   "set": "set-climb-close",
+   "set": "set-tbm-close",
    "camera": {
     "from": [
-     9,
-     27,
-     14
+     14,
+     15,
+     18
     ],
     "to": [
-     8,
-     27.5,
-     12.5
+     12,
+     15,
+     15
     ],
     "lookFrom": [
-     0,
-     24.5,
+     6,
+     13,
      0
     ],
     "lookTo": [
-     0,
-     24.5,
+     6,
+     13,
      0
     ]
    },
    "char": null,
    "charPos": null,
-   "anim": "unbolt"
+   "anim": "spin"
   },
   {
    "line": 4,
-   "set": "set-climb-close",
+   "set": "set-tbm-close",
    "camera": {
     "from": [
-     7,
-     22,
-     11
-    ],
-    "to": [
-     6,
-     22.5,
-     9.5
-    ],
-    "lookFrom": [
-     0,
-     21.5,
-     0
-    ],
-    "lookTo": [
-     0,
-     22,
-     0
-    ]
-   },
-   "char": null,
-   "charPos": null,
-   "anim": "balance"
-  },
-  {
-   "line": 5,
-   "set": "set-climb-close",
-   "camera": {
-    "from": [
-     24,
-     28,
+     10,
+     17,
      22
     ],
     "to": [
-     21,
-     28,
+     8,
+     17,
      19
     ],
     "lookFrom": [
-     14,
-     23,
+     1,
+     13,
      0
     ],
     "lookTo": [
-     11,
-     23,
+     1,
+     13,
      0
     ]
    },
    "char": null,
    "charPos": null,
-   "anim": "trolley"
+   "anim": "shield"
+  },
+  {
+   "line": 5,
+   "set": "set-tbm-close",
+   "camera": {
+    "from": [
+     11,
+     14,
+     14
+    ],
+    "to": [
+     9.5,
+     14,
+     12
+    ],
+    "lookFrom": [
+     4.8,
+     13,
+     0
+    ],
+    "lookTo": [
+     4.8,
+     13,
+     0
+    ]
+   },
+   "char": null,
+   "charPos": null,
+   "anim": "pressure"
   },
   {
    "line": 6,
-   "set": "set-climb-close",
+   "set": "set-tbm-close",
    "camera": {
     "from": [
-     12,
-     27,
-     19
+     6,
+     16,
+     20
     ],
     "to": [
-     11,
-     30,
+     4,
+     16,
      17
     ],
     "lookFrom": [
-     0,
-     24,
+     -1,
+     13,
      0
     ],
     "lookTo": [
-     0,
-     27,
+     -1,
+     13,
      0
     ]
    },
    "char": null,
    "charPos": null,
-   "anim": "jack"
+   "anim": "advance"
   },
   {
    "line": 7,
-   "set": "set-climb-close",
+   "set": "set-tbm-close",
    "camera": {
     "from": [
-     8.5,
-     29,
-     13
-    ],
-    "to": [
-     7.5,
-     29.5,
-     11.5
-    ],
-    "lookFrom": [
-     0,
-     27,
-     0
-    ],
-    "lookTo": [
-     0,
-     27,
-     0
-    ]
-   },
-   "char": null,
-   "charPos": null,
-   "anim": "gap"
-  },
-  {
-   "line": 8,
-   "set": "set-climb-close",
-   "camera": {
-    "from": [
-     2,
-     28,
-     21
-    ],
-    "to": [
-     1,
-     28.5,
-     18
-    ],
-    "lookFrom": [
-     0,
-     27,
-     2
-    ],
-    "lookTo": [
-     0,
-     27,
-     0
-    ]
-   },
-   "char": null,
-   "charPos": null,
-   "anim": "slide"
-  },
-  {
-   "line": 9,
-   "set": "set-climb-close",
-   "camera": {
-    "from": [
-     7,
-     26.5,
-     10.5
-    ],
-    "to": [
-     6.2,
-     26.5,
-     9.5
-    ],
-    "lookFrom": [
-     0,
-     25.5,
-     0
-    ],
-    "lookTo": [
-     0,
-     25.5,
-     0
-    ]
-   },
-   "char": null,
-   "charPos": null,
-   "anim": "pin"
-  },
-  {
-   "line": 10,
-   "set": "set-climb-close",
-   "camera": {
-    "from": [
-     11,
-     30,
+     4,
+     15,
      17
     ],
     "to": [
-     12,
-     31,
-     19
+     2.5,
+     15,
+     14.5
     ],
     "lookFrom": [
-     0,
-     27,
+     -4.4,
+     13,
      0
     ],
     "lookTo": [
-     0,
-     27,
+     -4.4,
+     13,
      0
     ]
    },
    "char": null,
    "charPos": null,
-   "anim": "release"
+   "anim": "ring"
   },
   {
-   "line": 11,
-   "set": "set-climb-tall",
+   "line": 8,
+   "set": "set-tbm-close",
    "camera": {
     "from": [
-     30,
-     10,
-     66
+     2,
+     14.5,
+     14
     ],
     "to": [
-     26,
-     22,
-     56
+     1,
+     14.5,
+     12
     ],
     "lookFrom": [
-     5,
-     22,
+     -5.3,
+     13,
+     0
+    ],
+    "lookTo": [
+     -5.3,
+     13,
+     0
+    ]
+   },
+   "char": null,
+   "charPos": null,
+   "anim": "grout"
+  },
+  {
+   "line": 9,
+   "set": "set-tbm-close",
+   "camera": {
+    "from": [
+     12,
+     17,
+     30
+    ],
+    "to": [
+     10,
+     17,
+     26
+    ],
+    "lookFrom": [
+     -4,
+     13,
+     0
+    ],
+    "lookTo": [
+     -4,
+     13,
+     0
+    ]
+   },
+   "char": null,
+   "charPos": null,
+   "anim": null
+  },
+  {
+   "line": 10,
+   "set": "set-tbm-close",
+   "camera": {
+    "from": [
+     18,
+     15,
+     26
+    ],
+    "to": [
+     15,
+     15,
+     22
+    ],
+    "lookFrom": [
+     4,
+     13,
      0
     ],
     "lookTo": [
      4,
-     29,
+     13,
+     0
+    ]
+   },
+   "char": null,
+   "charPos": null,
+   "anim": "dig"
+  },
+  {
+   "line": 11,
+   "set": "set-tbm-wide",
+   "camera": {
+    "from": [
+     34,
+     24,
+     68
+    ],
+    "to": [
+     30,
+     26,
+     60
+    ],
+    "lookFrom": [
+     0,
+     17,
+     0
+    ],
+    "lookTo": [
+     0,
+     17,
      0
     ]
    },
@@ -397,26 +397,26 @@
   },
   {
    "line": 12,
-   "set": "set-climb-tall",
+   "set": "set-tbm-wide",
    "camera": {
     "from": [
-     18,
      26,
-     40
+     18,
+     52
     ],
     "to": [
-     13,
-     30,
-     30
+     22,
+     19,
+     45
     ],
     "lookFrom": [
      2,
-     30,
+     15,
      0
     ],
     "lookTo": [
-     0,
-     34,
+     2,
+     15,
      0
     ]
    },
