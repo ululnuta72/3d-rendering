@@ -31,6 +31,10 @@ export type ScultaShot = {
    * When set, character is centered and animated through the frame. */
   charAnim?: string | null;
   charScale?: number;
+  /** Pop-in label plate text (Prompters-style), e.g. "PENSTOCK". */
+  label?: string | null;
+  /** Subtitle style: "phrase" = 3-word karaoke with highlight. */
+  sub?: string | null;
   /** Special animation: "ruler-crash" | "shake" | "tip-1" | "tip-2" | null. */
   anim: string | null;
   startFrame?: number;
@@ -63,685 +67,810 @@ export type TimedScultaSpec = {
 };
 
 export const SPEC: TimedScultaSpec = {
-  "title": "What Happens If You Fall Through the Earth?",
-  "niche": "WHAT IF",
-  "language": "en",
+  "title": "Bikin Listrik Sendiri dari Air Selokan",
+  "niche": "DIY",
+  "language": "id",
   "voice": "avocado_v2:MAI_03",
-  "target_duration_seconds": 50,
-  "character": "fall guy",
+  "target_duration_seconds": 75,
+  "character": "none",
   "lines": [
     {
-      "text": "What happens if you jump into a hole through the Earth?",
+      "text": "Kalau di belakang rumahmu ada selokan yang airnya ngalir terus, selamat! Kamu punya pembangkit listrik sendiri.",
       "karaoke": [
         {
-          "word": "What",
+          "word": "Kalau",
           "startFrame": 0,
-          "endFrame": 8
+          "endFrame": 6
         },
         {
-          "word": "happens",
-          "startFrame": 9,
-          "endFrame": 17
+          "word": "di",
+          "startFrame": 7,
+          "endFrame": 16
         },
         {
-          "word": "if",
-          "startFrame": 18,
-          "endFrame": 26
+          "word": "belakang",
+          "startFrame": 17,
+          "endFrame": 28
         },
         {
-          "word": "you",
-          "startFrame": 27,
-          "endFrame": 35
+          "word": "rumahmu",
+          "startFrame": 29,
+          "endFrame": 41
         },
         {
-          "word": "jump",
-          "startFrame": 36,
-          "endFrame": 44
+          "word": "ada",
+          "startFrame": 42,
+          "endFrame": 48
         },
         {
-          "word": "into",
-          "startFrame": 45,
-          "endFrame": 53
+          "word": "selokan",
+          "startFrame": 49,
+          "endFrame": 67
         },
         {
-          "word": "a",
-          "startFrame": 54,
-          "endFrame": 62
+          "word": "yang",
+          "startFrame": 68,
+          "endFrame": 74
         },
         {
-          "word": "hole",
-          "startFrame": 63,
-          "endFrame": 71
+          "word": "airnya",
+          "startFrame": 75,
+          "endFrame": 88
         },
         {
-          "word": "through",
-          "startFrame": 72,
-          "endFrame": 80
+          "word": "ngalir",
+          "startFrame": 89,
+          "endFrame": 97
         },
         {
-          "word": "the",
-          "startFrame": 81,
-          "endFrame": 90
+          "word": "terus,",
+          "startFrame": 98,
+          "endFrame": 108
         },
         {
-          "word": "Earth?",
-          "startFrame": 91,
-          "endFrame": 99
-        }
-      ]
-    },
-    {
-      "text": "For the first minute, you just fall. Faster and faster.",
-      "karaoke": [
-        {
-          "word": "For",
-          "startFrame": 102,
-          "endFrame": 102
-        },
-        {
-          "word": "the",
-          "startFrame": 103,
-          "endFrame": 105
-        },
-        {
-          "word": "first",
-          "startFrame": 106,
-          "endFrame": 114
-        },
-        {
-          "word": "minute,",
+          "word": "selamat!",
           "startFrame": 115,
-          "endFrame": 125
+          "endFrame": 123
         },
         {
-          "word": "you",
-          "startFrame": 136,
-          "endFrame": 138
+          "word": "Kamu",
+          "startFrame": 140,
+          "endFrame": 147
         },
         {
-          "word": "just",
-          "startFrame": 139,
-          "endFrame": 149
+          "word": "punya",
+          "startFrame": 148,
+          "endFrame": 154
         },
         {
-          "word": "fall.",
-          "startFrame": 150,
-          "endFrame": 163
+          "word": "pembangkit",
+          "startFrame": 155,
+          "endFrame": 171
         },
         {
-          "word": "Faster",
-          "startFrame": 164,
-          "endFrame": 193
+          "word": "listrik",
+          "startFrame": 172,
+          "endFrame": 180
         },
         {
-          "word": "and",
-          "startFrame": 194,
-          "endFrame": 202
-        },
-        {
-          "word": "faster.",
-          "startFrame": 203,
-          "endFrame": 220
+          "word": "sendiri.",
+          "startFrame": 181,
+          "endFrame": 192
         }
       ]
     },
     {
-      "text": "Deep in the mantle, the walls around you glow orange.",
+      "text": "Kamu pasang kincir air sederhana. Eh, muternya pelan banget. Lampunya nggak nyala.",
       "karaoke": [
         {
-          "word": "Deep",
-          "startFrame": 229,
-          "endFrame": 241
+          "word": "Kamu",
+          "startFrame": 202,
+          "endFrame": 205
         },
         {
-          "word": "in",
-          "startFrame": 242,
-          "endFrame": 254
+          "word": "pasang",
+          "startFrame": 206,
+          "endFrame": 220
         },
         {
-          "word": "the",
-          "startFrame": 255,
-          "endFrame": 266
+          "word": "kincir",
+          "startFrame": 221,
+          "endFrame": 233
         },
         {
-          "word": "mantle,",
-          "startFrame": 267,
-          "endFrame": 279
+          "word": "air",
+          "startFrame": 234,
+          "endFrame": 238
         },
         {
-          "word": "the",
-          "startFrame": 280,
+          "word": "sederhana.",
+          "startFrame": 239,
+          "endFrame": 256
+        },
+        {
+          "word": "Eh,",
+          "startFrame": 272,
+          "endFrame": 276
+        },
+        {
+          "word": "muternya",
+          "startFrame": 283,
           "endFrame": 292
         },
         {
-          "word": "walls",
+          "word": "pelan",
           "startFrame": 293,
-          "endFrame": 305
+          "endFrame": 306
         },
         {
-          "word": "around",
-          "startFrame": 306,
-          "endFrame": 317
+          "word": "banget.",
+          "startFrame": 307,
+          "endFrame": 316
         },
         {
-          "word": "you",
-          "startFrame": 318,
-          "endFrame": 330
+          "word": "Lampunya",
+          "startFrame": 334,
+          "endFrame": 341
         },
         {
-          "word": "glow",
-          "startFrame": 331,
-          "endFrame": 343
+          "word": "nggak",
+          "startFrame": 342,
+          "endFrame": 346
         },
         {
-          "word": "orange.",
-          "startFrame": 344,
-          "endFrame": 355
+          "word": "nyala.",
+          "startFrame": 347,
+          "endFrame": 357
         }
       ]
     },
     {
-      "text": "Near the core, it's as hot as the surface of the Sun.",
+      "text": "Masalahnya, air selokan itu datar. Nggak ada tekanannya.",
       "karaoke": [
         {
-          "word": "Near",
-          "startFrame": 357,
-          "endFrame": 364
+          "word": "Masalahnya,",
+          "startFrame": 368,
+          "endFrame": 385
         },
         {
-          "word": "the",
-          "startFrame": 365,
-          "endFrame": 373
+          "word": "air",
+          "startFrame": 399,
+          "endFrame": 405
         },
         {
-          "word": "core,",
-          "startFrame": 374,
-          "endFrame": 381
+          "word": "selokan",
+          "startFrame": 406,
+          "endFrame": 419
         },
         {
-          "word": "it's",
-          "startFrame": 382,
-          "endFrame": 389
+          "word": "itu",
+          "startFrame": 420,
+          "endFrame": 426
         },
         {
-          "word": "as",
-          "startFrame": 390,
-          "endFrame": 397
+          "word": "datar.",
+          "startFrame": 427,
+          "endFrame": 444
         },
         {
-          "word": "hot",
-          "startFrame": 398,
-          "endFrame": 406
-        },
-        {
-          "word": "as",
-          "startFrame": 407,
-          "endFrame": 414
-        },
-        {
-          "word": "the",
-          "startFrame": 415,
-          "endFrame": 422
-        },
-        {
-          "word": "surface",
-          "startFrame": 423,
-          "endFrame": 431
-        },
-        {
-          "word": "of",
-          "startFrame": 432,
-          "endFrame": 439
-        },
-        {
-          "word": "the",
-          "startFrame": 440,
-          "endFrame": 447
-        },
-        {
-          "word": "Sun.",
-          "startFrame": 448,
-          "endFrame": 456
-        }
-      ]
-    },
-    {
-      "text": "But you don't stop. Gravity keeps pulling you to the center.",
-      "karaoke": [
-        {
-          "word": "But",
-          "startFrame": 458,
+          "word": "Nggak",
+          "startFrame": 455,
           "endFrame": 460
         },
         {
-          "word": "you",
+          "word": "ada",
           "startFrame": 461,
-          "endFrame": 466
+          "endFrame": 465
         },
         {
-          "word": "don't",
-          "startFrame": 467,
-          "endFrame": 471
+          "word": "tekanannya.",
+          "startFrame": 466,
+          "endFrame": 483
+        }
+      ]
+    },
+    {
+      "text": "Jadi kamu bendung sedikit, lalu airnya kamu alirkan lewat pipa miring. Ini namanya penstock.",
+      "karaoke": [
+        {
+          "word": "Jadi",
+          "startFrame": 494,
+          "endFrame": 498
         },
         {
-          "word": "stop.",
-          "startFrame": 472,
-          "endFrame": 481
+          "word": "kamu",
+          "startFrame": 499,
+          "endFrame": 508
         },
         {
-          "word": "Gravity",
-          "startFrame": 495,
-          "endFrame": 503
+          "word": "bendung",
+          "startFrame": 509,
+          "endFrame": 522
         },
         {
-          "word": "keeps",
-          "startFrame": 504,
-          "endFrame": 514
-        },
-        {
-          "word": "pulling",
-          "startFrame": 515,
-          "endFrame": 527
-        },
-        {
-          "word": "you",
-          "startFrame": 528,
+          "word": "sedikit,",
+          "startFrame": 523,
           "endFrame": 533
         },
         {
-          "word": "to",
-          "startFrame": 534,
-          "endFrame": 536
+          "word": "lalu",
+          "startFrame": 547,
+          "endFrame": 553
         },
         {
-          "word": "the",
-          "startFrame": 537,
-          "endFrame": 541
-        },
-        {
-          "word": "center.",
-          "startFrame": 542,
-          "endFrame": 549
-        }
-      ]
-    },
-    {
-      "text": "At the exact center, you weigh nothing at all.",
-      "karaoke": [
-        {
-          "word": "At",
-          "startFrame": 559,
+          "word": "airnya",
+          "startFrame": 554,
           "endFrame": 568
         },
         {
-          "word": "the",
+          "word": "kamu",
           "startFrame": 569,
-          "endFrame": 578
+          "endFrame": 574
         },
         {
-          "word": "exact",
-          "startFrame": 579,
-          "endFrame": 588
+          "word": "alirkan",
+          "startFrame": 575,
+          "endFrame": 587
         },
         {
-          "word": "center,",
-          "startFrame": 589,
-          "endFrame": 598
+          "word": "lewat",
+          "startFrame": 588,
+          "endFrame": 597
         },
         {
-          "word": "you",
-          "startFrame": 599,
-          "endFrame": 608
+          "word": "pipa",
+          "startFrame": 598,
+          "endFrame": 607
         },
         {
-          "word": "weigh",
-          "startFrame": 609,
+          "word": "miring.",
+          "startFrame": 608,
           "endFrame": 618
         },
         {
-          "word": "nothing",
-          "startFrame": 619,
-          "endFrame": 628
+          "word": "Ini",
+          "startFrame": 632,
+          "endFrame": 637
         },
         {
-          "word": "at",
-          "startFrame": 629,
-          "endFrame": 638
+          "word": "namanya",
+          "startFrame": 638,
+          "endFrame": 649
         },
         {
-          "word": "all.",
-          "startFrame": 639,
-          "endFrame": 648
+          "word": "penstock.",
+          "startFrame": 650,
+          "endFrame": 667
         }
       ]
     },
     {
-      "text": "And you're moving at eight kilometers per second.",
+      "text": "Air yang jatuh dari ketinggian, tekanannya besar. Kincirnya langsung muter kencang.",
       "karaoke": [
         {
-          "word": "And",
-          "startFrame": 651,
-          "endFrame": 657
-        },
-        {
-          "word": "you're",
-          "startFrame": 658,
-          "endFrame": 663
-        },
-        {
-          "word": "moving",
-          "startFrame": 664,
-          "endFrame": 672
-        },
-        {
-          "word": "at",
-          "startFrame": 673,
-          "endFrame": 678
-        },
-        {
-          "word": "eight",
+          "word": "Air",
           "startFrame": 679,
-          "endFrame": 688
+          "endFrame": 693
         },
         {
-          "word": "kilometers",
-          "startFrame": 689,
-          "endFrame": 705
+          "word": "yang",
+          "startFrame": 694,
+          "endFrame": 707
         },
         {
-          "word": "per",
-          "startFrame": 706,
-          "endFrame": 715
+          "word": "jatuh",
+          "startFrame": 708,
+          "endFrame": 721
         },
         {
-          "word": "second.",
-          "startFrame": 716,
-          "endFrame": 728
+          "word": "dari",
+          "startFrame": 722,
+          "endFrame": 735
+        },
+        {
+          "word": "ketinggian,",
+          "startFrame": 736,
+          "endFrame": 749
+        },
+        {
+          "word": "tekanannya",
+          "startFrame": 750,
+          "endFrame": 764
+        },
+        {
+          "word": "besar.",
+          "startFrame": 765,
+          "endFrame": 778
+        },
+        {
+          "word": "Kincirnya",
+          "startFrame": 779,
+          "endFrame": 792
+        },
+        {
+          "word": "langsung",
+          "startFrame": 793,
+          "endFrame": 806
+        },
+        {
+          "word": "muter",
+          "startFrame": 807,
+          "endFrame": 821
+        },
+        {
+          "word": "kencang.",
+          "startFrame": 822,
+          "endFrame": 835
         }
       ]
     },
     {
-      "text": "Now gravity flips, and it drags you back down.",
+      "text": "Kincirnya kamu sambungkan ke dinamo bekas sepeda. Ini namanya generator.",
       "karaoke": [
         {
-          "word": "Now",
-          "startFrame": 739,
-          "endFrame": 748
+          "word": "Kincirnya",
+          "startFrame": 836,
+          "endFrame": 851
         },
         {
-          "word": "gravity",
-          "startFrame": 749,
-          "endFrame": 759
+          "word": "kamu",
+          "startFrame": 852,
+          "endFrame": 866
         },
         {
-          "word": "flips,",
-          "startFrame": 760,
-          "endFrame": 770
+          "word": "sambungkan",
+          "startFrame": 867,
+          "endFrame": 882
         },
         {
-          "word": "and",
-          "startFrame": 771,
-          "endFrame": 780
+          "word": "ke",
+          "startFrame": 883,
+          "endFrame": 897
         },
         {
-          "word": "it",
-          "startFrame": 781,
-          "endFrame": 791
-        },
-        {
-          "word": "drags",
-          "startFrame": 792,
-          "endFrame": 802
-        },
-        {
-          "word": "you",
-          "startFrame": 803,
-          "endFrame": 812
-        },
-        {
-          "word": "back",
-          "startFrame": 813,
-          "endFrame": 823
-        },
-        {
-          "word": "down.",
-          "startFrame": 824,
-          "endFrame": 834
-        }
-      ]
-    },
-    {
-      "text": "You slow down, and almost reach the other side.",
-      "karaoke": [
-        {
-          "word": "You",
-          "startFrame": 838,
-          "endFrame": 844
-        },
-        {
-          "word": "slow",
-          "startFrame": 845,
-          "endFrame": 855
-        },
-        {
-          "word": "down,",
-          "startFrame": 869,
-          "endFrame": 873
-        },
-        {
-          "word": "and",
-          "startFrame": 874,
-          "endFrame": 895
-        },
-        {
-          "word": "almost",
-          "startFrame": 896,
-          "endFrame": 904
-        },
-        {
-          "word": "reach",
-          "startFrame": 905,
+          "word": "dinamo",
+          "startFrame": 898,
           "endFrame": 912
         },
         {
-          "word": "the",
+          "word": "bekas",
           "startFrame": 913,
-          "endFrame": 916
-        },
-        {
-          "word": "other",
-          "startFrame": 917,
           "endFrame": 928
         },
         {
-          "word": "side.",
-          "startFrame": 937,
-          "endFrame": 945
+          "word": "sepeda.",
+          "startFrame": 929,
+          "endFrame": 943
+        },
+        {
+          "word": "Ini",
+          "startFrame": 944,
+          "endFrame": 959
+        },
+        {
+          "word": "namanya",
+          "startFrame": 960,
+          "endFrame": 974
+        },
+        {
+          "word": "generator.",
+          "startFrame": 975,
+          "endFrame": 990
         }
       ]
     },
     {
-      "text": "Almost. You stop just short, then fall back again.",
+      "text": "Lampunya nyala! Tapi terang-redup, ngikutin derasnya air.",
       "karaoke": [
         {
-          "word": "Almost.",
-          "startFrame": 935,
-          "endFrame": 947
+          "word": "Lampunya",
+          "startFrame": 991,
+          "endFrame": 1008
         },
         {
-          "word": "You",
-          "startFrame": 948,
-          "endFrame": 960
+          "word": "nyala!",
+          "startFrame": 1009,
+          "endFrame": 1026
         },
         {
-          "word": "stop",
-          "startFrame": 961,
-          "endFrame": 972
+          "word": "Tapi",
+          "startFrame": 1027,
+          "endFrame": 1044
         },
         {
-          "word": "just",
-          "startFrame": 973,
-          "endFrame": 985
+          "word": "terang-redup,",
+          "startFrame": 1045,
+          "endFrame": 1062
         },
         {
-          "word": "short,",
-          "startFrame": 986,
-          "endFrame": 998
+          "word": "ngikutin",
+          "startFrame": 1063,
+          "endFrame": 1079
         },
         {
-          "word": "then",
-          "startFrame": 999,
-          "endFrame": 1010
+          "word": "derasnya",
+          "startFrame": 1080,
+          "endFrame": 1097
         },
         {
-          "word": "fall",
-          "startFrame": 1011,
-          "endFrame": 1023
-        },
-        {
-          "word": "back",
-          "startFrame": 1024,
-          "endFrame": 1036
-        },
-        {
-          "word": "again.",
-          "startFrame": 1037,
-          "endFrame": 1048
+          "word": "air.",
+          "startFrame": 1098,
+          "endFrame": 1115
         }
       ]
     },
     {
-      "text": "Back and forth, forever, like a human pendulum.",
+      "text": "Jadi kamu pasang alat penstabil tegangan. Ini namanya AVR.",
       "karaoke": [
         {
-          "word": "Back",
-          "startFrame": 1050,
-          "endFrame": 1061
+          "word": "Jadi",
+          "startFrame": 1117,
+          "endFrame": 1131
         },
         {
-          "word": "and",
-          "startFrame": 1062,
-          "endFrame": 1073
+          "word": "kamu",
+          "startFrame": 1132,
+          "endFrame": 1147
         },
         {
-          "word": "forth,",
-          "startFrame": 1074,
-          "endFrame": 1085
-        },
-        {
-          "word": "forever,",
-          "startFrame": 1086,
-          "endFrame": 1098
-        },
-        {
-          "word": "like",
-          "startFrame": 1099,
-          "endFrame": 1110
-        },
-        {
-          "word": "a",
-          "startFrame": 1111,
-          "endFrame": 1122
-        },
-        {
-          "word": "human",
-          "startFrame": 1123,
-          "endFrame": 1134
-        },
-        {
-          "word": "pendulum.",
-          "startFrame": 1135,
-          "endFrame": 1146
-        }
-      ]
-    },
-    {
-      "text": "One full trip takes about forty-two minutes.",
-      "karaoke": [
-        {
-          "word": "One",
+          "word": "pasang",
           "startFrame": 1148,
-          "endFrame": 1160
+          "endFrame": 1163
         },
         {
-          "word": "full",
-          "startFrame": 1161,
-          "endFrame": 1174
+          "word": "alat",
+          "startFrame": 1164,
+          "endFrame": 1178
         },
         {
-          "word": "trip",
-          "startFrame": 1175,
-          "endFrame": 1187
+          "word": "penstabil",
+          "startFrame": 1179,
+          "endFrame": 1194
         },
         {
-          "word": "takes",
-          "startFrame": 1188,
-          "endFrame": 1200
+          "word": "tegangan.",
+          "startFrame": 1195,
+          "endFrame": 1210
         },
         {
-          "word": "about",
-          "startFrame": 1201,
-          "endFrame": 1214
+          "word": "Ini",
+          "startFrame": 1211,
+          "endFrame": 1225
         },
         {
-          "word": "forty-two",
-          "startFrame": 1215,
-          "endFrame": 1227
+          "word": "namanya",
+          "startFrame": 1226,
+          "endFrame": 1241
         },
         {
-          "word": "minutes.",
-          "startFrame": 1228,
-          "endFrame": 1240
+          "word": "AVR.",
+          "startFrame": 1242,
+          "endFrame": 1257
         }
       ]
     },
     {
-      "text": "So never jump in. The Earth will keep you.",
+      "text": "Sekarang lampunya stabil. Tapi cuma kuat satu lampu.",
       "karaoke": [
         {
-          "word": "So",
-          "startFrame": 1241,
-          "endFrame": 1249
+          "word": "Sekarang",
+          "startFrame": 1261,
+          "endFrame": 1275
         },
         {
-          "word": "never",
-          "startFrame": 1250,
-          "endFrame": 1267
+          "word": "lampunya",
+          "startFrame": 1276,
+          "endFrame": 1290
         },
         {
-          "word": "jump",
-          "startFrame": 1268,
-          "endFrame": 1276
+          "word": "stabil.",
+          "startFrame": 1291,
+          "endFrame": 1302
         },
         {
-          "word": "in.",
-          "startFrame": 1277,
-          "endFrame": 1283
-        },
-        {
-          "word": "The",
-          "startFrame": 1294,
-          "endFrame": 1296
-        },
-        {
-          "word": "Earth",
-          "startFrame": 1297,
-          "endFrame": 1308
-        },
-        {
-          "word": "will",
-          "startFrame": 1309,
-          "endFrame": 1315
-        },
-        {
-          "word": "keep",
+          "word": "Tapi",
           "startFrame": 1316,
-          "endFrame": 1325
+          "endFrame": 1323
         },
         {
-          "word": "you.",
-          "startFrame": 1326,
-          "endFrame": 1334
+          "word": "cuma",
+          "startFrame": 1324,
+          "endFrame": 1336
+        },
+        {
+          "word": "kuat",
+          "startFrame": 1337,
+          "endFrame": 1347
+        },
+        {
+          "word": "satu",
+          "startFrame": 1348,
+          "endFrame": 1359
+        },
+        {
+          "word": "lampu.",
+          "startFrame": 1360,
+          "endFrame": 1375
+        }
+      ]
+    },
+    {
+      "text": "Dinamonya kamu ganti pakai alternator mobil bekas. Dayanya naik berkali-kali lipat.",
+      "karaoke": [
+        {
+          "word": "Dinamonya",
+          "startFrame": 1379,
+          "endFrame": 1394
+        },
+        {
+          "word": "kamu",
+          "startFrame": 1395,
+          "endFrame": 1409
+        },
+        {
+          "word": "ganti",
+          "startFrame": 1410,
+          "endFrame": 1424
+        },
+        {
+          "word": "pakai",
+          "startFrame": 1425,
+          "endFrame": 1440
+        },
+        {
+          "word": "alternator",
+          "startFrame": 1441,
+          "endFrame": 1455
+        },
+        {
+          "word": "mobil",
+          "startFrame": 1456,
+          "endFrame": 1470
+        },
+        {
+          "word": "bekas.",
+          "startFrame": 1471,
+          "endFrame": 1486
+        },
+        {
+          "word": "Dayanya",
+          "startFrame": 1487,
+          "endFrame": 1501
+        },
+        {
+          "word": "naik",
+          "startFrame": 1502,
+          "endFrame": 1516
+        },
+        {
+          "word": "berkali-kali",
+          "startFrame": 1517,
+          "endFrame": 1531
+        },
+        {
+          "word": "lipat.",
+          "startFrame": 1532,
+          "endFrame": 1547
+        }
+      ]
+    },
+    {
+      "text": "Listriknya kamu simpan dulu di aki. Ini namanya baterai penyimpan.",
+      "karaoke": [
+        {
+          "word": "Listriknya",
+          "startFrame": 1551,
+          "endFrame": 1565
+        },
+        {
+          "word": "kamu",
+          "startFrame": 1566,
+          "endFrame": 1576
+        },
+        {
+          "word": "simpan",
+          "startFrame": 1577,
+          "endFrame": 1590
+        },
+        {
+          "word": "dulu",
+          "startFrame": 1591,
+          "endFrame": 1596
+        },
+        {
+          "word": "di",
+          "startFrame": 1597,
+          "endFrame": 1608
+        },
+        {
+          "word": "aki.",
+          "startFrame": 1624,
+          "endFrame": 1629
+        },
+        {
+          "word": "Ini",
+          "startFrame": 1630,
+          "endFrame": 1643
+        },
+        {
+          "word": "namanya",
+          "startFrame": 1644,
+          "endFrame": 1659
+        },
+        {
+          "word": "baterai",
+          "startFrame": 1660,
+          "endFrame": 1676
+        },
+        {
+          "word": "penyimpan.",
+          "startFrame": 1677,
+          "endFrame": 1690
+        }
+      ]
+    },
+    {
+      "text": "Siang hari aki ngecas sendiri. Malam hari, lampu rumah nyala dari aki.",
+      "karaoke": [
+        {
+          "word": "Siang",
+          "startFrame": 1681,
+          "endFrame": 1692
+        },
+        {
+          "word": "hari",
+          "startFrame": 1693,
+          "endFrame": 1704
+        },
+        {
+          "word": "aki",
+          "startFrame": 1705,
+          "endFrame": 1716
+        },
+        {
+          "word": "ngecas",
+          "startFrame": 1717,
+          "endFrame": 1728
+        },
+        {
+          "word": "sendiri.",
+          "startFrame": 1729,
+          "endFrame": 1740
+        },
+        {
+          "word": "Malam",
+          "startFrame": 1741,
+          "endFrame": 1752
+        },
+        {
+          "word": "hari,",
+          "startFrame": 1753,
+          "endFrame": 1763
+        },
+        {
+          "word": "lampu",
+          "startFrame": 1764,
+          "endFrame": 1775
+        },
+        {
+          "word": "rumah",
+          "startFrame": 1776,
+          "endFrame": 1787
+        },
+        {
+          "word": "nyala",
+          "startFrame": 1788,
+          "endFrame": 1799
+        },
+        {
+          "word": "dari",
+          "startFrame": 1800,
+          "endFrame": 1811
+        },
+        {
+          "word": "aki.",
+          "startFrame": 1812,
+          "endFrame": 1823
+        }
+      ]
+    },
+    {
+      "text": "Selamat! Rumahmu punya listrik sendiri. Tanpa token, tanpa tagihan.",
+      "karaoke": [
+        {
+          "word": "Selamat!",
+          "startFrame": 1824,
+          "endFrame": 1838
+        },
+        {
+          "word": "Rumahmu",
+          "startFrame": 1839,
+          "endFrame": 1852
+        },
+        {
+          "word": "punya",
+          "startFrame": 1853,
+          "endFrame": 1867
+        },
+        {
+          "word": "listrik",
+          "startFrame": 1868,
+          "endFrame": 1882
+        },
+        {
+          "word": "sendiri.",
+          "startFrame": 1883,
+          "endFrame": 1896
+        },
+        {
+          "word": "Tanpa",
+          "startFrame": 1897,
+          "endFrame": 1911
+        },
+        {
+          "word": "token,",
+          "startFrame": 1912,
+          "endFrame": 1925
+        },
+        {
+          "word": "tanpa",
+          "startFrame": 1926,
+          "endFrame": 1940
+        },
+        {
+          "word": "tagihan.",
+          "startFrame": 1941,
+          "endFrame": 1955
+        }
+      ]
+    },
+    {
+      "text": "Habis ini, kamu mau bikin apa? Tulis di komentar.",
+      "karaoke": [
+        {
+          "word": "Habis",
+          "startFrame": 1958,
+          "endFrame": 1964
+        },
+        {
+          "word": "ini,",
+          "startFrame": 1965,
+          "endFrame": 1972
+        },
+        {
+          "word": "kamu",
+          "startFrame": 1981,
+          "endFrame": 1987
+        },
+        {
+          "word": "mau",
+          "startFrame": 1988,
+          "endFrame": 1992
+        },
+        {
+          "word": "bikin",
+          "startFrame": 1993,
+          "endFrame": 1999
+        },
+        {
+          "word": "apa?",
+          "startFrame": 2000,
+          "endFrame": 2006
+        },
+        {
+          "word": "Tulis",
+          "startFrame": 2021,
+          "endFrame": 2029
+        },
+        {
+          "word": "di",
+          "startFrame": 2030,
+          "endFrame": 2032
+        },
+        {
+          "word": "komentar.",
+          "startFrame": 2033,
+          "endFrame": 2042
         }
       ]
     }
@@ -749,433 +878,466 @@ export const SPEC: TimedScultaSpec = {
   "shots": [
     {
       "line": 0,
-      "set": "set-earth",
+      "set": "set-hydro",
       "camera": {
         "from": [
-          16,
-          66,
+          14,
+          10,
           34
         ],
         "to": [
-          13,
-          65,
-          29
+          12,
+          10,
+          30
         ],
         "lookFrom": [
           0,
-          60,
+          6,
           0
         ],
         "lookTo": [
           0,
-          60,
+          6,
           0
         ]
       },
-      "char": "char-fall-stand",
+      "char": null,
       "charPos": null,
-      "anim": null,
-      "charAnim": "stand",
-      "charScale": 0.8,
+      "anim": "stage0",
+      "label": "SELAMAT! PEMBANGKIT SENDIRI",
+      "sub": "phrase",
       "startFrame": 0,
-      "endFrame": 99
+      "endFrame": 197
     },
     {
       "line": 1,
-      "set": "set-earth",
+      "set": "set-hydro",
       "camera": {
         "from": [
           10,
-          54,
-          24
+          7,
+          26
         ],
         "to": [
           9,
-          50,
-          21
+          7,
+          23
         ],
         "lookFrom": [
-          0,
-          52,
-          0
+          4,
+          3,
+          4
         ],
         "lookTo": [
-          0,
-          48,
-          0
+          4,
+          3,
+          4
         ]
       },
-      "char": "char-fall-scream",
+      "char": null,
       "charPos": null,
-      "anim": null,
-      "charAnim": "fall",
-      "charScale": 0.85,
-      "startFrame": 100,
-      "endFrame": 228
+      "anim": "stage1",
+      "label": "MUTER PELAN BANGET",
+      "sub": "phrase",
+      "startFrame": 198,
+      "endFrame": 364
     },
     {
       "line": 2,
-      "set": "set-earth",
-      "camera": {
-        "from": [
-          11,
-          46,
-          25
-        ],
-        "to": [
-          10,
-          42,
-          22
-        ],
-        "lookFrom": [
-          0,
-          44,
-          0
-        ],
-        "lookTo": [
-          0,
-          40,
-          0
-        ]
-      },
-      "char": "char-fall-scream",
-      "charPos": null,
-      "anim": null,
-      "charAnim": "fall-fast",
-      "charScale": 0.85,
-      "startFrame": 229,
-      "endFrame": 356
-    },
-    {
-      "line": 3,
-      "set": "set-earth",
+      "set": "set-hydro",
       "camera": {
         "from": [
           12,
-          36,
-          26
-        ],
-        "to": [
-          11,
-          33,
-          23
-        ],
-        "lookFrom": [
-          0,
-          34,
-          0
-        ],
-        "lookTo": [
-          0,
-          31,
-          0
-        ]
-      },
-      "char": "char-fall-scream",
-      "charPos": null,
-      "anim": null,
-      "charAnim": "fall-fast",
-      "charScale": 0.85,
-      "startFrame": 357,
-      "endFrame": 456
-    },
-    {
-      "line": 4,
-      "set": "set-earth",
-      "camera": {
-        "from": [
-          13,
-          30,
-          30
-        ],
-        "to": [
-          12,
-          30,
-          26
-        ],
-        "lookFrom": [
-          0,
-          30,
-          0
-        ],
-        "lookTo": [
-          0,
-          30,
-          0
-        ]
-      },
-      "char": "char-fall-scream",
-      "charPos": null,
-      "anim": null,
-      "charAnim": "fall",
-      "charScale": 0.85,
-      "startFrame": 457,
-      "endFrame": 558
-    },
-    {
-      "line": 5,
-      "set": "set-earth",
-      "camera": {
-        "from": [
-          9,
-          30,
-          20
-        ],
-        "to": [
-          8,
-          30,
-          17
-        ],
-        "lookFrom": [
-          0,
-          30,
-          0
-        ],
-        "lookTo": [
-          0,
-          30,
-          0
-        ]
-      },
-      "char": "char-fall-float",
-      "charPos": null,
-      "anim": null,
-      "charAnim": "float",
-      "charScale": 0.9,
-      "startFrame": 559,
-      "endFrame": 648
-    },
-    {
-      "line": 6,
-      "set": "set-earth",
-      "camera": {
-        "from": [
-          14,
-          26,
-          28
-        ],
-        "to": [
-          12,
-          22,
-          24
-        ],
-        "lookFrom": [
-          0,
-          25,
-          0
-        ],
-        "lookTo": [
-          0,
-          21,
-          0
-        ]
-      },
-      "char": "char-fall-scream",
-      "charPos": null,
-      "anim": null,
-      "charAnim": "fall-fast",
-      "charScale": 0.85,
-      "startFrame": 649,
-      "endFrame": 738
-    },
-    {
-      "line": 7,
-      "set": "set-earth",
-      "camera": {
-        "from": [
-          11,
-          18,
+          6,
           24
         ],
         "to": [
-          10,
-          15,
+          11,
+          6,
           21
         ],
         "lookFrom": [
           0,
-          17,
-          0
+          2,
+          5
         ],
         "lookTo": [
           0,
-          14,
-          0
+          2,
+          5
         ]
       },
-      "char": "char-fall-scream",
+      "char": null,
       "charPos": null,
-      "anim": null,
-      "charAnim": "rise",
-      "charScale": 0.85,
-      "startFrame": 739,
-      "endFrame": 834
+      "anim": "stage1",
+      "label": "NGGAK ADA TEKANAN",
+      "sub": "phrase",
+      "startFrame": 365,
+      "endFrame": 490
     },
     {
-      "line": 8,
-      "set": "set-earth",
+      "line": 3,
+      "set": "set-hydro",
       "camera": {
         "from": [
-          12,
           8,
+          9,
           26
         ],
         "to": [
-          11,
-          6,
+          7,
+          9,
           23
         ],
         "lookFrom": [
-          0,
+          -1,
+          4,
+          4
+        ],
+        "lookTo": [
+          -1,
+          4,
+          4
+        ]
+      },
+      "char": null,
+      "charPos": null,
+      "anim": "stage2",
+      "label": "PENSTOCK",
+      "sub": "phrase",
+      "startFrame": 491,
+      "endFrame": 678
+    },
+    {
+      "line": 4,
+      "set": "set-hydro",
+      "camera": {
+        "from": [
+          11,
+          7,
+          24
+        ],
+        "to": [
+          10,
+          7,
+          21
+        ],
+        "lookFrom": [
+          4,
+          3,
+          5
+        ],
+        "lookTo": [
+          4,
+          3,
+          5
+        ]
+      },
+      "char": null,
+      "charPos": null,
+      "anim": "stage2",
+      "label": "TEKANAN BESAR",
+      "sub": "phrase",
+      "startFrame": 679,
+      "endFrame": 835
+    },
+    {
+      "line": 5,
+      "set": "set-hydro",
+      "camera": {
+        "from": [
+          14,
+          8,
+          24
+        ],
+        "to": [
+          13,
+          8,
+          21
+        ],
+        "lookFrom": [
+          8,
+          4,
+          3
+        ],
+        "lookTo": [
+          8,
+          4,
+          3
+        ]
+      },
+      "char": null,
+      "charPos": null,
+      "anim": "stage3",
+      "label": "GENERATOR",
+      "sub": "phrase",
+      "startFrame": 836,
+      "endFrame": 990
+    },
+    {
+      "line": 6,
+      "set": "set-hydro",
+      "camera": {
+        "from": [
+          16,
+          9,
+          26
+        ],
+        "to": [
+          15,
+          9,
+          23
+        ],
+        "lookFrom": [
+          11,
+          6,
+          1
+        ],
+        "lookTo": [
+          11,
+          6,
+          1
+        ]
+      },
+      "char": null,
+      "charPos": null,
+      "anim": "stage3",
+      "label": "TERANG-REDUP",
+      "sub": "phrase",
+      "startFrame": 991,
+      "endFrame": 1116
+    },
+    {
+      "line": 7,
+      "set": "set-hydro",
+      "camera": {
+        "from": [
+          16,
+          9,
+          24
+        ],
+        "to": [
+          15,
+          9,
+          21
+        ],
+        "lookFrom": [
+          12.5,
           6,
           0
         ],
         "lookTo": [
-          0,
-          4,
+          12.5,
+          6,
           0
         ]
       },
-      "char": "char-fall-scream",
+      "char": null,
       "charPos": null,
-      "anim": null,
-      "charAnim": "rise",
-      "charScale": 0.85,
-      "startFrame": 835,
-      "endFrame": 934
+      "anim": "stage4",
+      "label": "AVR",
+      "sub": "phrase",
+      "startFrame": 1117,
+      "endFrame": 1257
     },
     {
-      "line": 9,
-      "set": "set-earth",
+      "line": 8,
+      "set": "set-hydro",
       "camera": {
         "from": [
-          13,
+          17,
           10,
           28
         ],
         "to": [
-          12,
-          12,
+          16,
+          10,
           25
         ],
         "lookFrom": [
-          0,
-          7,
+          10,
+          5,
           0
         ],
         "lookTo": [
-          0,
-          7,
+          10,
+          5,
           0
         ]
       },
-      "char": "char-fall-scream",
+      "char": null,
       "charPos": null,
-      "anim": null,
-      "charAnim": "sink-back",
-      "charScale": 0.85,
-      "startFrame": 935,
-      "endFrame": 1049
+      "anim": "stage4",
+      "label": "CUMA SATU LAMPU",
+      "sub": "phrase",
+      "startFrame": 1258,
+      "endFrame": 1378
     },
     {
-      "line": 10,
-      "set": "set-earth",
+      "line": 9,
+      "set": "set-hydro",
       "camera": {
         "from": [
-          30,
-          32,
-          74
-        ],
-        "to": [
-          27,
-          31,
-          67
-        ],
-        "lookFrom": [
-          0,
-          30,
-          0
-        ],
-        "lookTo": [
-          0,
-          30,
-          0
-        ]
-      },
-      "char": "char-fall-scream",
-      "charPos": null,
-      "anim": null,
-      "charAnim": "pendulum",
-      "charScale": 0.55,
-      "startFrame": 1050,
-      "endFrame": 1147
-    },
-    {
-      "line": 11,
-      "set": "set-earth",
-      "camera": {
-        "from": [
-          26,
-          34,
-          64
-        ],
-        "to": [
-          23,
-          33,
-          57
-        ],
-        "lookFrom": [
-          0,
-          31,
-          0
-        ],
-        "lookTo": [
-          0,
-          31,
-          0
-        ]
-      },
-      "char": "char-fall-float",
-      "charPos": null,
-      "anim": null,
-      "charAnim": "pendulum",
-      "charScale": 0.55,
-      "startFrame": 1148,
-      "endFrame": 1241
-    },
-    {
-      "line": 12,
-      "set": "set-earth",
-      "camera": {
-        "from": [
-          15,
-          66,
-          32
+          14,
+          8,
+          25
         ],
         "to": [
           13,
-          65,
-          28
+          8,
+          22
+        ],
+        "lookFrom": [
+          8.6,
+          3.5,
+          -1
+        ],
+        "lookTo": [
+          8.6,
+          3.5,
+          -1
+        ]
+      },
+      "char": null,
+      "charPos": null,
+      "anim": "stage5",
+      "label": "ALTERNATOR",
+      "sub": "phrase",
+      "startFrame": 1379,
+      "endFrame": 1547
+    },
+    {
+      "line": 10,
+      "set": "set-hydro",
+      "camera": {
+        "from": [
+          18,
+          9,
+          27
+        ],
+        "to": [
+          17,
+          9,
+          24
+        ],
+        "lookFrom": [
+          13,
+          4,
+          -2
+        ],
+        "lookTo": [
+          13,
+          4,
+          -2
+        ]
+      },
+      "char": null,
+      "charPos": null,
+      "anim": "stage6",
+      "label": "AKI PENYIMPAN",
+      "sub": "phrase",
+      "startFrame": 1548,
+      "endFrame": 1680
+    },
+    {
+      "line": 11,
+      "set": "set-hydro",
+      "camera": {
+        "from": [
+          10,
+          11,
+          36
+        ],
+        "to": [
+          9,
+          11,
+          32
+        ],
+        "lookFrom": [
+          -4,
+          7,
+          -6
+        ],
+        "lookTo": [
+          -4,
+          7,
+          -6
+        ]
+      },
+      "char": null,
+      "charPos": null,
+      "anim": "stage6",
+      "label": "NGECAS SENDIRI",
+      "sub": "phrase",
+      "startFrame": 1681,
+      "endFrame": 1823
+    },
+    {
+      "line": 12,
+      "set": "set-hydro",
+      "camera": {
+        "from": [
+          14,
+          10,
+          34
+        ],
+        "to": [
+          12,
+          10,
+          30
         ],
         "lookFrom": [
           0,
-          60,
+          6,
           0
         ],
         "lookTo": [
           0,
-          60,
+          6,
           0
         ]
       },
-      "char": "char-fall-stand",
+      "char": null,
       "charPos": null,
-      "anim": null,
-      "charAnim": "stand",
-      "charScale": 0.8,
-      "startFrame": 1242,
-      "endFrame": 1340
+      "anim": "stage6",
+      "label": "TANPA TOKEN!",
+      "sub": "phrase",
+      "startFrame": 1824,
+      "endFrame": 1955
+    },
+    {
+      "line": 13,
+      "set": "set-hydro",
+      "camera": {
+        "from": [
+          12,
+          9,
+          30
+        ],
+        "to": [
+          11,
+          9,
+          27
+        ],
+        "lookFrom": [
+          0,
+          6,
+          0
+        ],
+        "lookTo": [
+          0,
+          6,
+          0
+        ]
+      },
+      "char": null,
+      "charPos": null,
+      "anim": "stage6",
+      "label": "MAU BIKIN APA?",
+      "sub": "phrase",
+      "startFrame": 1956,
+      "endFrame": 2050
     }
   ],
-  "totalFrames": 1341
+  "totalFrames": 2051
 };

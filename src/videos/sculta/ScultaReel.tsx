@@ -248,6 +248,54 @@ const applyTbm = (refs: TbmRefs, anim: string, t: number) => {
   refs.grout.scale.set(1, groutS, groutS);
 };
 
+/** Stage-build anims (set-hydro): stage1..stage6 groups pop in
+ * cumulatively; wheel_* spins (slow at stage1, fast after). */
+const STAGE_CENTERS: Record<number, [number, number, number]> = {
+  1: [4, 2.6, 6], 2: [-2, 3, 5], 3: [10, 4, 2.5],
+  4: [12.5, 5.2, 0], 5: [8.6, 3, -1.8], 6: [10, 3, -4],
+};
+
+type StageRefs = { stages: Map<number, THREE.Group>; wheel: THREE.Group };
+
+const prepareStage = (scene: THREE.Group): StageRefs => {
+  const stages = new Map<number, THREE.Group>();
+  for (let n = 1; n <= 6; n++) {
+    const g = new THREE.Group();
+    g.position.set(...STAGE_CENTERS[n]);
+    stages.set(n, g);
+  }
+  const wheel = new THREE.Group();
+  wheel.position.set(4, 2.6, 6);
+  const found: THREE.Object3D[] = [];
+  scene.traverse((obj) => {
+    if (obj.name) found.push(obj);
+  });
+  for (const node of found) {
+    if (node.name.startsWith("wheel_")) wheel.attach(node);
+    else {
+      const m = node.name.match(/^stage(\d)_/);
+      if (m) stages.get(Number(m[1]))?.attach(node);
+    }
+  }
+  for (const g of stages.values()) scene.add(g);
+  scene.add(wheel);
+  return { stages, wheel };
+};
+
+const applyStage = (refs: StageRefs, stage: number, t: number) => {
+  for (const [n, g] of refs.stages) {
+    g.visible = n <= stage;
+    if (n === stage) {
+      const s = t < 0.25 ? interpolate(t, [0, 0.25], [0.01, 1.12]) : interpolate(t, [0.25, 0.45], [1.12, 1], { extrapolateRight: "clamp" });
+      g.scale.setScalar(Math.max(s, 0.01));
+    } else {
+      g.scale.setScalar(1);
+    }
+  }
+  refs.wheel.visible = stage >= 1;
+  refs.wheel.rotation.z = -(stage <= 1 ? 0.6 : 5) * t;
+};
+
 /** Apply the shot's special animation to a cloned set scene. */
 const applyAnim = (scene: THREE.Group, shot: TimedScultaShot, local: number, dur: number) => {
   const t = Math.min(Math.max(local / Math.max(dur - 1, 1), 0), 1);
@@ -261,6 +309,12 @@ const applyAnim = (scene: THREE.Group, shot: TimedScultaShot, local: number, dur
     const refs = prepareTbm(scene);
     scene.userData.tbmRefs = refs;
     applyTbm(refs, shot.anim, t);
+    return scene;
+  }
+  if (shot.anim && /^stage\d$/.test(shot.anim)) {
+    const refs = prepareStage(scene);
+    scene.userData.stageRefs = refs;
+    applyStage(refs, Number(shot.anim.slice(5)), t);
     return scene;
   }
   if (shot.anim === "tip-1" || shot.anim === "tip-2") {
@@ -340,6 +394,9 @@ const SetModel: React.FC<{
     } else if (shot.anim && TBM_ANIMS.includes(shot.anim)) {
       const refs = root.userData.tbmRefs as TbmRefs | undefined;
       if (refs) applyTbm(refs, shot.anim, t);
+    } else if (shot.anim && /^stage\d$/.test(shot.anim)) {
+      const refs = root.userData.stageRefs as StageRefs | undefined;
+      if (refs) applyStage(refs, Number(shot.anim.slice(5)), t);
     } else if (shot.anim === "tip-1") {
       root.rotation.z = interpolate(t, [0, 1], [0, -0.07], { easing: Easing.in(Easing.quad) });
     } else if (shot.anim === "tip-2") {
@@ -380,6 +437,85 @@ const CanvasGate: React.FC<{ ready: boolean; handle: number }> = ({ ready, handl
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready]);
   return null;
+};
+
+/** Prompters-style pop-in label plate naming the concept. */
+const LabelPlate: React.FC<{ text: string; local: number }> = ({ text, local }) => {
+  const scale = interpolate(local, [0, 7, 11], [0.01, 1.15, 1], { extrapolateRight: "clamp" });
+  return (
+    <div
+      style={{
+        position: "absolute",
+        top: 170,
+        left: 0,
+        right: 0,
+        display: "flex",
+        justifyContent: "center",
+        transform: `scale(${scale}) rotate(-2deg)`,
+      }}
+    >
+      <div
+        style={{
+          backgroundColor: "#ffd21f",
+          color: "#141414",
+          fontFamily: "Poppins, sans-serif",
+          fontWeight: 800,
+          fontSize: text.length > 18 ? 54 : 68,
+          padding: "14px 36px",
+          borderRadius: 18,
+          border: "6px solid #141414",
+          textAlign: "center",
+          maxWidth: 920,
+        }}
+      >
+        {text}
+      </div>
+    </div>
+  );
+};
+
+/** Phrase karaoke: 3 words at a time, current word highlighted. */
+const PhraseKaraoke: React.FC<{ words: KaraokeWord[]; frame: number }> = ({ words, frame }) => {
+  if (words.length === 0) return null;
+  const idx = Math.max(0, words.findIndex((w) => frame <= w.endFrame));
+  const groupStart = Math.floor((idx === -1 ? words.length - 1 : idx) / 3) * 3;
+  const group = words.slice(groupStart, groupStart + 3);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        top: 1330,
+        left: 40,
+        right: 40,
+        display: "flex",
+        justifyContent: "center",
+        gap: 14,
+        flexWrap: "wrap",
+      }}
+    >
+      {group.map((w, i) => {
+        const active = frame >= w.startFrame && frame <= w.endFrame;
+        return (
+          <span
+            key={i}
+            style={{
+              fontFamily: "Poppins, sans-serif",
+              fontWeight: 800,
+              fontSize: 76,
+              lineHeight: 1.15,
+              color: active ? "#141414" : "#ffffff",
+              backgroundColor: active ? "#ffd21f" : "transparent",
+              borderRadius: 14,
+              padding: "2px 14px",
+              textShadow: active ? "none" : "3px 3px 0 #141414, -3px 3px 0 #141414, 3px -3px 0 #141414, -3px -3px 0 #141414",
+            }}
+          >
+            {w.word}
+          </span>
+        );
+      })}
+    </div>
+  );
 };
 
 const ShotScene: React.FC<{ shot: TimedScultaShot }> = ({ shot }) => {
@@ -470,7 +606,12 @@ const ShotScene: React.FC<{ shot: TimedScultaShot }> = ({ shot }) => {
         />
       ) : null}
       <Vignette />
-      <BigWordKaraoke words={words} frame={shot.startFrame + local} fontSize={84} top={1360} />
+      {shot.label ? <LabelPlate text={shot.label} local={local} /> : null}
+      {shot.sub === "phrase" ? (
+        <PhraseKaraoke words={words} frame={shot.startFrame + local} />
+      ) : (
+        <BigWordKaraoke words={words} frame={shot.startFrame + local} fontSize={84} top={1360} />
+      )}
     </AbsoluteFill>
   );
 };

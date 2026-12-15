@@ -29,6 +29,10 @@ export type ScultaShot = {
    * When set, character is centered and animated through the frame. */
   charAnim?: string | null;
   charScale?: number;
+  /** Pop-in label plate text (Prompters-style), e.g. "PENSTOCK". */
+  label?: string | null;
+  /** Subtitle style: "phrase" = 3-word karaoke with highlight. */
+  sub?: string | null;
   /** Special animation: "ruler-crash" | "shake" | "tip-1" | "tip-2" | null. */
   anim: string | null;
   startFrame?: number;

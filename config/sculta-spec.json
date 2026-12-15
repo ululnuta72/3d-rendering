@@ -1,454 +1,488 @@
 {
- "title": "What Happens If You Fall Through the Earth?",
- "niche": "WHAT IF",
- "language": "en",
+ "title": "Bikin Listrik Sendiri dari Air Selokan",
+ "niche": "DIY",
+ "language": "id",
  "voice": "avocado_v2:MAI_03",
- "target_duration_seconds": 50,
- "character": "fall guy",
+ "target_duration_seconds": 75,
+ "character": "none",
  "lines": [
   {
-   "text": "What happens if you jump into a hole through the Earth?"
+   "text": "Kalau di belakang rumahmu ada selokan yang airnya ngalir terus, selamat! Kamu punya pembangkit listrik sendiri."
   },
   {
-   "text": "For the first minute, you just fall. Faster and faster."
+   "text": "Kamu pasang kincir air sederhana. Eh, muternya pelan banget. Lampunya nggak nyala."
   },
   {
-   "text": "Deep in the mantle, the walls around you glow orange."
+   "text": "Masalahnya, air selokan itu datar. Nggak ada tekanannya."
   },
   {
-   "text": "Near the core, it's as hot as the surface of the Sun."
+   "text": "Jadi kamu bendung sedikit, lalu airnya kamu alirkan lewat pipa miring. Ini namanya penstock."
   },
   {
-   "text": "But you don't stop. Gravity keeps pulling you to the center."
+   "text": "Air yang jatuh dari ketinggian, tekanannya besar. Kincirnya langsung muter kencang."
   },
   {
-   "text": "At the exact center, you weigh nothing at all."
+   "text": "Kincirnya kamu sambungkan ke dinamo bekas sepeda. Ini namanya generator."
   },
   {
-   "text": "And you're moving at eight kilometers per second."
+   "text": "Lampunya nyala! Tapi terang-redup, ngikutin derasnya air."
   },
   {
-   "text": "Now gravity flips, and it drags you back down."
+   "text": "Jadi kamu pasang alat penstabil tegangan. Ini namanya AVR."
   },
   {
-   "text": "You slow down, and almost reach the other side."
+   "text": "Sekarang lampunya stabil. Tapi cuma kuat satu lampu."
   },
   {
-   "text": "Almost. You stop just short, then fall back again."
+   "text": "Dinamonya kamu ganti pakai alternator mobil bekas. Dayanya naik berkali-kali lipat."
   },
   {
-   "text": "Back and forth, forever, like a human pendulum."
+   "text": "Listriknya kamu simpan dulu di aki. Ini namanya baterai penyimpan."
   },
   {
-   "text": "One full trip takes about forty-two minutes."
+   "text": "Siang hari aki ngecas sendiri. Malam hari, lampu rumah nyala dari aki."
   },
   {
-   "text": "So never jump in. The Earth will keep you."
+   "text": "Selamat! Rumahmu punya listrik sendiri. Tanpa token, tanpa tagihan."
+  },
+  {
+   "text": "Habis ini, kamu mau bikin apa? Tulis di komentar."
   }
  ],
  "shots": [
   {
    "line": 0,
-   "set": "set-earth",
+   "set": "set-hydro",
    "camera": {
     "from": [
-     16,
-     66,
+     14,
+     10,
      34
     ],
     "to": [
-     13,
-     65,
-     29
+     12,
+     10,
+     30
     ],
     "lookFrom": [
      0,
-     60,
+     6,
      0
     ],
     "lookTo": [
      0,
-     60,
+     6,
      0
     ]
    },
-   "char": "char-fall-stand",
+   "char": null,
    "charPos": null,
-   "anim": null,
-   "charAnim": "stand",
-   "charScale": 0.8
+   "anim": "stage0",
+   "label": "SELAMAT! PEMBANGKIT SENDIRI",
+   "sub": "phrase"
   },
   {
    "line": 1,
-   "set": "set-earth",
+   "set": "set-hydro",
    "camera": {
     "from": [
      10,
-     54,
-     24
+     7,
+     26
     ],
     "to": [
      9,
-     50,
-     21
+     7,
+     23
     ],
     "lookFrom": [
-     0,
-     52,
-     0
+     4,
+     3,
+     4
     ],
     "lookTo": [
-     0,
-     48,
-     0
+     4,
+     3,
+     4
     ]
    },
-   "char": "char-fall-scream",
+   "char": null,
    "charPos": null,
-   "anim": null,
-   "charAnim": "fall",
-   "charScale": 0.85
+   "anim": "stage1",
+   "label": "MUTER PELAN BANGET",
+   "sub": "phrase"
   },
   {
    "line": 2,
-   "set": "set-earth",
-   "camera": {
-    "from": [
-     11,
-     46,
-     25
-    ],
-    "to": [
-     10,
-     42,
-     22
-    ],
-    "lookFrom": [
-     0,
-     44,
-     0
-    ],
-    "lookTo": [
-     0,
-     40,
-     0
-    ]
-   },
-   "char": "char-fall-scream",
-   "charPos": null,
-   "anim": null,
-   "charAnim": "fall-fast",
-   "charScale": 0.85
-  },
-  {
-   "line": 3,
-   "set": "set-earth",
+   "set": "set-hydro",
    "camera": {
     "from": [
      12,
-     36,
-     26
-    ],
-    "to": [
-     11,
-     33,
-     23
-    ],
-    "lookFrom": [
-     0,
-     34,
-     0
-    ],
-    "lookTo": [
-     0,
-     31,
-     0
-    ]
-   },
-   "char": "char-fall-scream",
-   "charPos": null,
-   "anim": null,
-   "charAnim": "fall-fast",
-   "charScale": 0.85
-  },
-  {
-   "line": 4,
-   "set": "set-earth",
-   "camera": {
-    "from": [
-     13,
-     30,
-     30
-    ],
-    "to": [
-     12,
-     30,
-     26
-    ],
-    "lookFrom": [
-     0,
-     30,
-     0
-    ],
-    "lookTo": [
-     0,
-     30,
-     0
-    ]
-   },
-   "char": "char-fall-scream",
-   "charPos": null,
-   "anim": null,
-   "charAnim": "fall",
-   "charScale": 0.85
-  },
-  {
-   "line": 5,
-   "set": "set-earth",
-   "camera": {
-    "from": [
-     9,
-     30,
-     20
-    ],
-    "to": [
-     8,
-     30,
-     17
-    ],
-    "lookFrom": [
-     0,
-     30,
-     0
-    ],
-    "lookTo": [
-     0,
-     30,
-     0
-    ]
-   },
-   "char": "char-fall-float",
-   "charPos": null,
-   "anim": null,
-   "charAnim": "float",
-   "charScale": 0.9
-  },
-  {
-   "line": 6,
-   "set": "set-earth",
-   "camera": {
-    "from": [
-     14,
-     26,
-     28
-    ],
-    "to": [
-     12,
-     22,
-     24
-    ],
-    "lookFrom": [
-     0,
-     25,
-     0
-    ],
-    "lookTo": [
-     0,
-     21,
-     0
-    ]
-   },
-   "char": "char-fall-scream",
-   "charPos": null,
-   "anim": null,
-   "charAnim": "fall-fast",
-   "charScale": 0.85
-  },
-  {
-   "line": 7,
-   "set": "set-earth",
-   "camera": {
-    "from": [
-     11,
-     18,
+     6,
      24
     ],
     "to": [
-     10,
-     15,
+     11,
+     6,
      21
     ],
     "lookFrom": [
      0,
-     17,
-     0
+     2,
+     5
     ],
     "lookTo": [
      0,
-     14,
-     0
+     2,
+     5
     ]
    },
-   "char": "char-fall-scream",
+   "char": null,
    "charPos": null,
-   "anim": null,
-   "charAnim": "rise",
-   "charScale": 0.85
+   "anim": "stage1",
+   "label": "NGGAK ADA TEKANAN",
+   "sub": "phrase"
   },
   {
-   "line": 8,
-   "set": "set-earth",
+   "line": 3,
+   "set": "set-hydro",
    "camera": {
     "from": [
-     12,
      8,
+     9,
      26
     ],
     "to": [
-     11,
-     6,
+     7,
+     9,
      23
     ],
     "lookFrom": [
-     0,
+     -1,
+     4,
+     4
+    ],
+    "lookTo": [
+     -1,
+     4,
+     4
+    ]
+   },
+   "char": null,
+   "charPos": null,
+   "anim": "stage2",
+   "label": "PENSTOCK",
+   "sub": "phrase"
+  },
+  {
+   "line": 4,
+   "set": "set-hydro",
+   "camera": {
+    "from": [
+     11,
+     7,
+     24
+    ],
+    "to": [
+     10,
+     7,
+     21
+    ],
+    "lookFrom": [
+     4,
+     3,
+     5
+    ],
+    "lookTo": [
+     4,
+     3,
+     5
+    ]
+   },
+   "char": null,
+   "charPos": null,
+   "anim": "stage2",
+   "label": "TEKANAN BESAR",
+   "sub": "phrase"
+  },
+  {
+   "line": 5,
+   "set": "set-hydro",
+   "camera": {
+    "from": [
+     14,
+     8,
+     24
+    ],
+    "to": [
+     13,
+     8,
+     21
+    ],
+    "lookFrom": [
+     8,
+     4,
+     3
+    ],
+    "lookTo": [
+     8,
+     4,
+     3
+    ]
+   },
+   "char": null,
+   "charPos": null,
+   "anim": "stage3",
+   "label": "GENERATOR",
+   "sub": "phrase"
+  },
+  {
+   "line": 6,
+   "set": "set-hydro",
+   "camera": {
+    "from": [
+     16,
+     9,
+     26
+    ],
+    "to": [
+     15,
+     9,
+     23
+    ],
+    "lookFrom": [
+     11,
+     6,
+     1
+    ],
+    "lookTo": [
+     11,
+     6,
+     1
+    ]
+   },
+   "char": null,
+   "charPos": null,
+   "anim": "stage3",
+   "label": "TERANG-REDUP",
+   "sub": "phrase"
+  },
+  {
+   "line": 7,
+   "set": "set-hydro",
+   "camera": {
+    "from": [
+     16,
+     9,
+     24
+    ],
+    "to": [
+     15,
+     9,
+     21
+    ],
+    "lookFrom": [
+     12.5,
      6,
      0
     ],
     "lookTo": [
-     0,
-     4,
+     12.5,
+     6,
      0
     ]
    },
-   "char": "char-fall-scream",
+   "char": null,
    "charPos": null,
-   "anim": null,
-   "charAnim": "rise",
-   "charScale": 0.85
+   "anim": "stage4",
+   "label": "AVR",
+   "sub": "phrase"
   },
   {
-   "line": 9,
-   "set": "set-earth",
+   "line": 8,
+   "set": "set-hydro",
    "camera": {
     "from": [
-     13,
+     17,
      10,
      28
     ],
     "to": [
-     12,
-     12,
+     16,
+     10,
      25
     ],
     "lookFrom": [
-     0,
-     7,
+     10,
+     5,
      0
     ],
     "lookTo": [
-     0,
-     7,
+     10,
+     5,
      0
     ]
    },
-   "char": "char-fall-scream",
+   "char": null,
    "charPos": null,
-   "anim": null,
-   "charAnim": "sink-back",
-   "charScale": 0.85
+   "anim": "stage4",
+   "label": "CUMA SATU LAMPU",
+   "sub": "phrase"
   },
   {
-   "line": 10,
-   "set": "set-earth",
+   "line": 9,
+   "set": "set-hydro",
    "camera": {
     "from": [
-     30,
-     32,
-     74
-    ],
-    "to": [
-     27,
-     31,
-     67
-    ],
-    "lookFrom": [
-     0,
-     30,
-     0
-    ],
-    "lookTo": [
-     0,
-     30,
-     0
-    ]
-   },
-   "char": "char-fall-scream",
-   "charPos": null,
-   "anim": null,
-   "charAnim": "pendulum",
-   "charScale": 0.55
-  },
-  {
-   "line": 11,
-   "set": "set-earth",
-   "camera": {
-    "from": [
-     26,
-     34,
-     64
-    ],
-    "to": [
-     23,
-     33,
-     57
-    ],
-    "lookFrom": [
-     0,
-     31,
-     0
-    ],
-    "lookTo": [
-     0,
-     31,
-     0
-    ]
-   },
-   "char": "char-fall-float",
-   "charPos": null,
-   "anim": null,
-   "charAnim": "pendulum",
-   "charScale": 0.55
-  },
-  {
-   "line": 12,
-   "set": "set-earth",
-   "camera": {
-    "from": [
-     15,
-     66,
-     32
+     14,
+     8,
+     25
     ],
     "to": [
      13,
-     65,
-     28
+     8,
+     22
+    ],
+    "lookFrom": [
+     8.6,
+     3.5,
+     -1
+    ],
+    "lookTo": [
+     8.6,
+     3.5,
+     -1
+    ]
+   },
+   "char": null,
+   "charPos": null,
+   "anim": "stage5",
+   "label": "ALTERNATOR",
+   "sub": "phrase"
+  },
+  {
+   "line": 10,
+   "set": "set-hydro",
+   "camera": {
+    "from": [
+     18,
+     9,
+     27
+    ],
+    "to": [
+     17,
+     9,
+     24
+    ],
+    "lookFrom": [
+     13,
+     4,
+     -2
+    ],
+    "lookTo": [
+     13,
+     4,
+     -2
+    ]
+   },
+   "char": null,
+   "charPos": null,
+   "anim": "stage6",
+   "label": "AKI PENYIMPAN",
+   "sub": "phrase"
+  },
+  {
+   "line": 11,
+   "set": "set-hydro",
+   "camera": {
+    "from": [
+     10,
+     11,
+     36
+    ],
+    "to": [
+     9,
+     11,
+     32
+    ],
+    "lookFrom": [
+     -4,
+     7,
+     -6
+    ],
+    "lookTo": [
+     -4,
+     7,
+     -6
+    ]
+   },
+   "char": null,
+   "charPos": null,
+   "anim": "stage6",
+   "label": "NGECAS SENDIRI",
+   "sub": "phrase"
+  },
+  {
+   "line": 12,
+   "set": "set-hydro",
+   "camera": {
+    "from": [
+     14,
+     10,
+     34
+    ],
+    "to": [
+     12,
+     10,
+     30
     ],
     "lookFrom": [
      0,
-     60,
+     6,
      0
     ],
     "lookTo": [
      0,
-     60,
+     6,
      0
     ]
    },
-   "char": "char-fall-stand",
+   "char": null,
    "charPos": null,
-   "anim": null,
-   "charAnim": "stand",
-   "charScale": 0.8
+   "anim": "stage6",
+   "label": "TANPA TOKEN!",
+   "sub": "phrase"
+  },
+  {
+   "line": 13,
+   "set": "set-hydro",
+   "camera": {
+    "from": [
+     12,
+     9,
+     30
+    ],
+    "to": [
+     11,
+     9,
+     27
+    ],
+    "lookFrom": [
+     0,
+     6,
+     0
+    ],
+    "lookTo": [
+     0,
+     6,
+     0
+    ]
+   },
+   "char": null,
+   "charPos": null,
+   "anim": "stage6",
+   "label": "MAU BIKIN APA?",
+   "sub": "phrase"
   }
  ]
 }
