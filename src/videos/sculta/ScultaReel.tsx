@@ -296,10 +296,10 @@ const prepareStage = (scene: THREE.Group, setName = "set-hydro"): StageRefs => {
   return { stages, wheel };
 };
 
-const applyStage = (refs: StageRefs, stage: number, t: number) => {
+const applyStage = (refs: StageRefs, stage: number, t: number, pop = true) => {
   for (const [n, g] of refs.stages) {
     g.visible = n <= stage;
-    if (n === stage) {
+    if (n === stage && pop) {
       const s = t < 0.25 ? interpolate(t, [0, 0.25], [0.01, 1.12]) : interpolate(t, [0.25, 0.45], [1.12, 1], { extrapolateRight: "clamp" });
       g.scale.setScalar(Math.max(s, 0.01));
     } else {
@@ -325,10 +325,10 @@ const applyAnim = (scene: THREE.Group, shot: TimedScultaShot, local: number, dur
     applyTbm(refs, shot.anim, t);
     return scene;
   }
-  if (shot.anim && /^stage\d$/.test(shot.anim)) {
+  if (shot.anim && /^stage\d[s]?$/.test(shot.anim)) {
     const refs = prepareStage(scene, shot.set);
     scene.userData.stageRefs = refs;
-    applyStage(refs, Number(shot.anim.slice(5)), t);
+    applyStage(refs, Number(shot.anim.slice(5, 6)), t, !shot.anim.endsWith("s"));
     return scene;
   }
   if (shot.anim === "tip-1" || shot.anim === "tip-2") {
@@ -408,9 +408,9 @@ const SetModel: React.FC<{
     } else if (shot.anim && TBM_ANIMS.includes(shot.anim)) {
       const refs = root.userData.tbmRefs as TbmRefs | undefined;
       if (refs) applyTbm(refs, shot.anim, t);
-    } else if (shot.anim && /^stage\d$/.test(shot.anim)) {
+    } else if (shot.anim && /^stage\d[s]?$/.test(shot.anim)) {
       const refs = root.userData.stageRefs as StageRefs | undefined;
-      if (refs) applyStage(refs, Number(shot.anim.slice(5)), t);
+      if (refs) applyStage(refs, Number(shot.anim.slice(5, 6)), t, !shot.anim.endsWith("s"));
     } else if (shot.anim === "tip-1") {
       root.rotation.z = interpolate(t, [0, 1], [0, -0.07], { easing: Easing.in(Easing.quad) });
     } else if (shot.anim === "tip-2") {
@@ -593,6 +593,8 @@ const ShotScene: React.FC<{ shot: TimedScultaShot }> = ({ shot }) => {
           shadow-camera-top={shadowBound}
           shadow-camera-bottom={-shadowBound}
           shadow-camera-near={5}
+          shadow-bias={-0.0004}
+          shadow-normalBias={0.6}
           shadow-camera-far={340}
         />
         <CameraRig shot={shot} local={local} dur={dur} />

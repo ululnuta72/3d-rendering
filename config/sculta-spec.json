@@ -108,7 +108,7 @@
    },
    "char": null,
    "charPos": null,
-   "anim": "stage2",
+   "anim": "stage2s",
    "label": "IT LOOKS BROKEN",
    "sub": "phrase"
   },
@@ -139,7 +139,7 @@
    },
    "char": null,
    "charPos": null,
-   "anim": "stage2",
+   "anim": "stage2s",
    "label": "STEEL GROWS IN HEAT",
    "sub": "phrase"
   },
@@ -170,7 +170,7 @@
    },
    "char": null,
    "charPos": null,
-   "anim": "stage2",
+   "anim": "stage2s",
    "label": "NOWHERE TO GO",
    "sub": "phrase"
   },
@@ -232,7 +232,7 @@
    },
    "char": null,
    "charPos": null,
-   "anim": "stage3",
+   "anim": "stage3s",
    "label": "SUMMER CLOSES, WINTER OPENS",
    "sub": "phrase"
   },
@@ -263,7 +263,7 @@
    },
    "char": null,
    "charPos": null,
-   "anim": "stage5",
+   "anim": "stage3s",
    "label": "CARS DRIVE OVER IT",
    "sub": "phrase"
   },
@@ -294,7 +294,7 @@
    },
    "char": null,
    "charPos": null,
-   "anim": "stage3",
+   "anim": "stage3s",
    "label": "FINGER JOINT",
    "sub": "phrase"
   },
@@ -325,7 +325,7 @@
    },
    "char": null,
    "charPos": null,
-   "anim": "stage5",
+   "anim": "stage3s",
    "label": "TEETH SLIDE PAST",
    "sub": "phrase"
   },
@@ -387,7 +387,7 @@
    },
    "char": null,
    "charPos": null,
-   "anim": "stage4",
+   "anim": "stage4s",
    "label": "THOUSANDS OF TONS",
    "sub": "phrase"
   },
@@ -418,7 +418,7 @@
    },
    "char": null,
    "charPos": null,
-   "anim": "stage6",
+   "anim": "stage5",
    "label": "THAT THUMP?",
    "sub": "phrase"
   },
@@ -480,7 +480,7 @@
    },
    "char": null,
    "charPos": null,
-   "anim": "stage6",
+   "anim": "stage6s",
    "label": "BUILD WHAT NEXT?",
    "sub": "phrase"
   }

@@ -25,8 +25,8 @@ e = Emitter()
 e.box("river", 90, 46, 1, 0, 8, -0.6, mat("water_m", WATER, rough=0.25))
 e.box("bankL", 26, 46, 7, -38, 8, 3.5, mat("grass_m", GRASS, rough=1.0))
 e.box("bankR", 26, 46, 7, 38, 8, 3.5, mat("grass2_m", GRASS, rough=1.0))
-e.box("roadL", 26, 11, 0.6, -38, 0, 7.3, mat("road_m", ASPHALT, rough=1.0))
-e.box("roadR", 26, 11, 0.6, 38, 0, 7.3, mat("road2_m", ASPHALT, rough=1.0))
+e.box("roadL", 26, 11, 0.9, -38, 0, 7.45, mat("road_m", ASPHALT, rough=1.0))
+e.box("roadR", 26, 11, 0.9, 38, 0, 7.45, mat("road2_m", ASPHALT, rough=1.0))
 # sun + clouds + trees
 sphere(e, "sun", 4.2, 30, 26, 34, mat("sun_m", YELLOW, rough=0.6))
 for i, (x, z) in enumerate([(-28, 36), (8, 40)]):
@@ -53,7 +53,7 @@ for i, px in enumerate([-17, 17]):
     e.box(f"stage1_cap{i}", 6.5, 11, 1.6, px, 0, 13.3, mat(f"cap{i}_m", CONCRETE2, rough=1.0))
 e.box("stage1_deckL", 24, 11, 1.8, -13.5, 0, 15.0, mat("deck_m", ASPHALT, rough=1.0))
 e.box("stage1_girderL", 24, 8, 2.2, -13.5, 0, 13.0, mat("girder_m", STEEL, rough=0.5, metal=0.5))
-e.box("stage1_lineL", 23, 0.5, 0.15, -13.5, 0, 15.98, mat("line_m", YELLOW, rough=1.0))
+e.box("stage1_lineL", 23, 0.5, 0.3, -13.5, 0, 16.1, mat("line_m", YELLOW, rough=1.0))
 for i in range(5):
     e.box(f"stage1_railL{i}", 0.4, 0.4, 2.2, -24 + i * 5.5, -5.2, 17.0, mat(f"railL{i}_m", STEEL, rough=0.5, metal=0.6))
 e.box("stage1_railbarL", 24, 0.35, 0.5, -13.5, -5.2, 18.0, mat("railbar_m", STEEL, rough=0.5, metal=0.6))
@@ -61,19 +61,19 @@ e.box("stage1_railbarL", 24, 0.35, 0.5, -13.5, -5.2, 18.0, mat("railbar_m", STEE
 # stage2: right deck (gap 3 wide at center)
 e.box("stage2_deckR", 24, 11, 1.8, 13.5, 0, 15.0, mat("deck2_m", ASPHALT, rough=1.0))
 e.box("stage2_girderR", 24, 8, 2.2, 13.5, 0, 13.0, mat("girder2_m", STEEL, rough=0.5, metal=0.5))
-e.box("stage2_lineR", 23, 0.5, 0.15, 13.5, 0, 15.98, mat("line2_m", YELLOW, rough=1.0))
+e.box("stage2_lineR", 23, 0.5, 0.3, 13.5, 0, 16.1, mat("line2_m", YELLOW, rough=1.0))
 for i in range(5):
     e.box(f"stage2_railR{i}", 0.4, 0.4, 2.2, 3 + i * 5.5, -5.2, 17.0, mat(f"railR{i}_m", STEEL, rough=0.5, metal=0.6))
 e.box("stage2_railbarR", 24, 0.35, 0.5, 13.5, -5.2, 18.0, mat("railbar2_m", STEEL, rough=0.5, metal=0.6))
 # gap edge highlights
-e.box("stage2_edgeL", 0.5, 11, 2.0, -1.7, 0, 15.0, mat("edge_m", RED, rough=0.8))
-e.box("stage2_edgeR", 0.5, 11, 2.0, 1.7, 0, 15.0, mat("edge2_m", RED, rough=0.8))
+e.box("stage2_edgeL", 0.6, 11, 2.4, -1.85, 0, 15.2, mat("edge_m", RED, rough=0.8))
+e.box("stage2_edgeR", 0.6, 11, 2.4, 1.85, 0, 15.2, mat("edge2_m", RED, rough=0.8))
 
 # stage3: finger joint teeth interlocking across gap
 for i in range(6):
     y = -4.6 + i * 1.85
-    e.box(f"stage3_toothL{i}", 3.4, 0.95, 0.55, -0.4, y, 15.85, mat(f"toothL{i}_m", STEEL, rough=0.35, metal=0.8))
-    e.box(f"stage3_toothR{i}", 3.4, 0.95, 0.55, 0.4, y + 0.92, 15.85, mat(f"toothR{i}_m", (0.45, 0.5, 0.58), rough=0.35, metal=0.8))
+    e.box(f"stage3_toothL{i}", 3.4, 0.95, 0.55, -0.4, y, 16.25, mat(f"toothL{i}_m", STEEL, rough=0.35, metal=0.8))
+    e.box(f"stage3_toothR{i}", 3.4, 0.95, 0.55, 0.4, y + 0.92, 16.25, mat(f"toothR{i}_m", (0.45, 0.5, 0.58), rough=0.35, metal=0.8))
 
 # stage4: bearings under deck ends on piers
 for i, px in enumerate([-17, 17]):
@@ -95,6 +95,40 @@ car(e, "stage6_car", 14, -2.6, BLUE)
 for i, lx in enumerate([-22, 22]):
     e.cyl(f"stage6_lamp{i}", 0.3, 8, lx, -5, 19.9, mat(f"lamp{i}_m", STEEL, rough=0.5, metal=0.6), segs=16)
     sphere(e, f"stage6_bulb{i}", 0.8, lx, -5, 24.1, mat(f"bulb{i}_m", YELLOW, rough=0.4))
+
+
+# --- detail pass v2 ---
+# dashed lane lines + far guardrails
+for i in range(6):
+    e.box(f"stage1_dashL{i}", 2.2, 0.45, 0.3, -23 + i * 4, 2.8, 16.1, mat(f"dashL{i}_m", WHITE, rough=1.0))
+    e.box(f"stage2_dashR{i}", 2.2, 0.45, 0.3, 4 + i * 4, -2.8, 16.1, mat(f"dashR{i}_m", WHITE, rough=1.0))
+for i in range(5):
+    e.box(f"stage1_railLb{i}", 0.4, 0.4, 2.2, -24 + i * 5.5, 5.2, 17.0, mat(f"railLb{i}_m", STEEL, rough=0.5, metal=0.6))
+    e.box(f"stage2_railRb{i}", 0.4, 0.4, 2.2, 3 + i * 5.5, 5.2, 17.0, mat(f"railRb{i}_m", STEEL, rough=0.5, metal=0.6))
+e.box("stage1_railbarLb", 24, 0.35, 0.5, -13.5, 5.2, 18.0, mat("railbarLb_m", STEEL, rough=0.5, metal=0.6))
+e.box("stage2_railbarRb", 24, 0.35, 0.5, 13.5, 5.2, 18.0, mat("railbarRb_m", STEEL, rough=0.5, metal=0.6))
+# pier stripes + waterline
+for i, px in enumerate([-17, 17]):
+    e.box(f"stage1_stripe{i}", 4.9, 9.4, 1.6, px, 0, 2.2, mat(f"stripe{i}_m", ORANGE, rough=1.0))
+# traffic cones near gap
+for i, (x, y) in enumerate([(-4.5, -4.2), (-4.5, 4.2), (4.5, -4.2), (4.5, 4.2)]):
+    e.raw(f"stage3_cone{i} = cone(r0=0.85, r1=0.05, h=2.0, at=({x}, {y}, 16.9)) | {mat(f'cone{i}_m', ORANGE, rough=0.9)}")
+    e.cyl(f"stage3_coneband{i}", 0.55, 0.4, x, y, 16.8, mat(f"coneband{i}_m", WHITE, rough=0.9), segs=20)
+# expansion arrows over gap (stage3)
+for i, (x, sgn) in enumerate([(-5.5, 1), (5.5, -1)]):
+    e.box(f"stage3_arrow{i}", 4.2, 0.8, 0.8, x, 0, 19.6, mat(f"arrow{i}_m", RED, rough=0.7))
+    e.raw(f"stage3_arrowhead{i} = cone(r0=1.15, r1=0.05, h=2.2, at=({x + sgn * 3.1}, 0, 19.6), rot=(0, {90 * sgn}, 0)) | {mat(f'arrowhead{i}_m', RED, rough=0.7)}")
+# boat on river (stage6) + hills
+e.box("stage6_boat", 9, 3.4, 1.8, 6, 14, 0.9, mat("boat_m", RED, rough=0.8))
+e.box("stage6_boathouse", 3.6, 2.8, 2.4, 5, 14, 3.0, mat("boathouse_m", WHITE, rough=1.0))
+e.cyl("stage6_mast", 0.22, 7, 8.5, 14, 5.2, mat("mast_m", STEEL, rough=0.6), segs=12)
+sphere(e, "hillL", 13, -46, 30, -4, mat("hillL_m", (0.2, 0.65, 0.3), rough=1.0))
+sphere(e, "hillR", 16, 48, 32, -5, mat("hillR_m", (0.2, 0.65, 0.3), rough=1.0))
+# truck stage6
+e.box("stage6_truckcab", 3.2, 3.6, 3.4, 21, 2.6, 17.9, mat("truckcab_m", (0.95, 0.6, 0.1), rough=0.5))
+e.box("stage6_truckbox", 7.5, 3.8, 4.0, 26.5, 2.6, 18.2, mat("truckbox_m", WHITE, rough=0.9))
+for i, dx in enumerate([-1, 1, 4.5]):
+    e.cyl(f"stage6_truckwheel{i}", 1.0, 0.6, 21 + dx * 1.6, 0.75, 16.2, mat(f"truckw{i}_m", DARK, rough=0.9), axis="y", segs=28)
 
 write("set-bridge", e.lines)
 print("done")
