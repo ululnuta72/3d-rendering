@@ -234,13 +234,13 @@ const applyAnim = (scene: THREE.Group, shot: TimedScultaShot, local: number, dur
   return scene;
 };
 
-const SetModel: React.FC<{ shot: TimedScultaShot; local: number; dur: number }> = ({
-  shot,
-  local,
-  dur,
-}) => {
+const SetModel: React.FC<{
+  shot: TimedScultaShot;
+  local: number;
+  dur: number;
+  onReady: () => void;
+}> = ({ shot, local, dur, onReady }) => {
   const [root, setRoot] = useState<THREE.Object3D | null>(null);
-  const [handle] = useState(() => delayRender(`Loading set ${shot.set}`));
 
   useEffect(() => {
     let alive = true;
@@ -249,13 +249,10 @@ const SetModel: React.FC<{ shot: TimedScultaShot; local: number; dur: number }> 
         if (!alive) return;
         const clone = scene.clone(true) as THREE.Group;
         setRoot(applyAnim(clone, shot, 0, dur));
-        // continueRender happens in the root effect below, after the
-        // state commit — calling it here raced the first frame of
-        // each render chunk (1 blank-sky frame every 120 frames).
       })
       .catch((err) => {
         console.error(`Set load failed: ${shot.set}`, err);
-        continueRender(handle);
+        onReady();
       });
     return () => {
       alive = false;
@@ -264,7 +261,7 @@ const SetModel: React.FC<{ shot: TimedScultaShot; local: number; dur: number }> 
   }, [shot.set]);
 
   useEffect(() => {
-    if (root) continueRender(handle);
+    if (root) onReady();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [root]);
 
@@ -298,9 +295,30 @@ const SetModel: React.FC<{ shot: TimedScultaShot; local: number; dur: number }> 
   return <primitive object={root} />;
 };
 
+/** Releases the render hold only after the set is in the scene AND
+ * the WebGL canvas has actually drawn it. Without the forced redraw,
+ * the first frame of each render chunk captured an empty canvas
+ * (1 blank-sky frame every 120 frames). */
+const CanvasGate: React.FC<{ ready: boolean; handle: number }> = ({ ready, handle }) => {
+  const advance = useThree((s) => s.advance);
+  useEffect(() => {
+    if (!ready) return;
+    advance(performance.now());
+    const raf = requestAnimationFrame(() => {
+      advance(performance.now());
+      continueRender(handle);
+    });
+    return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready]);
+  return null;
+};
+
 const ShotScene: React.FC<{ shot: TimedScultaShot }> = ({ shot }) => {
   const local = useCurrentFrame();
   const { width, height } = useVideoConfig();
+  const [handle] = useState(() => delayRender(`Loading set ${shot.set}`));
+  const [ready, setReady] = useState(false);
   const dur = shot.endFrame - shot.startFrame + 1;
   const line = SPEC.lines[shot.line];
   const words =
@@ -336,7 +354,8 @@ const ShotScene: React.FC<{ shot: TimedScultaShot }> = ({ shot }) => {
           shadow-camera-far={340}
         />
         <CameraRig shot={shot} local={local} dur={dur} />
-        <SetModel shot={shot} local={local} dur={dur} />
+        <SetModel shot={shot} local={local} dur={dur} onReady={() => setReady(true)} />
+        <CanvasGate ready={ready} handle={handle} />
       </ThreeCanvas>
       {shot.char ? (
         <Img
