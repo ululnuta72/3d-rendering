@@ -108,7 +108,12 @@ export const KaraokeText: React.FC<{ words: KaraokeWord[]; frame: number }> = ({
  *  BESAR (120px, 96px untuk kata panjang) di tengah-bawah frame, dengan
  *  outline hitam tebal dan pop-in tiap ganti kata. Satu kata terlihat
  *  dalam satu waktu — bukan seluruh baris. */
-export const BigWordKaraoke: React.FC<{ words: KaraokeWord[]; frame: number }> = ({ words, frame }) => {
+export const BigWordKaraoke: React.FC<{
+  words: KaraokeWord[];
+  frame: number;
+  fontSize?: number;
+  top?: number;
+}> = ({ words, frame, fontSize: baseFontSize = 120, top = 1120 }) => {
   const active = [...words].reverse().find((w) => w.startFrame <= frame) ?? words[0];
   if (!active) return null;
   const local = frame - active.startFrame;
@@ -116,14 +121,14 @@ export const BigWordKaraoke: React.FC<{ words: KaraokeWord[]; frame: number }> =
     local < 6
       ? interpolate(local, [0, 6], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: PREMIUM })
       : 1;
-  const fontSize = active.word.length > 10 ? 96 : 120;
+  const fontSize = active.word.length > 10 ? Math.round(baseFontSize * 0.8) : baseFontSize;
   return (
     <div
       style={{
         position: "absolute",
         left: 0,
         right: 0,
-        top: 1120,
+        top,
         display: "flex",
         justifyContent: "center",
         zIndex: 6,

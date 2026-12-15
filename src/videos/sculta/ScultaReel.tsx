@@ -369,7 +369,7 @@ const ShotScene: React.FC<{ shot: TimedScultaShot }> = ({ shot }) => {
         />
       ) : null}
       <Vignette />
-      <BigWordKaraoke words={words} frame={shot.startFrame + local} />
+      <BigWordKaraoke words={words} frame={shot.startFrame + local} fontSize={84} top={1360} />
     </AbsoluteFill>
   );
 };
