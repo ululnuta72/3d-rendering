@@ -72,117 +72,122 @@ export const SPEC: TimedScultaSpec = {
         {
           "word": "This",
           "startFrame": 0,
-          "endFrame": 6
+          "endFrame": 7
         },
         {
           "word": "crane",
-          "startFrame": 7,
-          "endFrame": 13
+          "startFrame": 8,
+          "endFrame": 16
         },
         {
           "word": "is",
-          "startFrame": 14,
-          "endFrame": 21
+          "startFrame": 17,
+          "endFrame": 25
         },
         {
           "word": "about",
-          "startFrame": 22,
-          "endFrame": 24
+          "startFrame": 26,
+          "endFrame": 31
         },
         {
           "word": "to",
-          "startFrame": 25,
-          "endFrame": 28
+          "startFrame": 32,
+          "endFrame": 37
         },
         {
           "word": "lift",
-          "startFrame": 29,
-          "endFrame": 36
+          "startFrame": 38,
+          "endFrame": 46
         },
         {
           "word": "itself.",
-          "startFrame": 37,
-          "endFrame": 47
+          "startFrame": 47,
+          "endFrame": 60
         },
         {
           "word": "No",
-          "startFrame": 61,
-          "endFrame": 68
+          "startFrame": 75,
+          "endFrame": 82
         },
         {
           "word": "bigger",
-          "startFrame": 69,
-          "endFrame": 78
+          "startFrame": 83,
+          "endFrame": 96
         },
         {
           "word": "crane",
-          "startFrame": 79,
-          "endFrame": 86
+          "startFrame": 97,
+          "endFrame": 106
         },
         {
           "word": "is",
-          "startFrame": 87,
-          "endFrame": 91
+          "startFrame": 107,
+          "endFrame": 112
         },
         {
           "word": "coming.",
-          "startFrame": 92,
-          "endFrame": 97
+          "startFrame": 113,
+          "endFrame": 120
         }
       ]
     },
     {
-      "text": "So how does it grow, one section at a time?",
+      "text": "And for a few minutes, it won't be attached to anything.",
       "karaoke": [
         {
-          "word": "So",
-          "startFrame": 109,
-          "endFrame": 114
-        },
-        {
-          "word": "how",
-          "startFrame": 122,
-          "endFrame": 128
-        },
-        {
-          "word": "does",
+          "word": "And",
           "startFrame": 129,
-          "endFrame": 131
+          "endFrame": 138
         },
         {
-          "word": "it",
-          "startFrame": 132,
-          "endFrame": 133
-        },
-        {
-          "word": "grow,",
-          "startFrame": 134,
-          "endFrame": 141
-        },
-        {
-          "word": "one",
-          "startFrame": 142,
-          "endFrame": 156
-        },
-        {
-          "word": "section",
-          "startFrame": 157,
-          "endFrame": 169
-        },
-        {
-          "word": "at",
-          "startFrame": 170,
-          "endFrame": 173
+          "word": "for",
+          "startFrame": 139,
+          "endFrame": 148
         },
         {
           "word": "a",
-          "startFrame": 174,
-          "endFrame": 175
+          "startFrame": 149,
+          "endFrame": 157
         },
         {
-          "word": "time?",
-          "startFrame": 176,
-          "endFrame": 182
+          "word": "few",
+          "startFrame": 158,
+          "endFrame": 167
+        },
+        {
+          "word": "minutes,",
+          "startFrame": 168,
+          "endFrame": 177
+        },
+        {
+          "word": "it",
+          "startFrame": 178,
+          "endFrame": 187
+        },
+        {
+          "word": "won't",
+          "startFrame": 188,
+          "endFrame": 197
+        },
+        {
+          "word": "be",
+          "startFrame": 198,
+          "endFrame": 207
+        },
+        {
+          "word": "attached",
+          "startFrame": 208,
+          "endFrame": 216
+        },
+        {
+          "word": "to",
+          "startFrame": 217,
+          "endFrame": 226
+        },
+        {
+          "word": "anything.",
+          "startFrame": 227,
+          "endFrame": 236
         }
       ]
     },
@@ -191,53 +196,53 @@ export const SPEC: TimedScultaSpec = {
       "karaoke": [
         {
           "word": "Around",
-          "startFrame": 193,
-          "endFrame": 198
+          "startFrame": 238,
+          "endFrame": 248
         },
         {
           "word": "the",
-          "startFrame": 199,
-          "endFrame": 202
+          "startFrame": 249,
+          "endFrame": 258
         },
         {
           "word": "top",
-          "startFrame": 203,
-          "endFrame": 210
+          "startFrame": 259,
+          "endFrame": 269
         },
         {
           "word": "of",
-          "startFrame": 211,
-          "endFrame": 213
+          "startFrame": 270,
+          "endFrame": 280
         },
         {
           "word": "the",
-          "startFrame": 214,
-          "endFrame": 216
+          "startFrame": 281,
+          "endFrame": 291
         },
         {
           "word": "mast",
-          "startFrame": 217,
-          "endFrame": 223
+          "startFrame": 292,
+          "endFrame": 302
         },
         {
           "word": "sits",
-          "startFrame": 226,
-          "endFrame": 236
+          "startFrame": 303,
+          "endFrame": 313
         },
         {
           "word": "a",
-          "startFrame": 237,
-          "endFrame": 240
+          "startFrame": 314,
+          "endFrame": 324
         },
         {
           "word": "steel",
-          "startFrame": 241,
-          "endFrame": 251
+          "startFrame": 325,
+          "endFrame": 335
         },
         {
           "word": "cage.",
-          "startFrame": 252,
-          "endFrame": 261
+          "startFrame": 336,
+          "endFrame": 346
         }
       ]
     },
@@ -246,208 +251,213 @@ export const SPEC: TimedScultaSpec = {
       "karaoke": [
         {
           "word": "First,",
-          "startFrame": 277,
-          "endFrame": 282
+          "startFrame": 347,
+          "endFrame": 358
         },
         {
           "word": "the",
-          "startFrame": 290,
-          "endFrame": 295
+          "startFrame": 359,
+          "endFrame": 369
         },
         {
           "word": "whole",
-          "startFrame": 296,
-          "endFrame": 302
+          "startFrame": 370,
+          "endFrame": 380
         },
         {
           "word": "top",
-          "startFrame": 303,
-          "endFrame": 310
+          "startFrame": 381,
+          "endFrame": 391
         },
         {
           "word": "is",
-          "startFrame": 311,
-          "endFrame": 320
+          "startFrame": 392,
+          "endFrame": 402
         },
         {
           "word": "unbolted",
-          "startFrame": 321,
-          "endFrame": 337
+          "startFrame": 403,
+          "endFrame": 414
         },
         {
           "word": "from",
-          "startFrame": 338,
-          "endFrame": 342
+          "startFrame": 415,
+          "endFrame": 425
         },
         {
           "word": "the",
-          "startFrame": 343,
-          "endFrame": 346
+          "startFrame": 426,
+          "endFrame": 436
         },
         {
           "word": "mast.",
-          "startFrame": 347,
-          "endFrame": 351
+          "startFrame": 437,
+          "endFrame": 447
         }
       ]
     },
     {
-      "text": "It can weigh a hundred tons, so it must balance perfectly.",
-      "karaoke": [
-        {
-          "word": "It",
-          "startFrame": 365,
-          "endFrame": 374
-        },
-        {
-          "word": "can",
-          "startFrame": 375,
-          "endFrame": 384
-        },
-        {
-          "word": "weigh",
-          "startFrame": 385,
-          "endFrame": 393
-        },
-        {
-          "word": "a",
-          "startFrame": 394,
-          "endFrame": 403
-        },
-        {
-          "word": "hundred",
-          "startFrame": 404,
-          "endFrame": 412
-        },
-        {
-          "word": "tons,",
-          "startFrame": 413,
-          "endFrame": 422
-        },
-        {
-          "word": "so",
-          "startFrame": 423,
-          "endFrame": 432
-        },
-        {
-          "word": "it",
-          "startFrame": 433,
-          "endFrame": 441
-        },
-        {
-          "word": "must",
-          "startFrame": 442,
-          "endFrame": 451
-        },
-        {
-          "word": "balance",
-          "startFrame": 452,
-          "endFrame": 461
-        },
-        {
-          "word": "perfectly.",
-          "startFrame": 462,
-          "endFrame": 470
-        }
-      ]
-    },
-    {
-      "text": "The trolley is parked at exactly the right spot.",
-      "karaoke": [
-        {
-          "word": "The",
-          "startFrame": 476,
-          "endFrame": 478
-        },
-        {
-          "word": "trolley",
-          "startFrame": 479,
-          "endFrame": 487
-        },
-        {
-          "word": "is",
-          "startFrame": 488,
-          "endFrame": 490
-        },
-        {
-          "word": "parked",
-          "startFrame": 491,
-          "endFrame": 496
-        },
-        {
-          "word": "at",
-          "startFrame": 497,
-          "endFrame": 501
-        },
-        {
-          "word": "exactly",
-          "startFrame": 502,
-          "endFrame": 520
-        },
-        {
-          "word": "the",
-          "startFrame": 521,
-          "endFrame": 528
-        },
-        {
-          "word": "right",
-          "startFrame": 529,
-          "endFrame": 533
-        },
-        {
-          "word": "spot.",
-          "startFrame": 534,
-          "endFrame": 541
-        }
-      ]
-    },
-    {
-      "text": "A hydraulic ram inside the cage pushes it upward.",
+      "text": "A hundred tons, balanced on one hydraulic ram.",
       "karaoke": [
         {
           "word": "A",
-          "startFrame": 554,
-          "endFrame": 558
+          "startFrame": 449,
+          "endFrame": 461
+        },
+        {
+          "word": "hundred",
+          "startFrame": 462,
+          "endFrame": 474
+        },
+        {
+          "word": "tons,",
+          "startFrame": 475,
+          "endFrame": 487
+        },
+        {
+          "word": "balanced",
+          "startFrame": 488,
+          "endFrame": 501
+        },
+        {
+          "word": "on",
+          "startFrame": 502,
+          "endFrame": 514
+        },
+        {
+          "word": "one",
+          "startFrame": 515,
+          "endFrame": 527
         },
         {
           "word": "hydraulic",
-          "startFrame": 559,
-          "endFrame": 571
+          "startFrame": 528,
+          "endFrame": 540
         },
         {
-          "word": "ram",
-          "startFrame": 572,
-          "endFrame": 579
+          "word": "ram.",
+          "startFrame": 541,
+          "endFrame": 553
+        }
+      ]
+    },
+    {
+      "text": "The trolley is parked at exactly the right spot. One mistake, and it tips.",
+      "karaoke": [
+        {
+          "word": "The",
+          "startFrame": 555,
+          "endFrame": 566
         },
         {
-          "word": "inside",
-          "startFrame": 580,
-          "endFrame": 591
+          "word": "trolley",
+          "startFrame": 567,
+          "endFrame": 577
+        },
+        {
+          "word": "is",
+          "startFrame": 578,
+          "endFrame": 589
+        },
+        {
+          "word": "parked",
+          "startFrame": 590,
+          "endFrame": 600
+        },
+        {
+          "word": "at",
+          "startFrame": 601,
+          "endFrame": 612
+        },
+        {
+          "word": "exactly",
+          "startFrame": 613,
+          "endFrame": 623
         },
         {
           "word": "the",
-          "startFrame": 592,
-          "endFrame": 597
+          "startFrame": 624,
+          "endFrame": 635
         },
         {
-          "word": "cage",
-          "startFrame": 598,
-          "endFrame": 603
+          "word": "right",
+          "startFrame": 636,
+          "endFrame": 647
         },
         {
-          "word": "pushes",
-          "startFrame": 604,
-          "endFrame": 616
+          "word": "spot.",
+          "startFrame": 648,
+          "endFrame": 658
+        },
+        {
+          "word": "One",
+          "startFrame": 659,
+          "endFrame": 670
+        },
+        {
+          "word": "mistake,",
+          "startFrame": 671,
+          "endFrame": 681
+        },
+        {
+          "word": "and",
+          "startFrame": 682,
+          "endFrame": 693
         },
         {
           "word": "it",
-          "startFrame": 617,
-          "endFrame": 622
+          "startFrame": 694,
+          "endFrame": 704
+        },
+        {
+          "word": "tips.",
+          "startFrame": 705,
+          "endFrame": 716
+        }
+      ]
+    },
+    {
+      "text": "Then the ram pushes the entire top upward.",
+      "karaoke": [
+        {
+          "word": "Then",
+          "startFrame": 718,
+          "endFrame": 728
+        },
+        {
+          "word": "the",
+          "startFrame": 729,
+          "endFrame": 740
+        },
+        {
+          "word": "ram",
+          "startFrame": 741,
+          "endFrame": 752
+        },
+        {
+          "word": "pushes",
+          "startFrame": 753,
+          "endFrame": 763
+        },
+        {
+          "word": "the",
+          "startFrame": 764,
+          "endFrame": 775
+        },
+        {
+          "word": "entire",
+          "startFrame": 776,
+          "endFrame": 787
+        },
+        {
+          "word": "top",
+          "startFrame": 788,
+          "endFrame": 799
         },
         {
           "word": "upward.",
-          "startFrame": 623,
-          "endFrame": 631
+          "startFrame": 800,
+          "endFrame": 810
         }
       ]
     },
@@ -456,48 +466,48 @@ export const SPEC: TimedScultaSpec = {
       "karaoke": [
         {
           "word": "A",
-          "startFrame": 643,
-          "endFrame": 646
+          "startFrame": 815,
+          "endFrame": 822
         },
         {
           "word": "gap",
-          "startFrame": 647,
-          "endFrame": 652
+          "startFrame": 823,
+          "endFrame": 835
         },
         {
           "word": "opens",
-          "startFrame": 653,
-          "endFrame": 664
+          "startFrame": 836,
+          "endFrame": 841
         },
         {
           "word": "in",
-          "startFrame": 665,
-          "endFrame": 669
+          "startFrame": 842,
+          "endFrame": 844
         },
         {
           "word": "the",
-          "startFrame": 670,
-          "endFrame": 672
+          "startFrame": 845,
+          "endFrame": 851
         },
         {
           "word": "mast,",
-          "startFrame": 673,
-          "endFrame": 678
+          "startFrame": 865,
+          "endFrame": 871
         },
         {
           "word": "one",
-          "startFrame": 689,
-          "endFrame": 692
+          "startFrame": 872,
+          "endFrame": 882
         },
         {
           "word": "section",
-          "startFrame": 693,
-          "endFrame": 701
+          "startFrame": 883,
+          "endFrame": 892
         },
         {
           "word": "tall.",
-          "startFrame": 702,
-          "endFrame": 708
+          "startFrame": 902,
+          "endFrame": 906
         }
       ]
     },
@@ -506,43 +516,43 @@ export const SPEC: TimedScultaSpec = {
       "karaoke": [
         {
           "word": "The",
-          "startFrame": 720,
-          "endFrame": 724
+          "startFrame": 900,
+          "endFrame": 910
         },
         {
           "word": "new",
-          "startFrame": 725,
-          "endFrame": 732
+          "startFrame": 911,
+          "endFrame": 920
         },
         {
           "word": "section",
-          "startFrame": 733,
-          "endFrame": 741
+          "startFrame": 921,
+          "endFrame": 931
         },
         {
           "word": "rolls",
-          "startFrame": 742,
-          "endFrame": 750
+          "startFrame": 932,
+          "endFrame": 941
         },
         {
           "word": "in",
-          "startFrame": 751,
-          "endFrame": 759
+          "startFrame": 942,
+          "endFrame": 952
         },
         {
           "word": "on",
-          "startFrame": 760,
-          "endFrame": 766
+          "startFrame": 953,
+          "endFrame": 962
         },
         {
           "word": "a",
-          "startFrame": 767,
-          "endFrame": 771
+          "startFrame": 963,
+          "endFrame": 973
         },
         {
           "word": "rail.",
-          "startFrame": 772,
-          "endFrame": 779
+          "startFrame": 974,
+          "endFrame": 983
         }
       ]
     },
@@ -551,43 +561,43 @@ export const SPEC: TimedScultaSpec = {
       "karaoke": [
         {
           "word": "It",
-          "startFrame": 789,
-          "endFrame": 796
+          "startFrame": 986,
+          "endFrame": 988
         },
         {
           "word": "is",
-          "startFrame": 797,
-          "endFrame": 805
+          "startFrame": 989,
+          "endFrame": 994
         },
         {
           "word": "pinned",
-          "startFrame": 806,
-          "endFrame": 814
+          "startFrame": 995,
+          "endFrame": 1003
         },
         {
           "word": "in",
-          "startFrame": 815,
-          "endFrame": 823
+          "startFrame": 1004,
+          "endFrame": 1010
         },
         {
           "word": "place,",
-          "startFrame": 824,
-          "endFrame": 831
+          "startFrame": 1011,
+          "endFrame": 1018
         },
         {
           "word": "top",
-          "startFrame": 832,
-          "endFrame": 840
+          "startFrame": 1029,
+          "endFrame": 1035
         },
         {
           "word": "and",
-          "startFrame": 841,
-          "endFrame": 849
+          "startFrame": 1036,
+          "endFrame": 1044
         },
         {
           "word": "bottom.",
-          "startFrame": 850,
-          "endFrame": 857
+          "startFrame": 1045,
+          "endFrame": 1055
         }
       ]
     },
@@ -596,88 +606,98 @@ export const SPEC: TimedScultaSpec = {
       "karaoke": [
         {
           "word": "The",
-          "startFrame": 861,
-          "endFrame": 871
+          "startFrame": 1063,
+          "endFrame": 1075
         },
         {
           "word": "ram",
-          "startFrame": 872,
-          "endFrame": 882
+          "startFrame": 1076,
+          "endFrame": 1088
         },
         {
           "word": "lets",
-          "startFrame": 883,
-          "endFrame": 892
+          "startFrame": 1089,
+          "endFrame": 1100
         },
         {
           "word": "go.",
-          "startFrame": 893,
-          "endFrame": 903
+          "startFrame": 1101,
+          "endFrame": 1113
         },
         {
           "word": "The",
-          "startFrame": 904,
-          "endFrame": 913
+          "startFrame": 1114,
+          "endFrame": 1126
         },
         {
           "word": "crane",
-          "startFrame": 914,
-          "endFrame": 924
+          "startFrame": 1127,
+          "endFrame": 1139
         },
         {
           "word": "stands",
-          "startFrame": 925,
-          "endFrame": 935
+          "startFrame": 1140,
+          "endFrame": 1151
         },
         {
           "word": "taller.",
-          "startFrame": 936,
-          "endFrame": 945
+          "startFrame": 1152,
+          "endFrame": 1164
         }
       ]
     },
     {
-      "text": "Repeat, and the crane climbs with the building.",
+      "text": "Repeat every week, and the crane climbs with the building.",
       "karaoke": [
         {
-          "word": "Repeat,",
-          "startFrame": 953,
-          "endFrame": 958
+          "word": "Repeat",
+          "startFrame": 1166,
+          "endFrame": 1175
+        },
+        {
+          "word": "every",
+          "startFrame": 1176,
+          "endFrame": 1186
+        },
+        {
+          "word": "week,",
+          "startFrame": 1187,
+          "endFrame": 1197
         },
         {
           "word": "and",
-          "startFrame": 970,
-          "endFrame": 972
+          "startFrame": 1198,
+          "endFrame": 1208
         },
         {
           "word": "the",
-          "startFrame": 973,
-          "endFrame": 976
+          "startFrame": 1209,
+          "endFrame": 1218
         },
         {
           "word": "crane",
-          "startFrame": 977,
-          "endFrame": 984
+          "startFrame": 1219,
+          "endFrame": 1229
         },
         {
           "word": "climbs",
-          "startFrame": 985,
-          "endFrame": 999
+          "startFrame": 1230,
+          "endFrame": 1240
         },
         {
           "word": "with",
-          "startFrame": 1000,
-          "endFrame": 1005
+          "startFrame": 1241,
+          "endFrame": 1250
         },
         {
           "word": "the",
-          "startFrame": 1006,
-          "endFrame": 1008
+          "startFrame": 1251,
+          "endFrame": 1261
         },
         {
           "word": "building.",
-          "startFrame": 1009,
-          "endFrame": 1017
+          "startFrame": 1262,
+          "endFrame": 1272
         }
       ]
     },
@@ -686,48 +706,48 @@ export const SPEC: TimedScultaSpec = {
       "karaoke": [
         {
           "word": "Next",
-          "startFrame": 1030,
-          "endFrame": 1036
+          "startFrame": 1275,
+          "endFrame": 1281
         },
         {
           "word": "time",
-          "startFrame": 1037,
-          "endFrame": 1040
+          "startFrame": 1282,
+          "endFrame": 1286
         },
         {
           "word": "you",
-          "startFrame": 1041,
-          "endFrame": 1044
+          "startFrame": 1287,
+          "endFrame": 1289
         },
         {
           "word": "see",
-          "startFrame": 1045,
-          "endFrame": 1048
+          "startFrame": 1290,
+          "endFrame": 1297
         },
         {
           "word": "one,",
-          "startFrame": 1049,
-          "endFrame": 1054
+          "startFrame": 1298,
+          "endFrame": 1305
         },
         {
           "word": "look",
-          "startFrame": 1061,
-          "endFrame": 1065
+          "startFrame": 1315,
+          "endFrame": 1324
         },
         {
           "word": "for",
-          "startFrame": 1066,
-          "endFrame": 1070
+          "startFrame": 1325,
+          "endFrame": 1330
         },
         {
           "word": "the",
-          "startFrame": 1071,
-          "endFrame": 1075
+          "startFrame": 1331,
+          "endFrame": 1334
         },
         {
           "word": "cage.",
-          "startFrame": 1076,
-          "endFrame": 1087
+          "startFrame": 1335,
+          "endFrame": 1345
         }
       ]
     }
@@ -762,38 +782,38 @@ export const SPEC: TimedScultaSpec = {
       "charPos": null,
       "anim": null,
       "startFrame": 0,
-      "endFrame": 107
+      "endFrame": 128
     },
     {
       "line": 1,
       "set": "set-climb-wide",
       "camera": {
         "from": [
-          -30,
-          16,
-          52
+          -16,
+          4,
+          34
         ],
         "to": [
-          -24,
-          20,
-          46
+          -13,
+          7,
+          29
         ],
         "lookFrom": [
-          2,
-          24,
+          0,
+          26,
           0
         ],
         "lookTo": [
-          2,
-          25,
+          0,
+          27,
           0
         ]
       },
       "char": null,
       "charPos": null,
       "anim": null,
-      "startFrame": 108,
-      "endFrame": 190
+      "startFrame": 129,
+      "endFrame": 237
     },
     {
       "line": 2,
@@ -823,8 +843,8 @@ export const SPEC: TimedScultaSpec = {
       "char": null,
       "charPos": null,
       "anim": null,
-      "startFrame": 191,
-      "endFrame": 274
+      "startFrame": 238,
+      "endFrame": 346
     },
     {
       "line": 3,
@@ -854,39 +874,39 @@ export const SPEC: TimedScultaSpec = {
       "char": null,
       "charPos": null,
       "anim": "unbolt",
-      "startFrame": 275,
-      "endFrame": 364
+      "startFrame": 347,
+      "endFrame": 448
     },
     {
       "line": 4,
       "set": "set-climb-close",
       "camera": {
         "from": [
-          20,
-          30,
-          34
+          7,
+          22,
+          11
         ],
         "to": [
-          18,
-          30,
-          30
+          6,
+          22.5,
+          9.5
         ],
         "lookFrom": [
-          2,
-          26,
+          0,
+          21.5,
           0
         ],
         "lookTo": [
-          2,
-          26,
+          0,
+          22,
           0
         ]
       },
       "char": null,
       "charPos": null,
       "anim": "balance",
-      "startFrame": 365,
-      "endFrame": 473
+      "startFrame": 449,
+      "endFrame": 554
     },
     {
       "line": 5,
@@ -916,8 +936,8 @@ export const SPEC: TimedScultaSpec = {
       "char": null,
       "charPos": null,
       "anim": "trolley",
-      "startFrame": 474,
-      "endFrame": 552
+      "startFrame": 555,
+      "endFrame": 717
     },
     {
       "line": 6,
@@ -947,8 +967,8 @@ export const SPEC: TimedScultaSpec = {
       "char": null,
       "charPos": null,
       "anim": "jack",
-      "startFrame": 553,
-      "endFrame": 642
+      "startFrame": 718,
+      "endFrame": 811
     },
     {
       "line": 7,
@@ -978,8 +998,8 @@ export const SPEC: TimedScultaSpec = {
       "char": null,
       "charPos": null,
       "anim": "gap",
-      "startFrame": 643,
-      "endFrame": 717
+      "startFrame": 812,
+      "endFrame": 899
     },
     {
       "line": 8,
@@ -1009,8 +1029,8 @@ export const SPEC: TimedScultaSpec = {
       "char": null,
       "charPos": null,
       "anim": "slide",
-      "startFrame": 718,
-      "endFrame": 788
+      "startFrame": 900,
+      "endFrame": 984
     },
     {
       "line": 9,
@@ -1040,8 +1060,8 @@ export const SPEC: TimedScultaSpec = {
       "char": null,
       "charPos": null,
       "anim": "pin",
-      "startFrame": 789,
-      "endFrame": 860
+      "startFrame": 985,
+      "endFrame": 1062
     },
     {
       "line": 10,
@@ -1071,39 +1091,39 @@ export const SPEC: TimedScultaSpec = {
       "char": null,
       "charPos": null,
       "anim": "release",
-      "startFrame": 861,
-      "endFrame": 948
+      "startFrame": 1063,
+      "endFrame": 1165
     },
     {
       "line": 11,
       "set": "set-climb-tall",
       "camera": {
         "from": [
-          28,
-          14,
-          62
+          30,
+          10,
+          66
         ],
         "to": [
-          24,
-          20,
-          54
+          26,
+          22,
+          56
         ],
         "lookFrom": [
           5,
-          24,
+          22,
           0
         ],
         "lookTo": [
           4,
-          28,
+          29,
           0
         ]
       },
       "char": null,
       "charPos": null,
       "anim": null,
-      "startFrame": 949,
-      "endFrame": 1028
+      "startFrame": 1166,
+      "endFrame": 1272
     },
     {
       "line": 12,
@@ -1133,9 +1153,9 @@ export const SPEC: TimedScultaSpec = {
       "char": null,
       "charPos": null,
       "anim": null,
-      "startFrame": 1029,
-      "endFrame": 1098
+      "startFrame": 1273,
+      "endFrame": 1358
     }
   ],
-  "totalFrames": 1099
+  "totalFrames": 1359
 };

@@ -10,7 +10,7 @@
    "text": "This crane is about to lift itself. No bigger crane is coming."
   },
   {
-   "text": "So how does it grow, one section at a time?"
+   "text": "And for a few minutes, it won't be attached to anything."
   },
   {
    "text": "Around the top of the mast sits a steel cage."
@@ -19,13 +19,13 @@
    "text": "First, the whole top is unbolted from the mast."
   },
   {
-   "text": "It can weigh a hundred tons, so it must balance perfectly."
+   "text": "A hundred tons, balanced on one hydraulic ram."
   },
   {
-   "text": "The trolley is parked at exactly the right spot."
+   "text": "The trolley is parked at exactly the right spot. One mistake, and it tips."
   },
   {
-   "text": "A hydraulic ram inside the cage pushes it upward."
+   "text": "Then the ram pushes the entire top upward."
   },
   {
    "text": "A gap opens in the mast, one section tall."
@@ -40,7 +40,7 @@
    "text": "The ram lets go. The crane stands taller."
   },
   {
-   "text": "Repeat, and the crane climbs with the building."
+   "text": "Repeat every week, and the crane climbs with the building."
   },
   {
    "text": "Next time you see one, look for the cage."
@@ -81,23 +81,23 @@
    "set": "set-climb-wide",
    "camera": {
     "from": [
-     -30,
-     16,
-     52
+     -16,
+     4,
+     34
     ],
     "to": [
-     -24,
-     20,
-     46
+     -13,
+     7,
+     29
     ],
     "lookFrom": [
-     2,
-     24,
+     0,
+     26,
      0
     ],
     "lookTo": [
-     2,
-     25,
+     0,
+     27,
      0
     ]
    },
@@ -168,23 +168,23 @@
    "set": "set-climb-close",
    "camera": {
     "from": [
-     20,
-     30,
-     34
+     7,
+     22,
+     11
     ],
     "to": [
-     18,
-     30,
-     30
+     6,
+     22.5,
+     9.5
     ],
     "lookFrom": [
-     2,
-     26,
+     0,
+     21.5,
      0
     ],
     "lookTo": [
-     2,
-     26,
+     0,
+     22,
      0
     ]
    },
@@ -371,23 +371,23 @@
    "set": "set-climb-tall",
    "camera": {
     "from": [
-     28,
-     14,
-     62
+     30,
+     10,
+     66
     ],
     "to": [
-     24,
-     20,
-     54
+     26,
+     22,
+     56
     ],
     "lookFrom": [
      5,
-     24,
+     22,
      0
     ],
     "lookTo": [
      4,
-     28,
+     29,
      0
     ]
    },
