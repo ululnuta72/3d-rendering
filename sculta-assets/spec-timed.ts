@@ -27,6 +27,10 @@ export type ScultaShot = {
   /** Character overlay PNG name in public/sculta/, without extension, or null. */
   char: string | null;
   charPos: "BL" | "BR" | null;
+  /** Character motion: "stand"|"fall"|"fall-fast"|"float"|"rise"|"sink-back"|"pendulum"|null.
+   * When set, character is centered and animated through the frame. */
+  charAnim?: string | null;
+  charScale?: number;
   /** Special animation: "ruler-crash" | "shake" | "tip-1" | "tip-2" | null. */
   anim: string | null;
   startFrame?: number;
@@ -59,695 +63,685 @@ export type TimedScultaSpec = {
 };
 
 export const SPEC: TimedScultaSpec = {
-  "title": "How Does a Tunnel Machine Dig Under a River?",
-  "niche": "CONSTRUCTION",
+  "title": "What Happens If You Fall Through the Earth?",
+  "niche": "WHAT IF",
   "language": "en",
   "voice": "avocado_v2:MAI_03",
   "target_duration_seconds": 50,
-  "character": "none",
+  "character": "fall guy",
   "lines": [
     {
-      "text": "This machine is digging a tunnel under a river.",
+      "text": "What happens if you jump into a hole through the Earth?",
       "karaoke": [
         {
-          "word": "This",
+          "word": "What",
           "startFrame": 0,
-          "endFrame": 9
+          "endFrame": 8
         },
         {
-          "word": "machine",
-          "startFrame": 10,
-          "endFrame": 20
+          "word": "happens",
+          "startFrame": 9,
+          "endFrame": 17
         },
         {
-          "word": "is",
-          "startFrame": 21,
-          "endFrame": 30
+          "word": "if",
+          "startFrame": 18,
+          "endFrame": 26
         },
         {
-          "word": "digging",
-          "startFrame": 31,
-          "endFrame": 41
+          "word": "you",
+          "startFrame": 27,
+          "endFrame": 35
         },
         {
-          "word": "a",
-          "startFrame": 42,
-          "endFrame": 51
+          "word": "jump",
+          "startFrame": 36,
+          "endFrame": 44
         },
         {
-          "word": "tunnel",
-          "startFrame": 52,
-          "endFrame": 61
-        },
-        {
-          "word": "under",
-          "startFrame": 62,
-          "endFrame": 72
+          "word": "into",
+          "startFrame": 45,
+          "endFrame": 53
         },
         {
           "word": "a",
-          "startFrame": 73,
-          "endFrame": 82
+          "startFrame": 54,
+          "endFrame": 62
         },
         {
-          "word": "river.",
-          "startFrame": 83,
-          "endFrame": 93
-        }
-      ]
-    },
-    {
-      "text": "Above it: millions of tons of water, waiting for one crack.",
-      "karaoke": [
-        {
-          "word": "Above",
-          "startFrame": 95,
-          "endFrame": 102
-        },
-        {
-          "word": "it:",
-          "startFrame": 103,
-          "endFrame": 110
-        },
-        {
-          "word": "millions",
-          "startFrame": 120,
-          "endFrame": 132
-        },
-        {
-          "word": "of",
-          "startFrame": 133,
-          "endFrame": 141
-        },
-        {
-          "word": "tons",
-          "startFrame": 142,
-          "endFrame": 147
-        },
-        {
-          "word": "of",
-          "startFrame": 148,
-          "endFrame": 153
-        },
-        {
-          "word": "water,",
-          "startFrame": 154,
-          "endFrame": 163
-        },
-        {
-          "word": "waiting",
-          "startFrame": 164,
-          "endFrame": 184
-        },
-        {
-          "word": "for",
-          "startFrame": 185,
-          "endFrame": 195
-        },
-        {
-          "word": "one",
-          "startFrame": 196,
-          "endFrame": 207
-        },
-        {
-          "word": "crack.",
-          "startFrame": 208,
-          "endFrame": 217
-        }
-      ]
-    },
-    {
-      "text": "So how does the river not flood in?",
-      "karaoke": [
-        {
-          "word": "So",
-          "startFrame": 232,
-          "endFrame": 242
-        },
-        {
-          "word": "how",
-          "startFrame": 243,
-          "endFrame": 253
-        },
-        {
-          "word": "does",
-          "startFrame": 254,
-          "endFrame": 264
-        },
-        {
-          "word": "the",
-          "startFrame": 265,
-          "endFrame": 276
-        },
-        {
-          "word": "river",
-          "startFrame": 277,
-          "endFrame": 287
-        },
-        {
-          "word": "not",
-          "startFrame": 288,
-          "endFrame": 298
-        },
-        {
-          "word": "flood",
-          "startFrame": 299,
-          "endFrame": 309
-        },
-        {
-          "word": "in?",
-          "startFrame": 310,
-          "endFrame": 321
-        }
-      ]
-    },
-    {
-      "text": "At the front, a spinning cutterhead chews through soil and rock.",
-      "karaoke": [
-        {
-          "word": "At",
-          "startFrame": 322,
-          "endFrame": 333
-        },
-        {
-          "word": "the",
-          "startFrame": 334,
-          "endFrame": 344
-        },
-        {
-          "word": "front,",
-          "startFrame": 345,
-          "endFrame": 356
-        },
-        {
-          "word": "a",
-          "startFrame": 357,
-          "endFrame": 367
-        },
-        {
-          "word": "spinning",
-          "startFrame": 368,
-          "endFrame": 378
-        },
-        {
-          "word": "cutterhead",
-          "startFrame": 379,
-          "endFrame": 390
-        },
-        {
-          "word": "chews",
-          "startFrame": 391,
-          "endFrame": 401
+          "word": "hole",
+          "startFrame": 63,
+          "endFrame": 71
         },
         {
           "word": "through",
-          "startFrame": 402,
-          "endFrame": 413
+          "startFrame": 72,
+          "endFrame": 80
         },
         {
-          "word": "soil",
-          "startFrame": 414,
-          "endFrame": 424
+          "word": "the",
+          "startFrame": 81,
+          "endFrame": 90
         },
         {
-          "word": "and",
-          "startFrame": 425,
-          "endFrame": 436
-        },
-        {
-          "word": "rock.",
-          "startFrame": 437,
-          "endFrame": 447
+          "word": "Earth?",
+          "startFrame": 91,
+          "endFrame": 99
         }
       ]
     },
     {
-      "text": "Behind it, a steel shield holds the ground back.",
+      "text": "For the first minute, you just fall. Faster and faster.",
       "karaoke": [
         {
-          "word": "Behind",
-          "startFrame": 449,
-          "endFrame": 459
-        },
-        {
-          "word": "it,",
-          "startFrame": 460,
-          "endFrame": 470
-        },
-        {
-          "word": "a",
-          "startFrame": 471,
-          "endFrame": 481
-        },
-        {
-          "word": "steel",
-          "startFrame": 482,
-          "endFrame": 493
-        },
-        {
-          "word": "shield",
-          "startFrame": 494,
-          "endFrame": 504
-        },
-        {
-          "word": "holds",
-          "startFrame": 505,
-          "endFrame": 515
+          "word": "For",
+          "startFrame": 102,
+          "endFrame": 102
         },
         {
           "word": "the",
-          "startFrame": 516,
-          "endFrame": 526
+          "startFrame": 103,
+          "endFrame": 105
         },
         {
-          "word": "ground",
-          "startFrame": 527,
-          "endFrame": 537
+          "word": "first",
+          "startFrame": 106,
+          "endFrame": 114
         },
         {
-          "word": "back.",
-          "startFrame": 538,
+          "word": "minute,",
+          "startFrame": 115,
+          "endFrame": 125
+        },
+        {
+          "word": "you",
+          "startFrame": 136,
+          "endFrame": 138
+        },
+        {
+          "word": "just",
+          "startFrame": 139,
+          "endFrame": 149
+        },
+        {
+          "word": "fall.",
+          "startFrame": 150,
+          "endFrame": 163
+        },
+        {
+          "word": "Faster",
+          "startFrame": 164,
+          "endFrame": 193
+        },
+        {
+          "word": "and",
+          "startFrame": 194,
+          "endFrame": 202
+        },
+        {
+          "word": "faster.",
+          "startFrame": 203,
+          "endFrame": 220
+        }
+      ]
+    },
+    {
+      "text": "Deep in the mantle, the walls around you glow orange.",
+      "karaoke": [
+        {
+          "word": "Deep",
+          "startFrame": 229,
+          "endFrame": 241
+        },
+        {
+          "word": "in",
+          "startFrame": 242,
+          "endFrame": 254
+        },
+        {
+          "word": "the",
+          "startFrame": 255,
+          "endFrame": 266
+        },
+        {
+          "word": "mantle,",
+          "startFrame": 267,
+          "endFrame": 279
+        },
+        {
+          "word": "the",
+          "startFrame": 280,
+          "endFrame": 292
+        },
+        {
+          "word": "walls",
+          "startFrame": 293,
+          "endFrame": 305
+        },
+        {
+          "word": "around",
+          "startFrame": 306,
+          "endFrame": 317
+        },
+        {
+          "word": "you",
+          "startFrame": 318,
+          "endFrame": 330
+        },
+        {
+          "word": "glow",
+          "startFrame": 331,
+          "endFrame": 343
+        },
+        {
+          "word": "orange.",
+          "startFrame": 344,
+          "endFrame": 355
+        }
+      ]
+    },
+    {
+      "text": "Near the core, it's as hot as the surface of the Sun.",
+      "karaoke": [
+        {
+          "word": "Near",
+          "startFrame": 357,
+          "endFrame": 364
+        },
+        {
+          "word": "the",
+          "startFrame": 365,
+          "endFrame": 373
+        },
+        {
+          "word": "core,",
+          "startFrame": 374,
+          "endFrame": 381
+        },
+        {
+          "word": "it's",
+          "startFrame": 382,
+          "endFrame": 389
+        },
+        {
+          "word": "as",
+          "startFrame": 390,
+          "endFrame": 397
+        },
+        {
+          "word": "hot",
+          "startFrame": 398,
+          "endFrame": 406
+        },
+        {
+          "word": "as",
+          "startFrame": 407,
+          "endFrame": 414
+        },
+        {
+          "word": "the",
+          "startFrame": 415,
+          "endFrame": 422
+        },
+        {
+          "word": "surface",
+          "startFrame": 423,
+          "endFrame": 431
+        },
+        {
+          "word": "of",
+          "startFrame": 432,
+          "endFrame": 439
+        },
+        {
+          "word": "the",
+          "startFrame": 440,
+          "endFrame": 447
+        },
+        {
+          "word": "Sun.",
+          "startFrame": 448,
+          "endFrame": 456
+        }
+      ]
+    },
+    {
+      "text": "But you don't stop. Gravity keeps pulling you to the center.",
+      "karaoke": [
+        {
+          "word": "But",
+          "startFrame": 458,
+          "endFrame": 460
+        },
+        {
+          "word": "you",
+          "startFrame": 461,
+          "endFrame": 466
+        },
+        {
+          "word": "don't",
+          "startFrame": 467,
+          "endFrame": 471
+        },
+        {
+          "word": "stop.",
+          "startFrame": 472,
+          "endFrame": 481
+        },
+        {
+          "word": "Gravity",
+          "startFrame": 495,
+          "endFrame": 503
+        },
+        {
+          "word": "keeps",
+          "startFrame": 504,
+          "endFrame": 514
+        },
+        {
+          "word": "pulling",
+          "startFrame": 515,
+          "endFrame": 527
+        },
+        {
+          "word": "you",
+          "startFrame": 528,
+          "endFrame": 533
+        },
+        {
+          "word": "to",
+          "startFrame": 534,
+          "endFrame": 536
+        },
+        {
+          "word": "the",
+          "startFrame": 537,
+          "endFrame": 541
+        },
+        {
+          "word": "center.",
+          "startFrame": 542,
           "endFrame": 549
         }
       ]
     },
     {
-      "text": "The chamber stays pressurized, pushing against the water.",
+      "text": "At the exact center, you weigh nothing at all.",
       "karaoke": [
         {
-          "word": "The",
-          "startFrame": 550,
-          "endFrame": 562
+          "word": "At",
+          "startFrame": 559,
+          "endFrame": 568
         },
         {
-          "word": "chamber",
-          "startFrame": 563,
-          "endFrame": 575
+          "word": "the",
+          "startFrame": 569,
+          "endFrame": 578
         },
         {
-          "word": "stays",
-          "startFrame": 576,
+          "word": "exact",
+          "startFrame": 579,
           "endFrame": 588
         },
         {
-          "word": "pressurized,",
+          "word": "center,",
           "startFrame": 589,
-          "endFrame": 601
+          "endFrame": 598
         },
         {
-          "word": "pushing",
-          "startFrame": 602,
-          "endFrame": 614
+          "word": "you",
+          "startFrame": 599,
+          "endFrame": 608
         },
         {
-          "word": "against",
-          "startFrame": 615,
-          "endFrame": 627
+          "word": "weigh",
+          "startFrame": 609,
+          "endFrame": 618
         },
         {
-          "word": "the",
-          "startFrame": 628,
-          "endFrame": 641
-        },
-        {
-          "word": "water.",
-          "startFrame": 642,
-          "endFrame": 654
-        }
-      ]
-    },
-    {
-      "text": "Hydraulic jacks shove the machine forward, one ring at a time.",
-      "karaoke": [
-        {
-          "word": "Hydraulic",
-          "startFrame": 656,
-          "endFrame": 670
-        },
-        {
-          "word": "jacks",
-          "startFrame": 671,
-          "endFrame": 684
-        },
-        {
-          "word": "shove",
-          "startFrame": 685,
-          "endFrame": 692
-        },
-        {
-          "word": "the",
-          "startFrame": 693,
-          "endFrame": 699
-        },
-        {
-          "word": "machine",
-          "startFrame": 700,
-          "endFrame": 706
-        },
-        {
-          "word": "forward,",
-          "startFrame": 707,
-          "endFrame": 723
-        },
-        {
-          "word": "one",
-          "startFrame": 733,
-          "endFrame": 738
-        },
-        {
-          "word": "ring",
-          "startFrame": 739,
-          "endFrame": 749
+          "word": "nothing",
+          "startFrame": 619,
+          "endFrame": 628
         },
         {
           "word": "at",
-          "startFrame": 750,
-          "endFrame": 755
+          "startFrame": 629,
+          "endFrame": 638
         },
         {
-          "word": "a",
-          "startFrame": 756,
+          "word": "all.",
+          "startFrame": 639,
+          "endFrame": 648
+        }
+      ]
+    },
+    {
+      "text": "And you're moving at eight kilometers per second.",
+      "karaoke": [
+        {
+          "word": "And",
+          "startFrame": 651,
+          "endFrame": 657
+        },
+        {
+          "word": "you're",
+          "startFrame": 658,
+          "endFrame": 663
+        },
+        {
+          "word": "moving",
+          "startFrame": 664,
+          "endFrame": 672
+        },
+        {
+          "word": "at",
+          "startFrame": 673,
+          "endFrame": 678
+        },
+        {
+          "word": "eight",
+          "startFrame": 679,
+          "endFrame": 688
+        },
+        {
+          "word": "kilometers",
+          "startFrame": 689,
+          "endFrame": 705
+        },
+        {
+          "word": "per",
+          "startFrame": 706,
+          "endFrame": 715
+        },
+        {
+          "word": "second.",
+          "startFrame": 716,
+          "endFrame": 728
+        }
+      ]
+    },
+    {
+      "text": "Now gravity flips, and it drags you back down.",
+      "karaoke": [
+        {
+          "word": "Now",
+          "startFrame": 739,
+          "endFrame": 748
+        },
+        {
+          "word": "gravity",
+          "startFrame": 749,
           "endFrame": 759
         },
         {
-          "word": "time.",
+          "word": "flips,",
           "startFrame": 760,
-          "endFrame": 768
-        }
-      ]
-    },
-    {
-      "text": "Workers bolt curved concrete segments into a ring.",
-      "karaoke": [
-        {
-          "word": "Workers",
-          "startFrame": 777,
-          "endFrame": 789
+          "endFrame": 770
         },
         {
-          "word": "bolt",
-          "startFrame": 790,
+          "word": "and",
+          "startFrame": 771,
+          "endFrame": 780
+        },
+        {
+          "word": "it",
+          "startFrame": 781,
+          "endFrame": 791
+        },
+        {
+          "word": "drags",
+          "startFrame": 792,
           "endFrame": 802
         },
         {
-          "word": "curved",
+          "word": "you",
           "startFrame": 803,
-          "endFrame": 815
+          "endFrame": 812
         },
         {
-          "word": "concrete",
-          "startFrame": 816,
-          "endFrame": 828
+          "word": "back",
+          "startFrame": 813,
+          "endFrame": 823
         },
         {
-          "word": "segments",
-          "startFrame": 829,
-          "endFrame": 841
-        },
-        {
-          "word": "into",
-          "startFrame": 842,
-          "endFrame": 854
-        },
-        {
-          "word": "a",
-          "startFrame": 855,
-          "endFrame": 867
-        },
-        {
-          "word": "ring.",
-          "startFrame": 868,
-          "endFrame": 880
+          "word": "down.",
+          "startFrame": 824,
+          "endFrame": 834
         }
       ]
     },
     {
-      "text": "Grout is pumped behind the ring, sealing every gap.",
+      "text": "You slow down, and almost reach the other side.",
       "karaoke": [
         {
-          "word": "Grout",
-          "startFrame": 882,
-          "endFrame": 892
+          "word": "You",
+          "startFrame": 838,
+          "endFrame": 844
         },
         {
-          "word": "is",
-          "startFrame": 893,
+          "word": "slow",
+          "startFrame": 845,
+          "endFrame": 855
+        },
+        {
+          "word": "down,",
+          "startFrame": 869,
+          "endFrame": 873
+        },
+        {
+          "word": "and",
+          "startFrame": 874,
+          "endFrame": 895
+        },
+        {
+          "word": "almost",
+          "startFrame": 896,
           "endFrame": 904
         },
         {
-          "word": "pumped",
+          "word": "reach",
           "startFrame": 905,
-          "endFrame": 915
-        },
-        {
-          "word": "behind",
-          "startFrame": 916,
-          "endFrame": 926
+          "endFrame": 912
         },
         {
           "word": "the",
-          "startFrame": 927,
-          "endFrame": 938
+          "startFrame": 913,
+          "endFrame": 916
         },
         {
-          "word": "ring,",
-          "startFrame": 939,
-          "endFrame": 949
+          "word": "other",
+          "startFrame": 917,
+          "endFrame": 928
         },
         {
-          "word": "sealing",
-          "startFrame": 950,
+          "word": "side.",
+          "startFrame": 937,
+          "endFrame": 945
+        }
+      ]
+    },
+    {
+      "text": "Almost. You stop just short, then fall back again.",
+      "karaoke": [
+        {
+          "word": "Almost.",
+          "startFrame": 935,
+          "endFrame": 947
+        },
+        {
+          "word": "You",
+          "startFrame": 948,
           "endFrame": 960
         },
         {
-          "word": "every",
+          "word": "stop",
           "startFrame": 961,
           "endFrame": 972
         },
         {
-          "word": "gap.",
+          "word": "just",
           "startFrame": 973,
-          "endFrame": 983
+          "endFrame": 985
+        },
+        {
+          "word": "short,",
+          "startFrame": 986,
+          "endFrame": 998
+        },
+        {
+          "word": "then",
+          "startFrame": 999,
+          "endFrame": 1010
+        },
+        {
+          "word": "fall",
+          "startFrame": 1011,
+          "endFrame": 1023
+        },
+        {
+          "word": "back",
+          "startFrame": 1024,
+          "endFrame": 1036
+        },
+        {
+          "word": "again.",
+          "startFrame": 1037,
+          "endFrame": 1048
         }
       ]
     },
     {
-      "text": "The finished tunnel is watertight before the shield moves on.",
+      "text": "Back and forth, forever, like a human pendulum.",
       "karaoke": [
         {
-          "word": "The",
-          "startFrame": 987,
-          "endFrame": 988
+          "word": "Back",
+          "startFrame": 1050,
+          "endFrame": 1061
         },
         {
-          "word": "finished",
-          "startFrame": 989,
-          "endFrame": 999
+          "word": "and",
+          "startFrame": 1062,
+          "endFrame": 1073
         },
         {
-          "word": "tunnel",
-          "startFrame": 1000,
-          "endFrame": 1009
+          "word": "forth,",
+          "startFrame": 1074,
+          "endFrame": 1085
         },
         {
-          "word": "is",
-          "startFrame": 1010,
-          "endFrame": 1021
+          "word": "forever,",
+          "startFrame": 1086,
+          "endFrame": 1098
         },
         {
-          "word": "watertight",
-          "startFrame": 1022,
-          "endFrame": 1044
-        },
-        {
-          "word": "before",
-          "startFrame": 1045,
-          "endFrame": 1063
-        },
-        {
-          "word": "the",
-          "startFrame": 1064,
-          "endFrame": 1074
-        },
-        {
-          "word": "shield",
-          "startFrame": 1075,
-          "endFrame": 1082
-        },
-        {
-          "word": "moves",
-          "startFrame": 1083,
-          "endFrame": 1093
-        },
-        {
-          "word": "on.",
-          "startFrame": 1094,
-          "endFrame": 1101
-        }
-      ]
-    },
-    {
-      "text": "Meter by meter, the machine eats its way under the river.",
-      "karaoke": [
-        {
-          "word": "Meter",
-          "startFrame": 1108,
-          "endFrame": 1117
-        },
-        {
-          "word": "by",
-          "startFrame": 1118,
-          "endFrame": 1127
-        },
-        {
-          "word": "meter,",
-          "startFrame": 1128,
-          "endFrame": 1138
-        },
-        {
-          "word": "the",
-          "startFrame": 1139,
-          "endFrame": 1148
-        },
-        {
-          "word": "machine",
-          "startFrame": 1149,
-          "endFrame": 1158
-        },
-        {
-          "word": "eats",
-          "startFrame": 1159,
-          "endFrame": 1169
-        },
-        {
-          "word": "its",
-          "startFrame": 1170,
-          "endFrame": 1179
-        },
-        {
-          "word": "way",
-          "startFrame": 1180,
-          "endFrame": 1190
-        },
-        {
-          "word": "under",
-          "startFrame": 1191,
-          "endFrame": 1200
-        },
-        {
-          "word": "the",
-          "startFrame": 1201,
-          "endFrame": 1210
-        },
-        {
-          "word": "river.",
-          "startFrame": 1211,
-          "endFrame": 1221
-        }
-      ]
-    },
-    {
-      "text": "It can dig for years without ever seeing daylight.",
-      "karaoke": [
-        {
-          "word": "It",
-          "startFrame": 1222,
-          "endFrame": 1232
-        },
-        {
-          "word": "can",
-          "startFrame": 1233,
-          "endFrame": 1242
-        },
-        {
-          "word": "dig",
-          "startFrame": 1243,
-          "endFrame": 1252
-        },
-        {
-          "word": "for",
-          "startFrame": 1253,
-          "endFrame": 1263
-        },
-        {
-          "word": "years",
-          "startFrame": 1264,
-          "endFrame": 1273
-        },
-        {
-          "word": "without",
-          "startFrame": 1274,
-          "endFrame": 1284
-        },
-        {
-          "word": "ever",
-          "startFrame": 1285,
-          "endFrame": 1294
-        },
-        {
-          "word": "seeing",
-          "startFrame": 1295,
-          "endFrame": 1304
-        },
-        {
-          "word": "daylight.",
-          "startFrame": 1305,
-          "endFrame": 1315
-        }
-      ]
-    },
-    {
-      "text": "Next time you ride under a river, thank the shield.",
-      "karaoke": [
-        {
-          "word": "Next",
-          "startFrame": 1318,
-          "endFrame": 1323
-        },
-        {
-          "word": "time",
-          "startFrame": 1324,
-          "endFrame": 1329
-        },
-        {
-          "word": "you",
-          "startFrame": 1330,
-          "endFrame": 1333
-        },
-        {
-          "word": "ride",
-          "startFrame": 1334,
-          "endFrame": 1339
-        },
-        {
-          "word": "under",
-          "startFrame": 1340,
-          "endFrame": 1348
+          "word": "like",
+          "startFrame": 1099,
+          "endFrame": 1110
         },
         {
           "word": "a",
-          "startFrame": 1349,
-          "endFrame": 1353
+          "startFrame": 1111,
+          "endFrame": 1122
         },
         {
-          "word": "river,",
-          "startFrame": 1354,
-          "endFrame": 1361
+          "word": "human",
+          "startFrame": 1123,
+          "endFrame": 1134
         },
         {
-          "word": "thank",
-          "startFrame": 1378,
-          "endFrame": 1381
+          "word": "pendulum.",
+          "startFrame": 1135,
+          "endFrame": 1146
+        }
+      ]
+    },
+    {
+      "text": "One full trip takes about forty-two minutes.",
+      "karaoke": [
+        {
+          "word": "One",
+          "startFrame": 1148,
+          "endFrame": 1160
         },
         {
-          "word": "the",
-          "startFrame": 1382,
-          "endFrame": 1388
+          "word": "full",
+          "startFrame": 1161,
+          "endFrame": 1174
         },
         {
-          "word": "shield.",
-          "startFrame": 1389,
-          "endFrame": 1400
+          "word": "trip",
+          "startFrame": 1175,
+          "endFrame": 1187
+        },
+        {
+          "word": "takes",
+          "startFrame": 1188,
+          "endFrame": 1200
+        },
+        {
+          "word": "about",
+          "startFrame": 1201,
+          "endFrame": 1214
+        },
+        {
+          "word": "forty-two",
+          "startFrame": 1215,
+          "endFrame": 1227
+        },
+        {
+          "word": "minutes.",
+          "startFrame": 1228,
+          "endFrame": 1240
+        }
+      ]
+    },
+    {
+      "text": "So never jump in. The Earth will keep you.",
+      "karaoke": [
+        {
+          "word": "So",
+          "startFrame": 1241,
+          "endFrame": 1249
+        },
+        {
+          "word": "never",
+          "startFrame": 1250,
+          "endFrame": 1267
+        },
+        {
+          "word": "jump",
+          "startFrame": 1268,
+          "endFrame": 1276
+        },
+        {
+          "word": "in.",
+          "startFrame": 1277,
+          "endFrame": 1283
+        },
+        {
+          "word": "The",
+          "startFrame": 1294,
+          "endFrame": 1296
+        },
+        {
+          "word": "Earth",
+          "startFrame": 1297,
+          "endFrame": 1308
+        },
+        {
+          "word": "will",
+          "startFrame": 1309,
+          "endFrame": 1315
+        },
+        {
+          "word": "keep",
+          "startFrame": 1316,
+          "endFrame": 1325
+        },
+        {
+          "word": "you.",
+          "startFrame": 1326,
+          "endFrame": 1334
         }
       ]
     }
@@ -755,407 +749,433 @@ export const SPEC: TimedScultaSpec = {
   "shots": [
     {
       "line": 0,
-      "set": "set-tbm-wide",
-      "camera": {
-        "from": [
-          30,
-          20,
-          62
-        ],
-        "to": [
-          26,
-          22,
-          54
-        ],
-        "lookFrom": [
-          0,
-          16,
-          0
-        ],
-        "lookTo": [
-          0,
-          16,
-          0
-        ]
-      },
-      "char": null,
-      "charPos": null,
-      "anim": null,
-      "startFrame": 0,
-      "endFrame": 93
-    },
-    {
-      "line": 1,
-      "set": "set-tbm-wide",
-      "camera": {
-        "from": [
-          24,
-          14,
-          50
-        ],
-        "to": [
-          20,
-          18,
-          44
-        ],
-        "lookFrom": [
-          0,
-          20,
-          0
-        ],
-        "lookTo": [
-          0,
-          26,
-          0
-        ]
-      },
-      "char": null,
-      "charPos": null,
-      "anim": null,
-      "startFrame": 94,
-      "endFrame": 231
-    },
-    {
-      "line": 2,
-      "set": "set-tbm-close",
+      "set": "set-earth",
       "camera": {
         "from": [
           16,
-          16,
+          66,
           34
         ],
         "to": [
           13,
-          16,
+          65,
           29
         ],
         "lookFrom": [
           0,
-          14,
+          60,
           0
         ],
         "lookTo": [
           0,
-          14,
+          60,
           0
         ]
       },
-      "char": null,
+      "char": "char-fall-stand",
       "charPos": null,
       "anim": null,
-      "startFrame": 232,
-      "endFrame": 321
+      "charAnim": "stand",
+      "charScale": 0.8,
+      "startFrame": 0,
+      "endFrame": 99
     },
     {
-      "line": 3,
-      "set": "set-tbm-close",
-      "camera": {
-        "from": [
-          14,
-          15,
-          18
-        ],
-        "to": [
-          12,
-          15,
-          15
-        ],
-        "lookFrom": [
-          6,
-          13,
-          0
-        ],
-        "lookTo": [
-          6,
-          13,
-          0
-        ]
-      },
-      "char": null,
-      "charPos": null,
-      "anim": "spin",
-      "startFrame": 322,
-      "endFrame": 448
-    },
-    {
-      "line": 4,
-      "set": "set-tbm-close",
+      "line": 1,
+      "set": "set-earth",
       "camera": {
         "from": [
           10,
-          17,
-          22
+          54,
+          24
         ],
         "to": [
-          8,
-          17,
-          19
+          9,
+          50,
+          21
         ],
         "lookFrom": [
-          1,
-          13,
+          0,
+          52,
           0
         ],
         "lookTo": [
-          1,
-          13,
+          0,
+          48,
           0
         ]
       },
-      "char": null,
+      "char": "char-fall-scream",
       "charPos": null,
-      "anim": "shield",
-      "startFrame": 449,
-      "endFrame": 549
+      "anim": null,
+      "charAnim": "fall",
+      "charScale": 0.85,
+      "startFrame": 100,
+      "endFrame": 228
     },
     {
-      "line": 5,
-      "set": "set-tbm-close",
+      "line": 2,
+      "set": "set-earth",
       "camera": {
         "from": [
           11,
-          14,
-          14
-        ],
-        "to": [
-          9.5,
-          14,
-          12
-        ],
-        "lookFrom": [
-          4.8,
-          13,
-          0
-        ],
-        "lookTo": [
-          4.8,
-          13,
-          0
-        ]
-      },
-      "char": null,
-      "charPos": null,
-      "anim": "pressure",
-      "startFrame": 550,
-      "endFrame": 654
-    },
-    {
-      "line": 6,
-      "set": "set-tbm-close",
-      "camera": {
-        "from": [
-          6,
-          16,
-          20
-        ],
-        "to": [
-          4,
-          16,
-          17
-        ],
-        "lookFrom": [
-          -1,
-          13,
-          0
-        ],
-        "lookTo": [
-          -1,
-          13,
-          0
-        ]
-      },
-      "char": null,
-      "charPos": null,
-      "anim": "advance",
-      "startFrame": 655,
-      "endFrame": 776
-    },
-    {
-      "line": 7,
-      "set": "set-tbm-close",
-      "camera": {
-        "from": [
-          4,
-          15,
-          17
-        ],
-        "to": [
-          2.5,
-          15,
-          14.5
-        ],
-        "lookFrom": [
-          -4.4,
-          13,
-          0
-        ],
-        "lookTo": [
-          -4.4,
-          13,
-          0
-        ]
-      },
-      "char": null,
-      "charPos": null,
-      "anim": "ring",
-      "startFrame": 777,
-      "endFrame": 881
-    },
-    {
-      "line": 8,
-      "set": "set-tbm-close",
-      "camera": {
-        "from": [
-          2,
-          14.5,
-          14
-        ],
-        "to": [
-          1,
-          14.5,
-          12
-        ],
-        "lookFrom": [
-          -5.3,
-          13,
-          0
-        ],
-        "lookTo": [
-          -5.3,
-          13,
-          0
-        ]
-      },
-      "char": null,
-      "charPos": null,
-      "anim": "grout",
-      "startFrame": 882,
-      "endFrame": 984
-    },
-    {
-      "line": 9,
-      "set": "set-tbm-close",
-      "camera": {
-        "from": [
-          12,
-          17,
-          30
+          46,
+          25
         ],
         "to": [
           10,
-          17,
-          26
-        ],
-        "lookFrom": [
-          -4,
-          13,
-          0
-        ],
-        "lookTo": [
-          -4,
-          13,
-          0
-        ]
-      },
-      "char": null,
-      "charPos": null,
-      "anim": null,
-      "startFrame": 985,
-      "endFrame": 1107
-    },
-    {
-      "line": 10,
-      "set": "set-tbm-close",
-      "camera": {
-        "from": [
-          18,
-          15,
-          26
-        ],
-        "to": [
-          15,
-          15,
+          42,
           22
         ],
         "lookFrom": [
-          4,
-          13,
+          0,
+          44,
           0
         ],
         "lookTo": [
-          4,
-          13,
+          0,
+          40,
           0
         ]
       },
-      "char": null,
+      "char": "char-fall-scream",
       "charPos": null,
-      "anim": "dig",
-      "startFrame": 1108,
-      "endFrame": 1221
+      "anim": null,
+      "charAnim": "fall-fast",
+      "charScale": 0.85,
+      "startFrame": 229,
+      "endFrame": 356
+    },
+    {
+      "line": 3,
+      "set": "set-earth",
+      "camera": {
+        "from": [
+          12,
+          36,
+          26
+        ],
+        "to": [
+          11,
+          33,
+          23
+        ],
+        "lookFrom": [
+          0,
+          34,
+          0
+        ],
+        "lookTo": [
+          0,
+          31,
+          0
+        ]
+      },
+      "char": "char-fall-scream",
+      "charPos": null,
+      "anim": null,
+      "charAnim": "fall-fast",
+      "charScale": 0.85,
+      "startFrame": 357,
+      "endFrame": 456
+    },
+    {
+      "line": 4,
+      "set": "set-earth",
+      "camera": {
+        "from": [
+          13,
+          30,
+          30
+        ],
+        "to": [
+          12,
+          30,
+          26
+        ],
+        "lookFrom": [
+          0,
+          30,
+          0
+        ],
+        "lookTo": [
+          0,
+          30,
+          0
+        ]
+      },
+      "char": "char-fall-scream",
+      "charPos": null,
+      "anim": null,
+      "charAnim": "fall",
+      "charScale": 0.85,
+      "startFrame": 457,
+      "endFrame": 558
+    },
+    {
+      "line": 5,
+      "set": "set-earth",
+      "camera": {
+        "from": [
+          9,
+          30,
+          20
+        ],
+        "to": [
+          8,
+          30,
+          17
+        ],
+        "lookFrom": [
+          0,
+          30,
+          0
+        ],
+        "lookTo": [
+          0,
+          30,
+          0
+        ]
+      },
+      "char": "char-fall-float",
+      "charPos": null,
+      "anim": null,
+      "charAnim": "float",
+      "charScale": 0.9,
+      "startFrame": 559,
+      "endFrame": 648
+    },
+    {
+      "line": 6,
+      "set": "set-earth",
+      "camera": {
+        "from": [
+          14,
+          26,
+          28
+        ],
+        "to": [
+          12,
+          22,
+          24
+        ],
+        "lookFrom": [
+          0,
+          25,
+          0
+        ],
+        "lookTo": [
+          0,
+          21,
+          0
+        ]
+      },
+      "char": "char-fall-scream",
+      "charPos": null,
+      "anim": null,
+      "charAnim": "fall-fast",
+      "charScale": 0.85,
+      "startFrame": 649,
+      "endFrame": 738
+    },
+    {
+      "line": 7,
+      "set": "set-earth",
+      "camera": {
+        "from": [
+          11,
+          18,
+          24
+        ],
+        "to": [
+          10,
+          15,
+          21
+        ],
+        "lookFrom": [
+          0,
+          17,
+          0
+        ],
+        "lookTo": [
+          0,
+          14,
+          0
+        ]
+      },
+      "char": "char-fall-scream",
+      "charPos": null,
+      "anim": null,
+      "charAnim": "rise",
+      "charScale": 0.85,
+      "startFrame": 739,
+      "endFrame": 834
+    },
+    {
+      "line": 8,
+      "set": "set-earth",
+      "camera": {
+        "from": [
+          12,
+          8,
+          26
+        ],
+        "to": [
+          11,
+          6,
+          23
+        ],
+        "lookFrom": [
+          0,
+          6,
+          0
+        ],
+        "lookTo": [
+          0,
+          4,
+          0
+        ]
+      },
+      "char": "char-fall-scream",
+      "charPos": null,
+      "anim": null,
+      "charAnim": "rise",
+      "charScale": 0.85,
+      "startFrame": 835,
+      "endFrame": 934
+    },
+    {
+      "line": 9,
+      "set": "set-earth",
+      "camera": {
+        "from": [
+          13,
+          10,
+          28
+        ],
+        "to": [
+          12,
+          12,
+          25
+        ],
+        "lookFrom": [
+          0,
+          7,
+          0
+        ],
+        "lookTo": [
+          0,
+          7,
+          0
+        ]
+      },
+      "char": "char-fall-scream",
+      "charPos": null,
+      "anim": null,
+      "charAnim": "sink-back",
+      "charScale": 0.85,
+      "startFrame": 935,
+      "endFrame": 1049
+    },
+    {
+      "line": 10,
+      "set": "set-earth",
+      "camera": {
+        "from": [
+          30,
+          32,
+          74
+        ],
+        "to": [
+          27,
+          31,
+          67
+        ],
+        "lookFrom": [
+          0,
+          30,
+          0
+        ],
+        "lookTo": [
+          0,
+          30,
+          0
+        ]
+      },
+      "char": "char-fall-scream",
+      "charPos": null,
+      "anim": null,
+      "charAnim": "pendulum",
+      "charScale": 0.55,
+      "startFrame": 1050,
+      "endFrame": 1147
     },
     {
       "line": 11,
-      "set": "set-tbm-wide",
+      "set": "set-earth",
       "camera": {
         "from": [
+          26,
           34,
-          24,
-          68
+          64
         ],
         "to": [
-          30,
-          26,
-          60
+          23,
+          33,
+          57
         ],
         "lookFrom": [
           0,
-          17,
+          31,
           0
         ],
         "lookTo": [
           0,
-          17,
+          31,
           0
         ]
       },
-      "char": null,
+      "char": "char-fall-float",
       "charPos": null,
       "anim": null,
-      "startFrame": 1222,
-      "endFrame": 1315
+      "charAnim": "pendulum",
+      "charScale": 0.55,
+      "startFrame": 1148,
+      "endFrame": 1241
     },
     {
       "line": 12,
-      "set": "set-tbm-wide",
+      "set": "set-earth",
       "camera": {
         "from": [
-          26,
-          18,
-          52
+          15,
+          66,
+          32
         ],
         "to": [
-          22,
-          19,
-          45
+          13,
+          65,
+          28
         ],
         "lookFrom": [
-          2,
-          15,
+          0,
+          60,
           0
         ],
         "lookTo": [
-          2,
-          15,
+          0,
+          60,
           0
         ]
       },
-      "char": null,
+      "char": "char-fall-stand",
       "charPos": null,
       "anim": null,
-      "startFrame": 1316,
-      "endFrame": 1408
+      "charAnim": "stand",
+      "charScale": 0.8,
+      "startFrame": 1242,
+      "endFrame": 1340
     }
   ],
-  "totalFrames": 1409
+  "totalFrames": 1341
 };

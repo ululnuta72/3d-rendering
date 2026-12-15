@@ -396,7 +396,30 @@ const ShotScene: React.FC<{ shot: TimedScultaShot }> = ({ shot }) => {
   const isProof = shot.set.startsWith("set-proof");
   const shadowBound = isProof ? 2.2 : 78;
   const bob = Math.sin(local * 0.32) * 7;
-  const charHeight = shot.char?.includes("crew") ? 600 : 860;
+  const charHeight = (shot.char?.includes("crew") ? 600 : 860) * (shot.charScale ?? 1);
+  const ct = dur > 1 ? local / (dur - 1) : 0;
+  let charTransform: string | undefined;
+  let charCentered = false;
+  if (shot.charAnim) {
+    charCentered = true;
+    const wob = Math.sin(local * 0.45) * 6;
+    if (shot.charAnim === "stand") {
+      charTransform = `translateY(${bob}px)`;
+    } else if (shot.charAnim === "fall") {
+      charTransform = `translateY(${-560 + 1120 * ct * ct}px) rotate(${wob}deg)`;
+    } else if (shot.charAnim === "fall-fast") {
+      charTransform = `translateY(${-700 + 1400 * ct}px) rotate(${wob * 0.5}deg)`;
+    } else if (shot.charAnim === "float") {
+      charTransform = `translateY(${Math.sin(local * 0.12) * 26}px) rotate(${Math.sin(local * 0.09) * 14}deg)`;
+    } else if (shot.charAnim === "rise") {
+      charTransform = `translateY(${560 - 1010 * (1 - (1 - ct) * (1 - ct))}px) rotate(${180 + wob}deg)`;
+    } else if (shot.charAnim === "sink-back") {
+      const y = ct < 0.55 ? -450 + 130 * (ct / 0.55) : -320 + 780 * Math.pow((ct - 0.55) / 0.45, 2);
+      charTransform = `translateY(${y}px) rotate(${180 - 180 * Math.max(0, (ct - 0.55) / 0.45) + wob}deg)`;
+    } else if (shot.charAnim === "pendulum") {
+      charTransform = `translateY(${Math.sin(ct * Math.PI * 2 - Math.PI / 2) * 430}px) rotate(${Math.sin(ct * Math.PI * 2) * 20}deg)`;
+    }
+  }
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#a8d4f0" }}>
@@ -428,12 +451,22 @@ const ShotScene: React.FC<{ shot: TimedScultaShot }> = ({ shot }) => {
       {shot.char ? (
         <Img
           src={staticFile(`sculta/${shot.char}.png`)}
-          style={{
-            position: "absolute",
-            bottom: 150 + bob,
-            height: charHeight,
-            ...(shot.charPos === "BR" ? { right: 18 } : { left: 18 }),
-          }}
+          style={
+            charCentered
+              ? {
+                  position: "absolute",
+                  left: "50%",
+                  top: "50%",
+                  height: charHeight,
+                  transform: `translate(-50%, -50%) ${charTransform ?? ""}`,
+                }
+              : {
+                  position: "absolute",
+                  bottom: 150 + bob,
+                  height: charHeight,
+                  ...(shot.charPos === "BR" ? { right: 18 } : { left: 18 }),
+                }
+          }
         />
       ) : null}
       <Vignette />

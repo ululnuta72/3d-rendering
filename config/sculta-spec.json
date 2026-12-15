@@ -1,428 +1,454 @@
 {
- "title": "How Does a Tunnel Machine Dig Under a River?",
- "niche": "CONSTRUCTION",
+ "title": "What Happens If You Fall Through the Earth?",
+ "niche": "WHAT IF",
  "language": "en",
  "voice": "avocado_v2:MAI_03",
  "target_duration_seconds": 50,
- "character": "none",
+ "character": "fall guy",
  "lines": [
   {
-   "text": "This machine is digging a tunnel under a river."
+   "text": "What happens if you jump into a hole through the Earth?"
   },
   {
-   "text": "Above it: millions of tons of water, waiting for one crack."
+   "text": "For the first minute, you just fall. Faster and faster."
   },
   {
-   "text": "So how does the river not flood in?"
+   "text": "Deep in the mantle, the walls around you glow orange."
   },
   {
-   "text": "At the front, a spinning cutterhead chews through soil and rock."
+   "text": "Near the core, it's as hot as the surface of the Sun."
   },
   {
-   "text": "Behind it, a steel shield holds the ground back."
+   "text": "But you don't stop. Gravity keeps pulling you to the center."
   },
   {
-   "text": "The chamber stays pressurized, pushing against the water."
+   "text": "At the exact center, you weigh nothing at all."
   },
   {
-   "text": "Hydraulic jacks shove the machine forward, one ring at a time."
+   "text": "And you're moving at eight kilometers per second."
   },
   {
-   "text": "Workers bolt curved concrete segments into a ring."
+   "text": "Now gravity flips, and it drags you back down."
   },
   {
-   "text": "Grout is pumped behind the ring, sealing every gap."
+   "text": "You slow down, and almost reach the other side."
   },
   {
-   "text": "The finished tunnel is watertight before the shield moves on."
+   "text": "Almost. You stop just short, then fall back again."
   },
   {
-   "text": "Meter by meter, the machine eats its way under the river."
+   "text": "Back and forth, forever, like a human pendulum."
   },
   {
-   "text": "It can dig for years without ever seeing daylight."
+   "text": "One full trip takes about forty-two minutes."
   },
   {
-   "text": "Next time you ride under a river, thank the shield."
+   "text": "So never jump in. The Earth will keep you."
   }
  ],
  "shots": [
   {
    "line": 0,
-   "set": "set-tbm-wide",
-   "camera": {
-    "from": [
-     30,
-     20,
-     62
-    ],
-    "to": [
-     26,
-     22,
-     54
-    ],
-    "lookFrom": [
-     0,
-     16,
-     0
-    ],
-    "lookTo": [
-     0,
-     16,
-     0
-    ]
-   },
-   "char": null,
-   "charPos": null,
-   "anim": null
-  },
-  {
-   "line": 1,
-   "set": "set-tbm-wide",
-   "camera": {
-    "from": [
-     24,
-     14,
-     50
-    ],
-    "to": [
-     20,
-     18,
-     44
-    ],
-    "lookFrom": [
-     0,
-     20,
-     0
-    ],
-    "lookTo": [
-     0,
-     26,
-     0
-    ]
-   },
-   "char": null,
-   "charPos": null,
-   "anim": null
-  },
-  {
-   "line": 2,
-   "set": "set-tbm-close",
+   "set": "set-earth",
    "camera": {
     "from": [
      16,
-     16,
+     66,
      34
     ],
     "to": [
      13,
-     16,
+     65,
      29
     ],
     "lookFrom": [
      0,
-     14,
+     60,
      0
     ],
     "lookTo": [
      0,
-     14,
+     60,
      0
     ]
    },
-   "char": null,
+   "char": "char-fall-stand",
    "charPos": null,
-   "anim": null
+   "anim": null,
+   "charAnim": "stand",
+   "charScale": 0.8
   },
   {
-   "line": 3,
-   "set": "set-tbm-close",
-   "camera": {
-    "from": [
-     14,
-     15,
-     18
-    ],
-    "to": [
-     12,
-     15,
-     15
-    ],
-    "lookFrom": [
-     6,
-     13,
-     0
-    ],
-    "lookTo": [
-     6,
-     13,
-     0
-    ]
-   },
-   "char": null,
-   "charPos": null,
-   "anim": "spin"
-  },
-  {
-   "line": 4,
-   "set": "set-tbm-close",
+   "line": 1,
+   "set": "set-earth",
    "camera": {
     "from": [
      10,
-     17,
-     22
+     54,
+     24
     ],
     "to": [
-     8,
-     17,
-     19
+     9,
+     50,
+     21
     ],
     "lookFrom": [
-     1,
-     13,
+     0,
+     52,
      0
     ],
     "lookTo": [
-     1,
-     13,
+     0,
+     48,
      0
     ]
    },
-   "char": null,
+   "char": "char-fall-scream",
    "charPos": null,
-   "anim": "shield"
+   "anim": null,
+   "charAnim": "fall",
+   "charScale": 0.85
   },
   {
-   "line": 5,
-   "set": "set-tbm-close",
+   "line": 2,
+   "set": "set-earth",
    "camera": {
     "from": [
      11,
-     14,
-     14
-    ],
-    "to": [
-     9.5,
-     14,
-     12
-    ],
-    "lookFrom": [
-     4.8,
-     13,
-     0
-    ],
-    "lookTo": [
-     4.8,
-     13,
-     0
-    ]
-   },
-   "char": null,
-   "charPos": null,
-   "anim": "pressure"
-  },
-  {
-   "line": 6,
-   "set": "set-tbm-close",
-   "camera": {
-    "from": [
-     6,
-     16,
-     20
-    ],
-    "to": [
-     4,
-     16,
-     17
-    ],
-    "lookFrom": [
-     -1,
-     13,
-     0
-    ],
-    "lookTo": [
-     -1,
-     13,
-     0
-    ]
-   },
-   "char": null,
-   "charPos": null,
-   "anim": "advance"
-  },
-  {
-   "line": 7,
-   "set": "set-tbm-close",
-   "camera": {
-    "from": [
-     4,
-     15,
-     17
-    ],
-    "to": [
-     2.5,
-     15,
-     14.5
-    ],
-    "lookFrom": [
-     -4.4,
-     13,
-     0
-    ],
-    "lookTo": [
-     -4.4,
-     13,
-     0
-    ]
-   },
-   "char": null,
-   "charPos": null,
-   "anim": "ring"
-  },
-  {
-   "line": 8,
-   "set": "set-tbm-close",
-   "camera": {
-    "from": [
-     2,
-     14.5,
-     14
-    ],
-    "to": [
-     1,
-     14.5,
-     12
-    ],
-    "lookFrom": [
-     -5.3,
-     13,
-     0
-    ],
-    "lookTo": [
-     -5.3,
-     13,
-     0
-    ]
-   },
-   "char": null,
-   "charPos": null,
-   "anim": "grout"
-  },
-  {
-   "line": 9,
-   "set": "set-tbm-close",
-   "camera": {
-    "from": [
-     12,
-     17,
-     30
+     46,
+     25
     ],
     "to": [
      10,
-     17,
-     26
-    ],
-    "lookFrom": [
-     -4,
-     13,
-     0
-    ],
-    "lookTo": [
-     -4,
-     13,
-     0
-    ]
-   },
-   "char": null,
-   "charPos": null,
-   "anim": null
-  },
-  {
-   "line": 10,
-   "set": "set-tbm-close",
-   "camera": {
-    "from": [
-     18,
-     15,
-     26
-    ],
-    "to": [
-     15,
-     15,
+     42,
      22
     ],
     "lookFrom": [
-     4,
-     13,
+     0,
+     44,
      0
     ],
     "lookTo": [
-     4,
-     13,
+     0,
+     40,
      0
     ]
    },
-   "char": null,
+   "char": "char-fall-scream",
    "charPos": null,
-   "anim": "dig"
+   "anim": null,
+   "charAnim": "fall-fast",
+   "charScale": 0.85
+  },
+  {
+   "line": 3,
+   "set": "set-earth",
+   "camera": {
+    "from": [
+     12,
+     36,
+     26
+    ],
+    "to": [
+     11,
+     33,
+     23
+    ],
+    "lookFrom": [
+     0,
+     34,
+     0
+    ],
+    "lookTo": [
+     0,
+     31,
+     0
+    ]
+   },
+   "char": "char-fall-scream",
+   "charPos": null,
+   "anim": null,
+   "charAnim": "fall-fast",
+   "charScale": 0.85
+  },
+  {
+   "line": 4,
+   "set": "set-earth",
+   "camera": {
+    "from": [
+     13,
+     30,
+     30
+    ],
+    "to": [
+     12,
+     30,
+     26
+    ],
+    "lookFrom": [
+     0,
+     30,
+     0
+    ],
+    "lookTo": [
+     0,
+     30,
+     0
+    ]
+   },
+   "char": "char-fall-scream",
+   "charPos": null,
+   "anim": null,
+   "charAnim": "fall",
+   "charScale": 0.85
+  },
+  {
+   "line": 5,
+   "set": "set-earth",
+   "camera": {
+    "from": [
+     9,
+     30,
+     20
+    ],
+    "to": [
+     8,
+     30,
+     17
+    ],
+    "lookFrom": [
+     0,
+     30,
+     0
+    ],
+    "lookTo": [
+     0,
+     30,
+     0
+    ]
+   },
+   "char": "char-fall-float",
+   "charPos": null,
+   "anim": null,
+   "charAnim": "float",
+   "charScale": 0.9
+  },
+  {
+   "line": 6,
+   "set": "set-earth",
+   "camera": {
+    "from": [
+     14,
+     26,
+     28
+    ],
+    "to": [
+     12,
+     22,
+     24
+    ],
+    "lookFrom": [
+     0,
+     25,
+     0
+    ],
+    "lookTo": [
+     0,
+     21,
+     0
+    ]
+   },
+   "char": "char-fall-scream",
+   "charPos": null,
+   "anim": null,
+   "charAnim": "fall-fast",
+   "charScale": 0.85
+  },
+  {
+   "line": 7,
+   "set": "set-earth",
+   "camera": {
+    "from": [
+     11,
+     18,
+     24
+    ],
+    "to": [
+     10,
+     15,
+     21
+    ],
+    "lookFrom": [
+     0,
+     17,
+     0
+    ],
+    "lookTo": [
+     0,
+     14,
+     0
+    ]
+   },
+   "char": "char-fall-scream",
+   "charPos": null,
+   "anim": null,
+   "charAnim": "rise",
+   "charScale": 0.85
+  },
+  {
+   "line": 8,
+   "set": "set-earth",
+   "camera": {
+    "from": [
+     12,
+     8,
+     26
+    ],
+    "to": [
+     11,
+     6,
+     23
+    ],
+    "lookFrom": [
+     0,
+     6,
+     0
+    ],
+    "lookTo": [
+     0,
+     4,
+     0
+    ]
+   },
+   "char": "char-fall-scream",
+   "charPos": null,
+   "anim": null,
+   "charAnim": "rise",
+   "charScale": 0.85
+  },
+  {
+   "line": 9,
+   "set": "set-earth",
+   "camera": {
+    "from": [
+     13,
+     10,
+     28
+    ],
+    "to": [
+     12,
+     12,
+     25
+    ],
+    "lookFrom": [
+     0,
+     7,
+     0
+    ],
+    "lookTo": [
+     0,
+     7,
+     0
+    ]
+   },
+   "char": "char-fall-scream",
+   "charPos": null,
+   "anim": null,
+   "charAnim": "sink-back",
+   "charScale": 0.85
+  },
+  {
+   "line": 10,
+   "set": "set-earth",
+   "camera": {
+    "from": [
+     30,
+     32,
+     74
+    ],
+    "to": [
+     27,
+     31,
+     67
+    ],
+    "lookFrom": [
+     0,
+     30,
+     0
+    ],
+    "lookTo": [
+     0,
+     30,
+     0
+    ]
+   },
+   "char": "char-fall-scream",
+   "charPos": null,
+   "anim": null,
+   "charAnim": "pendulum",
+   "charScale": 0.55
   },
   {
    "line": 11,
-   "set": "set-tbm-wide",
+   "set": "set-earth",
    "camera": {
     "from": [
+     26,
      34,
-     24,
-     68
+     64
     ],
     "to": [
-     30,
-     26,
-     60
+     23,
+     33,
+     57
     ],
     "lookFrom": [
      0,
-     17,
+     31,
      0
     ],
     "lookTo": [
      0,
-     17,
+     31,
      0
     ]
    },
-   "char": null,
+   "char": "char-fall-float",
    "charPos": null,
-   "anim": null
+   "anim": null,
+   "charAnim": "pendulum",
+   "charScale": 0.55
   },
   {
    "line": 12,
-   "set": "set-tbm-wide",
+   "set": "set-earth",
    "camera": {
     "from": [
-     26,
-     18,
-     52
+     15,
+     66,
+     32
     ],
     "to": [
-     22,
-     19,
-     45
+     13,
+     65,
+     28
     ],
     "lookFrom": [
-     2,
-     15,
+     0,
+     60,
      0
     ],
     "lookTo": [
-     2,
-     15,
+     0,
+     60,
      0
     ]
    },
-   "char": null,
+   "char": "char-fall-stand",
    "charPos": null,
-   "anim": null
+   "anim": null,
+   "charAnim": "stand",
+   "charScale": 0.8
   }
  ]
 }

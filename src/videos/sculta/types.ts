@@ -25,6 +25,10 @@ export type ScultaShot = {
   /** Character overlay PNG name in public/sculta/, without extension, or null. */
   char: string | null;
   charPos: "BL" | "BR" | null;
+  /** Character motion: "stand"|"fall"|"fall-fast"|"float"|"rise"|"sink-back"|"pendulum"|null.
+   * When set, character is centered and animated through the frame. */
+  charAnim?: string | null;
+  charScale?: number;
   /** Special animation: "ruler-crash" | "shake" | "tip-1" | "tip-2" | null. */
   anim: string | null;
   startFrame?: number;
