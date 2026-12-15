@@ -67,810 +67,880 @@ export type TimedScultaSpec = {
 };
 
 export const SPEC: TimedScultaSpec = {
-  "title": "Bikin Listrik Sendiri dari Air Selokan",
-  "niche": "DIY",
-  "language": "id",
+  "title": "Why Bridges Are Built With a Gap",
+  "niche": "ENGINEERING",
+  "language": "en",
   "voice": "avocado_v2:MAI_03",
-  "target_duration_seconds": 75,
+  "target_duration_seconds": 65,
   "character": "none",
   "lines": [
     {
-      "text": "Kalau di belakang rumahmu ada selokan yang airnya ngalir terus, selamat! Kamu punya pembangkit listrik sendiri.",
+      "text": "This bridge is built with a gap in the middle. On purpose.",
       "karaoke": [
         {
-          "word": "Kalau",
+          "word": "This",
           "startFrame": 0,
-          "endFrame": 6
+          "endFrame": 9
         },
         {
-          "word": "di",
-          "startFrame": 7,
-          "endFrame": 16
+          "word": "bridge",
+          "startFrame": 10,
+          "endFrame": 19
         },
         {
-          "word": "belakang",
-          "startFrame": 17,
-          "endFrame": 28
+          "word": "is",
+          "startFrame": 20,
+          "endFrame": 29
         },
         {
-          "word": "rumahmu",
-          "startFrame": 29,
-          "endFrame": 41
+          "word": "built",
+          "startFrame": 30,
+          "endFrame": 39
         },
         {
-          "word": "ada",
-          "startFrame": 42,
-          "endFrame": 48
+          "word": "with",
+          "startFrame": 40,
+          "endFrame": 49
         },
         {
-          "word": "selokan",
-          "startFrame": 49,
-          "endFrame": 67
+          "word": "a",
+          "startFrame": 50,
+          "endFrame": 59
         },
         {
-          "word": "yang",
-          "startFrame": 68,
-          "endFrame": 74
+          "word": "gap",
+          "startFrame": 60,
+          "endFrame": 69
         },
         {
-          "word": "airnya",
-          "startFrame": 75,
+          "word": "in",
+          "startFrame": 70,
+          "endFrame": 79
+        },
+        {
+          "word": "the",
+          "startFrame": 80,
           "endFrame": 88
         },
         {
-          "word": "ngalir",
+          "word": "middle.",
           "startFrame": 89,
-          "endFrame": 97
+          "endFrame": 98
         },
         {
-          "word": "terus,",
-          "startFrame": 98,
+          "word": "On",
+          "startFrame": 99,
           "endFrame": 108
         },
         {
-          "word": "selamat!",
-          "startFrame": 115,
-          "endFrame": 123
-        },
-        {
-          "word": "Kamu",
-          "startFrame": 140,
-          "endFrame": 147
-        },
-        {
-          "word": "punya",
-          "startFrame": 148,
-          "endFrame": 154
-        },
-        {
-          "word": "pembangkit",
-          "startFrame": 155,
-          "endFrame": 171
-        },
-        {
-          "word": "listrik",
-          "startFrame": 172,
-          "endFrame": 180
-        },
-        {
-          "word": "sendiri.",
-          "startFrame": 181,
-          "endFrame": 192
+          "word": "purpose.",
+          "startFrame": 109,
+          "endFrame": 118
         }
       ]
     },
     {
-      "text": "Kamu pasang kincir air sederhana. Eh, muternya pelan banget. Lampunya nggak nyala.",
+      "text": "It looks broken. But that gap is saving the bridge.",
       "karaoke": [
         {
-          "word": "Kamu",
-          "startFrame": 202,
-          "endFrame": 205
+          "word": "It",
+          "startFrame": 122,
+          "endFrame": 124
         },
         {
-          "word": "pasang",
-          "startFrame": 206,
-          "endFrame": 220
+          "word": "looks",
+          "startFrame": 125,
+          "endFrame": 129
         },
         {
-          "word": "kincir",
-          "startFrame": 221,
-          "endFrame": 233
+          "word": "broken.",
+          "startFrame": 130,
+          "endFrame": 143
         },
         {
-          "word": "air",
-          "startFrame": 234,
-          "endFrame": 238
+          "word": "But",
+          "startFrame": 154,
+          "endFrame": 157
         },
         {
-          "word": "sederhana.",
-          "startFrame": 239,
-          "endFrame": 256
+          "word": "that",
+          "startFrame": 158,
+          "endFrame": 163
         },
         {
-          "word": "Eh,",
+          "word": "gap",
+          "startFrame": 164,
+          "endFrame": 175
+        },
+        {
+          "word": "is",
+          "startFrame": 176,
+          "endFrame": 184
+        },
+        {
+          "word": "saving",
+          "startFrame": 185,
+          "endFrame": 196
+        },
+        {
+          "word": "the",
+          "startFrame": 197,
+          "endFrame": 202
+        },
+        {
+          "word": "bridge.",
+          "startFrame": 203,
+          "endFrame": 211
+        }
+      ]
+    },
+    {
+      "text": "In summer heat, steel and concrete grow. A long deck can grow by inches.",
+      "karaoke": [
+        {
+          "word": "In",
+          "startFrame": 219,
+          "endFrame": 229
+        },
+        {
+          "word": "summer",
+          "startFrame": 230,
+          "endFrame": 239
+        },
+        {
+          "word": "heat,",
+          "startFrame": 240,
+          "endFrame": 250
+        },
+        {
+          "word": "steel",
+          "startFrame": 251,
+          "endFrame": 260
+        },
+        {
+          "word": "and",
+          "startFrame": 261,
+          "endFrame": 271
+        },
+        {
+          "word": "concrete",
           "startFrame": 272,
-          "endFrame": 276
+          "endFrame": 281
         },
         {
-          "word": "muternya",
-          "startFrame": 283,
+          "word": "grow.",
+          "startFrame": 282,
           "endFrame": 292
         },
         {
-          "word": "pelan",
+          "word": "A",
           "startFrame": 293,
-          "endFrame": 306
+          "endFrame": 303
         },
         {
-          "word": "banget.",
-          "startFrame": 307,
-          "endFrame": 316
+          "word": "long",
+          "startFrame": 304,
+          "endFrame": 313
         },
         {
-          "word": "Lampunya",
-          "startFrame": 334,
-          "endFrame": 341
+          "word": "deck",
+          "startFrame": 314,
+          "endFrame": 324
         },
         {
-          "word": "nggak",
-          "startFrame": 342,
-          "endFrame": 346
+          "word": "can",
+          "startFrame": 325,
+          "endFrame": 334
         },
         {
-          "word": "nyala.",
-          "startFrame": 347,
-          "endFrame": 357
+          "word": "grow",
+          "startFrame": 335,
+          "endFrame": 345
+        },
+        {
+          "word": "by",
+          "startFrame": 346,
+          "endFrame": 355
+        },
+        {
+          "word": "inches.",
+          "startFrame": 356,
+          "endFrame": 366
         }
       ]
     },
     {
-      "text": "Masalahnya, air selokan itu datar. Nggak ada tekanannya.",
+      "text": "With nowhere to go, that force cracks concrete and buckles steel.",
       "karaoke": [
         {
-          "word": "Masalahnya,",
-          "startFrame": 368,
-          "endFrame": 385
+          "word": "With",
+          "startFrame": 370,
+          "endFrame": 373
         },
         {
-          "word": "air",
-          "startFrame": 399,
-          "endFrame": 405
+          "word": "nowhere",
+          "startFrame": 374,
+          "endFrame": 386
         },
         {
-          "word": "selokan",
-          "startFrame": 406,
-          "endFrame": 419
+          "word": "to",
+          "startFrame": 387,
+          "endFrame": 391
         },
         {
-          "word": "itu",
-          "startFrame": 420,
-          "endFrame": 426
+          "word": "go,",
+          "startFrame": 392,
+          "endFrame": 397
         },
         {
-          "word": "datar.",
-          "startFrame": 427,
-          "endFrame": 444
+          "word": "that",
+          "startFrame": 408,
+          "endFrame": 410
         },
         {
-          "word": "Nggak",
-          "startFrame": 455,
-          "endFrame": 460
+          "word": "force",
+          "startFrame": 411,
+          "endFrame": 420
         },
         {
-          "word": "ada",
-          "startFrame": 461,
-          "endFrame": 465
+          "word": "cracks",
+          "startFrame": 421,
+          "endFrame": 433
         },
         {
-          "word": "tekanannya.",
-          "startFrame": 466,
+          "word": "concrete",
+          "startFrame": 434,
+          "endFrame": 450
+        },
+        {
+          "word": "and",
+          "startFrame": 451,
+          "endFrame": 457
+        },
+        {
+          "word": "buckles",
+          "startFrame": 458,
+          "endFrame": 472
+        },
+        {
+          "word": "steel.",
+          "startFrame": 473,
           "endFrame": 483
         }
       ]
     },
     {
-      "text": "Jadi kamu bendung sedikit, lalu airnya kamu alirkan lewat pipa miring. Ini namanya penstock.",
+      "text": "So engineers leave a planned gap. This is called an expansion joint.",
       "karaoke": [
         {
-          "word": "Jadi",
-          "startFrame": 494,
-          "endFrame": 498
+          "word": "So",
+          "startFrame": 496,
+          "endFrame": 499
         },
         {
-          "word": "kamu",
-          "startFrame": 499,
-          "endFrame": 508
+          "word": "engineers",
+          "startFrame": 500,
+          "endFrame": 514
         },
         {
-          "word": "bendung",
-          "startFrame": 509,
-          "endFrame": 522
+          "word": "leave",
+          "startFrame": 515,
+          "endFrame": 523
         },
         {
-          "word": "sedikit,",
-          "startFrame": 523,
-          "endFrame": 533
+          "word": "a",
+          "startFrame": 524,
+          "endFrame": 528
         },
         {
-          "word": "lalu",
-          "startFrame": 547,
-          "endFrame": 553
+          "word": "planned",
+          "startFrame": 529,
+          "endFrame": 540
         },
         {
-          "word": "airnya",
-          "startFrame": 554,
-          "endFrame": 568
+          "word": "gap.",
+          "startFrame": 541,
+          "endFrame": 549
         },
         {
-          "word": "kamu",
-          "startFrame": 569,
-          "endFrame": 574
+          "word": "This",
+          "startFrame": 561,
+          "endFrame": 563
         },
         {
-          "word": "alirkan",
-          "startFrame": 575,
-          "endFrame": 587
+          "word": "is",
+          "startFrame": 564,
+          "endFrame": 566
         },
         {
-          "word": "lewat",
-          "startFrame": 588,
-          "endFrame": 597
+          "word": "called",
+          "startFrame": 567,
+          "endFrame": 571
         },
         {
-          "word": "pipa",
-          "startFrame": 598,
-          "endFrame": 607
+          "word": "an",
+          "startFrame": 572,
+          "endFrame": 580
         },
         {
-          "word": "miring.",
-          "startFrame": 608,
-          "endFrame": 618
+          "word": "expansion",
+          "startFrame": 581,
+          "endFrame": 599
         },
         {
-          "word": "Ini",
-          "startFrame": 632,
-          "endFrame": 637
+          "word": "joint.",
+          "startFrame": 600,
+          "endFrame": 610
+        }
+      ]
+    },
+    {
+      "text": "In summer, the gap closes. In winter, it opens back up.",
+      "karaoke": [
+        {
+          "word": "In",
+          "startFrame": 619,
+          "endFrame": 629
         },
         {
-          "word": "namanya",
-          "startFrame": 638,
+          "word": "summer,",
+          "startFrame": 630,
+          "endFrame": 639
+        },
+        {
+          "word": "the",
+          "startFrame": 640,
           "endFrame": 649
         },
         {
-          "word": "penstock.",
+          "word": "gap",
           "startFrame": 650,
-          "endFrame": 667
+          "endFrame": 660
+        },
+        {
+          "word": "closes.",
+          "startFrame": 661,
+          "endFrame": 670
+        },
+        {
+          "word": "In",
+          "startFrame": 671,
+          "endFrame": 680
+        },
+        {
+          "word": "winter,",
+          "startFrame": 681,
+          "endFrame": 691
+        },
+        {
+          "word": "it",
+          "startFrame": 692,
+          "endFrame": 701
+        },
+        {
+          "word": "opens",
+          "startFrame": 702,
+          "endFrame": 711
+        },
+        {
+          "word": "back",
+          "startFrame": 712,
+          "endFrame": 722
+        },
+        {
+          "word": "up.",
+          "startFrame": 723,
+          "endFrame": 732
         }
       ]
     },
     {
-      "text": "Air yang jatuh dari ketinggian, tekanannya besar. Kincirnya langsung muter kencang.",
+      "text": "But cars still have to drive over it, without falling in.",
       "karaoke": [
         {
-          "word": "Air",
-          "startFrame": 679,
-          "endFrame": 693
+          "word": "But",
+          "startFrame": 734,
+          "endFrame": 742
         },
         {
-          "word": "yang",
-          "startFrame": 694,
-          "endFrame": 707
+          "word": "cars",
+          "startFrame": 743,
+          "endFrame": 752
         },
         {
-          "word": "jatuh",
-          "startFrame": 708,
-          "endFrame": 721
+          "word": "still",
+          "startFrame": 753,
+          "endFrame": 762
         },
         {
-          "word": "dari",
-          "startFrame": 722,
-          "endFrame": 735
+          "word": "have",
+          "startFrame": 763,
+          "endFrame": 771
         },
         {
-          "word": "ketinggian,",
-          "startFrame": 736,
-          "endFrame": 749
+          "word": "to",
+          "startFrame": 772,
+          "endFrame": 781
         },
         {
-          "word": "tekanannya",
-          "startFrame": 750,
-          "endFrame": 764
+          "word": "drive",
+          "startFrame": 782,
+          "endFrame": 791
         },
         {
-          "word": "besar.",
-          "startFrame": 765,
-          "endFrame": 778
+          "word": "over",
+          "startFrame": 792,
+          "endFrame": 800
         },
         {
-          "word": "Kincirnya",
-          "startFrame": 779,
-          "endFrame": 792
+          "word": "it,",
+          "startFrame": 801,
+          "endFrame": 810
         },
         {
-          "word": "langsung",
-          "startFrame": 793,
-          "endFrame": 806
+          "word": "without",
+          "startFrame": 811,
+          "endFrame": 820
         },
         {
-          "word": "muter",
-          "startFrame": 807,
-          "endFrame": 821
+          "word": "falling",
+          "startFrame": 821,
+          "endFrame": 829
         },
         {
-          "word": "kencang.",
-          "startFrame": 822,
-          "endFrame": 835
+          "word": "in.",
+          "startFrame": 830,
+          "endFrame": 839
         }
       ]
     },
     {
-      "text": "Kincirnya kamu sambungkan ke dinamo bekas sepeda. Ini namanya generator.",
+      "text": "So they add interlocking steel teeth. This is called a finger joint.",
       "karaoke": [
         {
-          "word": "Kincirnya",
-          "startFrame": 836,
-          "endFrame": 851
+          "word": "So",
+          "startFrame": 841,
+          "endFrame": 850
         },
         {
-          "word": "kamu",
-          "startFrame": 852,
-          "endFrame": 866
+          "word": "they",
+          "startFrame": 851,
+          "endFrame": 860
         },
         {
-          "word": "sambungkan",
-          "startFrame": 867,
-          "endFrame": 882
+          "word": "add",
+          "startFrame": 861,
+          "endFrame": 870
         },
         {
-          "word": "ke",
-          "startFrame": 883,
-          "endFrame": 897
+          "word": "interlocking",
+          "startFrame": 871,
+          "endFrame": 880
         },
         {
-          "word": "dinamo",
-          "startFrame": 898,
-          "endFrame": 912
+          "word": "steel",
+          "startFrame": 881,
+          "endFrame": 890
         },
         {
-          "word": "bekas",
-          "startFrame": 913,
-          "endFrame": 928
+          "word": "teeth.",
+          "startFrame": 891,
+          "endFrame": 900
         },
         {
-          "word": "sepeda.",
-          "startFrame": 929,
-          "endFrame": 943
+          "word": "This",
+          "startFrame": 901,
+          "endFrame": 910
         },
         {
-          "word": "Ini",
-          "startFrame": 944,
-          "endFrame": 959
+          "word": "is",
+          "startFrame": 911,
+          "endFrame": 921
         },
         {
-          "word": "namanya",
-          "startFrame": 960,
-          "endFrame": 974
+          "word": "called",
+          "startFrame": 922,
+          "endFrame": 931
         },
         {
-          "word": "generator.",
-          "startFrame": 975,
-          "endFrame": 990
+          "word": "a",
+          "startFrame": 932,
+          "endFrame": 941
+        },
+        {
+          "word": "finger",
+          "startFrame": 942,
+          "endFrame": 951
+        },
+        {
+          "word": "joint.",
+          "startFrame": 952,
+          "endFrame": 961
         }
       ]
     },
     {
-      "text": "Lampunya nyala! Tapi terang-redup, ngikutin derasnya air.",
+      "text": "The teeth slide past each other, and your tires never notice.",
       "karaoke": [
         {
-          "word": "Lampunya",
-          "startFrame": 991,
-          "endFrame": 1008
+          "word": "The",
+          "startFrame": 965,
+          "endFrame": 966
         },
         {
-          "word": "nyala!",
-          "startFrame": 1009,
+          "word": "teeth",
+          "startFrame": 967,
+          "endFrame": 973
+        },
+        {
+          "word": "slide",
+          "startFrame": 974,
+          "endFrame": 984
+        },
+        {
+          "word": "past",
+          "startFrame": 985,
+          "endFrame": 993
+        },
+        {
+          "word": "each",
+          "startFrame": 994,
+          "endFrame": 1000
+        },
+        {
+          "word": "other,",
+          "startFrame": 1001,
+          "endFrame": 1007
+        },
+        {
+          "word": "and",
+          "startFrame": 1018,
+          "endFrame": 1021
+        },
+        {
+          "word": "your",
+          "startFrame": 1022,
           "endFrame": 1026
         },
         {
-          "word": "Tapi",
+          "word": "tires",
           "startFrame": 1027,
-          "endFrame": 1044
+          "endFrame": 1035
         },
         {
-          "word": "terang-redup,",
-          "startFrame": 1045,
-          "endFrame": 1062
+          "word": "never",
+          "startFrame": 1036,
+          "endFrame": 1050
         },
         {
-          "word": "ngikutin",
-          "startFrame": 1063,
-          "endFrame": 1079
-        },
-        {
-          "word": "derasnya",
-          "startFrame": 1080,
-          "endFrame": 1097
-        },
-        {
-          "word": "air.",
-          "startFrame": 1098,
-          "endFrame": 1115
+          "word": "notice.",
+          "startFrame": 1051,
+          "endFrame": 1061
         }
       ]
     },
     {
-      "text": "Jadi kamu pasang alat penstabil tegangan. Ini namanya AVR.",
+      "text": "Underneath, the whole deck rests on sliding pads. These are called bearings.",
       "karaoke": [
         {
-          "word": "Jadi",
+          "word": "Underneath,",
+          "startFrame": 1072,
+          "endFrame": 1082
+        },
+        {
+          "word": "the",
+          "startFrame": 1083,
+          "endFrame": 1093
+        },
+        {
+          "word": "whole",
+          "startFrame": 1094,
+          "endFrame": 1104
+        },
+        {
+          "word": "deck",
+          "startFrame": 1105,
+          "endFrame": 1116
+        },
+        {
+          "word": "rests",
           "startFrame": 1117,
-          "endFrame": 1131
+          "endFrame": 1127
         },
         {
-          "word": "kamu",
-          "startFrame": 1132,
-          "endFrame": 1147
+          "word": "on",
+          "startFrame": 1128,
+          "endFrame": 1138
         },
         {
-          "word": "pasang",
-          "startFrame": 1148,
-          "endFrame": 1163
+          "word": "sliding",
+          "startFrame": 1139,
+          "endFrame": 1149
         },
         {
-          "word": "alat",
-          "startFrame": 1164,
-          "endFrame": 1178
+          "word": "pads.",
+          "startFrame": 1150,
+          "endFrame": 1160
         },
         {
-          "word": "penstabil",
-          "startFrame": 1179,
+          "word": "These",
+          "startFrame": 1161,
+          "endFrame": 1172
+        },
+        {
+          "word": "are",
+          "startFrame": 1173,
+          "endFrame": 1183
+        },
+        {
+          "word": "called",
+          "startFrame": 1184,
           "endFrame": 1194
         },
         {
-          "word": "tegangan.",
+          "word": "bearings.",
           "startFrame": 1195,
-          "endFrame": 1210
-        },
-        {
-          "word": "Ini",
-          "startFrame": 1211,
-          "endFrame": 1225
-        },
-        {
-          "word": "namanya",
-          "startFrame": 1226,
-          "endFrame": 1241
-        },
-        {
-          "word": "AVR.",
-          "startFrame": 1242,
-          "endFrame": 1257
+          "endFrame": 1205
         }
       ]
     },
     {
-      "text": "Sekarang lampunya stabil. Tapi cuma kuat satu lampu.",
+      "text": "The bearings carry thousands of tons, while letting the bridge breathe.",
       "karaoke": [
         {
-          "word": "Sekarang",
-          "startFrame": 1261,
+          "word": "The",
+          "startFrame": 1207,
+          "endFrame": 1217
+        },
+        {
+          "word": "bearings",
+          "startFrame": 1218,
+          "endFrame": 1229
+        },
+        {
+          "word": "carry",
+          "startFrame": 1230,
+          "endFrame": 1240
+        },
+        {
+          "word": "thousands",
+          "startFrame": 1241,
+          "endFrame": 1252
+        },
+        {
+          "word": "of",
+          "startFrame": 1253,
+          "endFrame": 1263
+        },
+        {
+          "word": "tons,",
+          "startFrame": 1264,
           "endFrame": 1275
         },
         {
-          "word": "lampunya",
+          "word": "while",
           "startFrame": 1276,
-          "endFrame": 1290
+          "endFrame": 1286
         },
         {
-          "word": "stabil.",
-          "startFrame": 1291,
-          "endFrame": 1302
+          "word": "letting",
+          "startFrame": 1287,
+          "endFrame": 1297
         },
         {
-          "word": "Tapi",
-          "startFrame": 1316,
-          "endFrame": 1323
+          "word": "the",
+          "startFrame": 1298,
+          "endFrame": 1309
         },
         {
-          "word": "cuma",
-          "startFrame": 1324,
-          "endFrame": 1336
+          "word": "bridge",
+          "startFrame": 1310,
+          "endFrame": 1320
         },
         {
-          "word": "kuat",
-          "startFrame": 1337,
-          "endFrame": 1347
-        },
-        {
-          "word": "satu",
-          "startFrame": 1348,
-          "endFrame": 1359
-        },
-        {
-          "word": "lampu.",
-          "startFrame": 1360,
-          "endFrame": 1375
+          "word": "breathe.",
+          "startFrame": 1321,
+          "endFrame": 1332
         }
       ]
     },
     {
-      "text": "Dinamonya kamu ganti pakai alternator mobil bekas. Dayanya naik berkali-kali lipat.",
+      "text": "That thump you feel on every bridge? That's the joint, doing its job.",
       "karaoke": [
         {
-          "word": "Dinamonya",
-          "startFrame": 1379,
+          "word": "That",
+          "startFrame": 1333,
+          "endFrame": 1343
+        },
+        {
+          "word": "thump",
+          "startFrame": 1344,
+          "endFrame": 1353
+        },
+        {
+          "word": "you",
+          "startFrame": 1354,
+          "endFrame": 1363
+        },
+        {
+          "word": "feel",
+          "startFrame": 1364,
+          "endFrame": 1373
+        },
+        {
+          "word": "on",
+          "startFrame": 1374,
+          "endFrame": 1383
+        },
+        {
+          "word": "every",
+          "startFrame": 1384,
           "endFrame": 1394
         },
         {
-          "word": "kamu",
+          "word": "bridge?",
           "startFrame": 1395,
-          "endFrame": 1409
+          "endFrame": 1404
         },
         {
-          "word": "ganti",
-          "startFrame": 1410,
+          "word": "That's",
+          "startFrame": 1405,
+          "endFrame": 1414
+        },
+        {
+          "word": "the",
+          "startFrame": 1415,
           "endFrame": 1424
         },
         {
-          "word": "pakai",
+          "word": "joint,",
           "startFrame": 1425,
-          "endFrame": 1440
+          "endFrame": 1434
         },
         {
-          "word": "alternator",
-          "startFrame": 1441,
+          "word": "doing",
+          "startFrame": 1435,
+          "endFrame": 1444
+        },
+        {
+          "word": "its",
+          "startFrame": 1445,
           "endFrame": 1455
         },
         {
-          "word": "mobil",
+          "word": "job.",
           "startFrame": 1456,
-          "endFrame": 1470
-        },
-        {
-          "word": "bekas.",
-          "startFrame": 1471,
-          "endFrame": 1486
-        },
-        {
-          "word": "Dayanya",
-          "startFrame": 1487,
-          "endFrame": 1501
-        },
-        {
-          "word": "naik",
-          "startFrame": 1502,
-          "endFrame": 1516
-        },
-        {
-          "word": "berkali-kali",
-          "startFrame": 1517,
-          "endFrame": 1531
-        },
-        {
-          "word": "lipat.",
-          "startFrame": 1532,
-          "endFrame": 1547
+          "endFrame": 1465
         }
       ]
     },
     {
-      "text": "Listriknya kamu simpan dulu di aki. Ini namanya baterai penyimpan.",
+      "text": "The bridge was never broken. It was built to move.",
       "karaoke": [
         {
-          "word": "Listriknya",
-          "startFrame": 1551,
-          "endFrame": 1565
+          "word": "The",
+          "startFrame": 1466,
+          "endFrame": 1476
         },
         {
-          "word": "kamu",
-          "startFrame": 1566,
-          "endFrame": 1576
+          "word": "bridge",
+          "startFrame": 1477,
+          "endFrame": 1487
         },
         {
-          "word": "simpan",
+          "word": "was",
+          "startFrame": 1488,
+          "endFrame": 1498
+        },
+        {
+          "word": "never",
+          "startFrame": 1499,
+          "endFrame": 1509
+        },
+        {
+          "word": "broken.",
+          "startFrame": 1510,
+          "endFrame": 1520
+        },
+        {
+          "word": "It",
+          "startFrame": 1521,
+          "endFrame": 1530
+        },
+        {
+          "word": "was",
+          "startFrame": 1531,
+          "endFrame": 1541
+        },
+        {
+          "word": "built",
+          "startFrame": 1542,
+          "endFrame": 1552
+        },
+        {
+          "word": "to",
+          "startFrame": 1553,
+          "endFrame": 1563
+        },
+        {
+          "word": "move.",
+          "startFrame": 1564,
+          "endFrame": 1574
+        }
+      ]
+    },
+    {
+      "text": "What should we build next? Tell me in the comments.",
+      "karaoke": [
+        {
+          "word": "What",
           "startFrame": 1577,
-          "endFrame": 1590
+          "endFrame": 1584
         },
         {
-          "word": "dulu",
-          "startFrame": 1591,
-          "endFrame": 1596
+          "word": "should",
+          "startFrame": 1585,
+          "endFrame": 1589
         },
         {
-          "word": "di",
-          "startFrame": 1597,
-          "endFrame": 1608
+          "word": "we",
+          "startFrame": 1590,
+          "endFrame": 1593
         },
         {
-          "word": "aki.",
-          "startFrame": 1624,
-          "endFrame": 1629
+          "word": "build",
+          "startFrame": 1594,
+          "endFrame": 1601
         },
         {
-          "word": "Ini",
+          "word": "next?",
+          "startFrame": 1602,
+          "endFrame": 1611
+        },
+        {
+          "word": "Tell",
           "startFrame": 1630,
-          "endFrame": 1643
+          "endFrame": 1633
         },
         {
-          "word": "namanya",
-          "startFrame": 1644,
-          "endFrame": 1659
+          "word": "me",
+          "startFrame": 1634,
+          "endFrame": 1638
         },
         {
-          "word": "baterai",
-          "startFrame": 1660,
-          "endFrame": 1676
+          "word": "in",
+          "startFrame": 1639,
+          "endFrame": 1640
         },
         {
-          "word": "penyimpan.",
-          "startFrame": 1677,
-          "endFrame": 1690
-        }
-      ]
-    },
-    {
-      "text": "Siang hari aki ngecas sendiri. Malam hari, lampu rumah nyala dari aki.",
-      "karaoke": [
-        {
-          "word": "Siang",
-          "startFrame": 1681,
-          "endFrame": 1692
+          "word": "the",
+          "startFrame": 1641,
+          "endFrame": 1642
         },
         {
-          "word": "hari",
-          "startFrame": 1693,
-          "endFrame": 1704
-        },
-        {
-          "word": "aki",
-          "startFrame": 1705,
-          "endFrame": 1716
-        },
-        {
-          "word": "ngecas",
-          "startFrame": 1717,
-          "endFrame": 1728
-        },
-        {
-          "word": "sendiri.",
-          "startFrame": 1729,
-          "endFrame": 1740
-        },
-        {
-          "word": "Malam",
-          "startFrame": 1741,
-          "endFrame": 1752
-        },
-        {
-          "word": "hari,",
-          "startFrame": 1753,
-          "endFrame": 1763
-        },
-        {
-          "word": "lampu",
-          "startFrame": 1764,
-          "endFrame": 1775
-        },
-        {
-          "word": "rumah",
-          "startFrame": 1776,
-          "endFrame": 1787
-        },
-        {
-          "word": "nyala",
-          "startFrame": 1788,
-          "endFrame": 1799
-        },
-        {
-          "word": "dari",
-          "startFrame": 1800,
-          "endFrame": 1811
-        },
-        {
-          "word": "aki.",
-          "startFrame": 1812,
-          "endFrame": 1823
-        }
-      ]
-    },
-    {
-      "text": "Selamat! Rumahmu punya listrik sendiri. Tanpa token, tanpa tagihan.",
-      "karaoke": [
-        {
-          "word": "Selamat!",
-          "startFrame": 1824,
-          "endFrame": 1838
-        },
-        {
-          "word": "Rumahmu",
-          "startFrame": 1839,
-          "endFrame": 1852
-        },
-        {
-          "word": "punya",
-          "startFrame": 1853,
-          "endFrame": 1867
-        },
-        {
-          "word": "listrik",
-          "startFrame": 1868,
-          "endFrame": 1882
-        },
-        {
-          "word": "sendiri.",
-          "startFrame": 1883,
-          "endFrame": 1896
-        },
-        {
-          "word": "Tanpa",
-          "startFrame": 1897,
-          "endFrame": 1911
-        },
-        {
-          "word": "token,",
-          "startFrame": 1912,
-          "endFrame": 1925
-        },
-        {
-          "word": "tanpa",
-          "startFrame": 1926,
-          "endFrame": 1940
-        },
-        {
-          "word": "tagihan.",
-          "startFrame": 1941,
-          "endFrame": 1955
-        }
-      ]
-    },
-    {
-      "text": "Habis ini, kamu mau bikin apa? Tulis di komentar.",
-      "karaoke": [
-        {
-          "word": "Habis",
-          "startFrame": 1958,
-          "endFrame": 1964
-        },
-        {
-          "word": "ini,",
-          "startFrame": 1965,
-          "endFrame": 1972
-        },
-        {
-          "word": "kamu",
-          "startFrame": 1981,
-          "endFrame": 1987
-        },
-        {
-          "word": "mau",
-          "startFrame": 1988,
-          "endFrame": 1992
-        },
-        {
-          "word": "bikin",
-          "startFrame": 1993,
-          "endFrame": 1999
-        },
-        {
-          "word": "apa?",
-          "startFrame": 2000,
-          "endFrame": 2006
-        },
-        {
-          "word": "Tulis",
-          "startFrame": 2021,
-          "endFrame": 2029
-        },
-        {
-          "word": "di",
-          "startFrame": 2030,
-          "endFrame": 2032
-        },
-        {
-          "word": "komentar.",
-          "startFrame": 2033,
-          "endFrame": 2042
+          "word": "comments.",
+          "startFrame": 1643,
+          "endFrame": 1650
         }
       ]
     }
@@ -878,466 +948,466 @@ export const SPEC: TimedScultaSpec = {
   "shots": [
     {
       "line": 0,
-      "set": "set-hydro",
+      "set": "set-bridge",
       "camera": {
         "from": [
-          14,
-          10,
-          34
+          20,
+          22,
+          44
         ],
         "to": [
-          12,
-          10,
-          30
+          17,
+          21,
+          39
         ],
         "lookFrom": [
           0,
-          6,
+          14,
           0
         ],
         "lookTo": [
           0,
-          6,
+          14,
           0
         ]
       },
       "char": null,
       "charPos": null,
-      "anim": "stage0",
-      "label": "SELAMAT! PEMBANGKIT SENDIRI",
+      "anim": "stage2",
+      "label": "BUILT WITH A GAP",
       "sub": "phrase",
       "startFrame": 0,
-      "endFrame": 197
+      "endFrame": 119
     },
     {
       "line": 1,
-      "set": "set-hydro",
+      "set": "set-bridge",
       "camera": {
         "from": [
-          10,
-          7,
-          26
+          13,
+          20,
+          30
         ],
         "to": [
-          9,
-          7,
-          23
+          11,
+          19,
+          26
         ],
         "lookFrom": [
-          4,
-          3,
-          4
+          0,
+          15,
+          0
         ],
         "lookTo": [
-          4,
-          3,
-          4
+          0,
+          15,
+          0
         ]
       },
       "char": null,
       "charPos": null,
-      "anim": "stage1",
-      "label": "MUTER PELAN BANGET",
+      "anim": "stage2",
+      "label": "IT LOOKS BROKEN",
       "sub": "phrase",
-      "startFrame": 198,
-      "endFrame": 364
+      "startFrame": 120,
+      "endFrame": 218
     },
     {
       "line": 2,
-      "set": "set-hydro",
+      "set": "set-bridge",
       "camera": {
         "from": [
-          12,
-          6,
-          24
+          16,
+          24,
+          36
         ],
         "to": [
-          11,
-          6,
-          21
+          14,
+          23,
+          32
         ],
         "lookFrom": [
           0,
-          2,
-          5
+          15,
+          0
         ],
         "lookTo": [
           0,
-          2,
-          5
+          15,
+          0
         ]
       },
       "char": null,
       "charPos": null,
-      "anim": "stage1",
-      "label": "NGGAK ADA TEKANAN",
+      "anim": "stage2",
+      "label": "STEEL GROWS IN HEAT",
       "sub": "phrase",
-      "startFrame": 365,
-      "endFrame": 490
+      "startFrame": 219,
+      "endFrame": 366
     },
     {
       "line": 3,
-      "set": "set-hydro",
+      "set": "set-bridge",
       "camera": {
         "from": [
-          8,
-          9,
-          26
+          12,
+          19,
+          27
         ],
         "to": [
-          7,
-          9,
-          23
+          10,
+          18,
+          24
         ],
         "lookFrom": [
-          -1,
-          4,
-          4
+          -2,
+          15,
+          0
         ],
         "lookTo": [
-          -1,
-          4,
-          4
+          -2,
+          15,
+          0
         ]
       },
       "char": null,
       "charPos": null,
       "anim": "stage2",
-      "label": "PENSTOCK",
+      "label": "NOWHERE TO GO",
       "sub": "phrase",
-      "startFrame": 491,
-      "endFrame": 678
+      "startFrame": 367,
+      "endFrame": 492
     },
     {
       "line": 4,
-      "set": "set-hydro",
+      "set": "set-bridge",
       "camera": {
         "from": [
-          11,
-          7,
+          10,
+          21,
           24
         ],
         "to": [
-          10,
-          7,
+          9,
+          20,
           21
         ],
         "lookFrom": [
-          4,
-          3,
-          5
+          0,
+          15.5,
+          0
         ],
         "lookTo": [
-          4,
-          3,
-          5
+          0,
+          15.5,
+          0
         ]
       },
       "char": null,
       "charPos": null,
-      "anim": "stage2",
-      "label": "TEKANAN BESAR",
+      "anim": "stage3",
+      "label": "EXPANSION JOINT",
       "sub": "phrase",
-      "startFrame": 679,
-      "endFrame": 835
+      "startFrame": 493,
+      "endFrame": 618
     },
     {
       "line": 5,
-      "set": "set-hydro",
+      "set": "set-bridge",
       "camera": {
         "from": [
-          14,
-          8,
-          24
-        ],
-        "to": [
-          13,
-          8,
-          21
-        ],
-        "lookFrom": [
-          8,
-          4,
-          3
-        ],
-        "lookTo": [
-          8,
-          4,
-          3
-        ]
-      },
-      "char": null,
-      "charPos": null,
-      "anim": "stage3",
-      "label": "GENERATOR",
-      "sub": "phrase",
-      "startFrame": 836,
-      "endFrame": 990
-    },
-    {
-      "line": 6,
-      "set": "set-hydro",
-      "camera": {
-        "from": [
-          16,
-          9,
+          11,
+          22,
           26
         ],
         "to": [
-          15,
-          9,
+          10,
+          21,
           23
         ],
         "lookFrom": [
-          11,
-          6,
-          1
+          0,
+          15,
+          0
         ],
         "lookTo": [
-          11,
-          6,
-          1
+          0,
+          15,
+          0
         ]
       },
       "char": null,
       "charPos": null,
       "anim": "stage3",
-      "label": "TERANG-REDUP",
+      "label": "SUMMER CLOSES, WINTER OPENS",
       "sub": "phrase",
-      "startFrame": 991,
-      "endFrame": 1116
+      "startFrame": 619,
+      "endFrame": 733
     },
     {
-      "line": 7,
-      "set": "set-hydro",
+      "line": 6,
+      "set": "set-bridge",
       "camera": {
         "from": [
-          16,
-          9,
-          24
-        ],
-        "to": [
           15,
-          9,
-          21
-        ],
-        "lookFrom": [
-          12.5,
-          6,
-          0
-        ],
-        "lookTo": [
-          12.5,
-          6,
-          0
-        ]
-      },
-      "char": null,
-      "charPos": null,
-      "anim": "stage4",
-      "label": "AVR",
-      "sub": "phrase",
-      "startFrame": 1117,
-      "endFrame": 1257
-    },
-    {
-      "line": 8,
-      "set": "set-hydro",
-      "camera": {
-        "from": [
-          17,
-          10,
-          28
-        ],
-        "to": [
-          16,
-          10,
-          25
-        ],
-        "lookFrom": [
-          10,
-          5,
-          0
-        ],
-        "lookTo": [
-          10,
-          5,
-          0
-        ]
-      },
-      "char": null,
-      "charPos": null,
-      "anim": "stage4",
-      "label": "CUMA SATU LAMPU",
-      "sub": "phrase",
-      "startFrame": 1258,
-      "endFrame": 1378
-    },
-    {
-      "line": 9,
-      "set": "set-hydro",
-      "camera": {
-        "from": [
-          14,
-          8,
-          25
+          21,
+          32
         ],
         "to": [
           13,
-          8,
-          22
+          20,
+          28
         ],
         "lookFrom": [
-          8.6,
-          3.5,
-          -1
+          -4,
+          16,
+          0
         ],
         "lookTo": [
-          8.6,
-          3.5,
-          -1
+          -4,
+          16,
+          0
         ]
       },
       "char": null,
       "charPos": null,
       "anim": "stage5",
-      "label": "ALTERNATOR",
+      "label": "CARS DRIVE OVER IT",
       "sub": "phrase",
-      "startFrame": 1379,
-      "endFrame": 1547
+      "startFrame": 734,
+      "endFrame": 840
     },
     {
-      "line": 10,
-      "set": "set-hydro",
+      "line": 7,
+      "set": "set-bridge",
       "camera": {
         "from": [
-          18,
-          9,
-          27
+          8,
+          22,
+          18
         ],
         "to": [
-          17,
-          9,
-          24
+          7,
+          21,
+          16
         ],
         "lookFrom": [
-          13,
-          4,
-          -2
+          0,
+          15.8,
+          0
         ],
         "lookTo": [
-          13,
-          4,
-          -2
+          0,
+          15.8,
+          0
         ]
       },
       "char": null,
       "charPos": null,
-      "anim": "stage6",
-      "label": "AKI PENYIMPAN",
+      "anim": "stage3",
+      "label": "FINGER JOINT",
       "sub": "phrase",
-      "startFrame": 1548,
-      "endFrame": 1680
+      "startFrame": 841,
+      "endFrame": 962
     },
     {
-      "line": 11,
-      "set": "set-hydro",
-      "camera": {
-        "from": [
-          10,
-          11,
-          36
-        ],
-        "to": [
-          9,
-          11,
-          32
-        ],
-        "lookFrom": [
-          -4,
-          7,
-          -6
-        ],
-        "lookTo": [
-          -4,
-          7,
-          -6
-        ]
-      },
-      "char": null,
-      "charPos": null,
-      "anim": "stage6",
-      "label": "NGECAS SENDIRI",
-      "sub": "phrase",
-      "startFrame": 1681,
-      "endFrame": 1823
-    },
-    {
-      "line": 12,
-      "set": "set-hydro",
+      "line": 8,
+      "set": "set-bridge",
       "camera": {
         "from": [
           14,
-          10,
+          20,
+          28
+        ],
+        "to": [
+          12,
+          19,
+          25
+        ],
+        "lookFrom": [
+          -5,
+          16.5,
+          0
+        ],
+        "lookTo": [
+          -5,
+          16.5,
+          0
+        ]
+      },
+      "char": null,
+      "charPos": null,
+      "anim": "stage5",
+      "label": "TEETH SLIDE PAST",
+      "sub": "phrase",
+      "startFrame": 963,
+      "endFrame": 1071
+    },
+    {
+      "line": 9,
+      "set": "set-bridge",
+      "camera": {
+        "from": [
+          18,
+          13,
           34
         ],
         "to": [
-          12,
-          10,
+          16,
+          13,
           30
         ],
         "lookFrom": [
           0,
-          6,
+          11,
           0
         ],
         "lookTo": [
           0,
-          6,
+          11,
+          0
+        ]
+      },
+      "char": null,
+      "charPos": null,
+      "anim": "stage4",
+      "label": "BEARINGS",
+      "sub": "phrase",
+      "startFrame": 1072,
+      "endFrame": 1206
+    },
+    {
+      "line": 10,
+      "set": "set-bridge",
+      "camera": {
+        "from": [
+          20,
+          15,
+          38
+        ],
+        "to": [
+          18,
+          15,
+          34
+        ],
+        "lookFrom": [
+          0,
+          12,
+          0
+        ],
+        "lookTo": [
+          0,
+          12,
+          0
+        ]
+      },
+      "char": null,
+      "charPos": null,
+      "anim": "stage4",
+      "label": "THOUSANDS OF TONS",
+      "sub": "phrase",
+      "startFrame": 1207,
+      "endFrame": 1332
+    },
+    {
+      "line": 11,
+      "set": "set-bridge",
+      "camera": {
+        "from": [
+          17,
+          21,
+          36
+        ],
+        "to": [
+          15,
+          20,
+          32
+        ],
+        "lookFrom": [
+          2,
+          15,
+          0
+        ],
+        "lookTo": [
+          2,
+          15,
           0
         ]
       },
       "char": null,
       "charPos": null,
       "anim": "stage6",
-      "label": "TANPA TOKEN!",
+      "label": "THAT THUMP?",
       "sub": "phrase",
-      "startFrame": 1824,
-      "endFrame": 1955
+      "startFrame": 1333,
+      "endFrame": 1465
+    },
+    {
+      "line": 12,
+      "set": "set-bridge",
+      "camera": {
+        "from": [
+          22,
+          23,
+          48
+        ],
+        "to": [
+          19,
+          22,
+          42
+        ],
+        "lookFrom": [
+          0,
+          14,
+          0
+        ],
+        "lookTo": [
+          0,
+          14,
+          0
+        ]
+      },
+      "char": null,
+      "charPos": null,
+      "anim": "stage6",
+      "label": "BUILT TO MOVE",
+      "sub": "phrase",
+      "startFrame": 1466,
+      "endFrame": 1574
     },
     {
       "line": 13,
-      "set": "set-hydro",
+      "set": "set-bridge",
       "camera": {
         "from": [
-          12,
-          9,
-          30
+          18,
+          21,
+          40
         ],
         "to": [
-          11,
-          9,
-          27
+          16,
+          20,
+          35
         ],
         "lookFrom": [
           0,
-          6,
+          14.5,
           0
         ],
         "lookTo": [
           0,
-          6,
+          14.5,
           0
         ]
       },
       "char": null,
       "charPos": null,
       "anim": "stage6",
-      "label": "MAU BIKIN APA?",
+      "label": "BUILD WHAT NEXT?",
       "sub": "phrase",
-      "startFrame": 1956,
-      "endFrame": 2050
+      "startFrame": 1575,
+      "endFrame": 1662
     }
   ],
-  "totalFrames": 2051
+  "totalFrames": 1663
 };

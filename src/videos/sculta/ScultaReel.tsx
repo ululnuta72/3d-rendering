@@ -256,18 +256,26 @@ const applyTbm = (refs: TbmRefs, anim: string, t: number) => {
 
 /** Stage-build anims (set-hydro): stage1..stage6 groups pop in
  * cumulatively; wheel_* spins (slow at stage1, fast after). */
-const STAGE_CENTERS: Record<number, [number, number, number]> = {
-  1: [4, 2.6, 6], 2: [-2, 3, 5], 3: [10, 4, 2.5],
-  4: [12.5, 5.2, 0], 5: [8.6, 3, -1.8], 6: [10, 3, -4],
+const STAGE_CENTERS: Record<string, Record<number, [number, number, number]>> = {
+  "set-hydro": {
+    1: [4, 2.6, 6], 2: [-2, 3, 5], 3: [10, 4, 2.5],
+    4: [12.5, 5.2, 0], 5: [8.6, 3, -1.8], 6: [10, 3, -4],
+  },
+  "set-bridge": {
+    1: [-13, 12, 0], 2: [13, 14, 0], 3: [0, 15.8, 0],
+    4: [0, 11, 0], 5: [-8, 17, -2.6], 6: [14, 17, 2.6],
+  },
 };
+const DEFAULT_STAGE_CENTERS = STAGE_CENTERS["set-hydro"];
 
 type StageRefs = { stages: Map<number, THREE.Group>; wheel: THREE.Group };
 
-const prepareStage = (scene: THREE.Group): StageRefs => {
+const prepareStage = (scene: THREE.Group, setName = "set-hydro"): StageRefs => {
+  const centers = STAGE_CENTERS[setName] ?? DEFAULT_STAGE_CENTERS;
   const stages = new Map<number, THREE.Group>();
   for (let n = 1; n <= 6; n++) {
     const g = new THREE.Group();
-    g.position.set(...STAGE_CENTERS[n]);
+    g.position.set(...centers[n]);
     stages.set(n, g);
   }
   const wheel = new THREE.Group();
@@ -318,7 +326,7 @@ const applyAnim = (scene: THREE.Group, shot: TimedScultaShot, local: number, dur
     return scene;
   }
   if (shot.anim && /^stage\d$/.test(shot.anim)) {
-    const refs = prepareStage(scene);
+    const refs = prepareStage(scene, shot.set);
     scene.userData.stageRefs = refs;
     applyStage(refs, Number(shot.anim.slice(5)), t);
     return scene;

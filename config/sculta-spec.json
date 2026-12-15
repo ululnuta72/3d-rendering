@@ -1,487 +1,487 @@
 {
- "title": "Bikin Listrik Sendiri dari Air Selokan",
- "niche": "DIY",
- "language": "id",
+ "title": "Why Bridges Are Built With a Gap",
+ "niche": "ENGINEERING",
+ "language": "en",
  "voice": "avocado_v2:MAI_03",
- "target_duration_seconds": 75,
+ "target_duration_seconds": 65,
  "character": "none",
  "lines": [
   {
-   "text": "Kalau di belakang rumahmu ada selokan yang airnya ngalir terus, selamat! Kamu punya pembangkit listrik sendiri."
+   "text": "This bridge is built with a gap in the middle. On purpose."
   },
   {
-   "text": "Kamu pasang kincir air sederhana. Eh, muternya pelan banget. Lampunya nggak nyala."
+   "text": "It looks broken. But that gap is saving the bridge."
   },
   {
-   "text": "Masalahnya, air selokan itu datar. Nggak ada tekanannya."
+   "text": "In summer heat, steel and concrete grow. A long deck can grow by inches."
   },
   {
-   "text": "Jadi kamu bendung sedikit, lalu airnya kamu alirkan lewat pipa miring. Ini namanya penstock."
+   "text": "With nowhere to go, that force cracks concrete and buckles steel."
   },
   {
-   "text": "Air yang jatuh dari ketinggian, tekanannya besar. Kincirnya langsung muter kencang."
+   "text": "So engineers leave a planned gap. This is called an expansion joint."
   },
   {
-   "text": "Kincirnya kamu sambungkan ke dinamo bekas sepeda. Ini namanya generator."
+   "text": "In summer, the gap closes. In winter, it opens back up."
   },
   {
-   "text": "Lampunya nyala! Tapi terang-redup, ngikutin derasnya air."
+   "text": "But cars still have to drive over it, without falling in."
   },
   {
-   "text": "Jadi kamu pasang alat penstabil tegangan. Ini namanya AVR."
+   "text": "So they add interlocking steel teeth. This is called a finger joint."
   },
   {
-   "text": "Sekarang lampunya stabil. Tapi cuma kuat satu lampu."
+   "text": "The teeth slide past each other, and your tires never notice."
   },
   {
-   "text": "Dinamonya kamu ganti pakai alternator mobil bekas. Dayanya naik berkali-kali lipat."
+   "text": "Underneath, the whole deck rests on sliding pads. These are called bearings."
   },
   {
-   "text": "Listriknya kamu simpan dulu di aki. Ini namanya baterai penyimpan."
+   "text": "The bearings carry thousands of tons, while letting the bridge breathe."
   },
   {
-   "text": "Siang hari aki ngecas sendiri. Malam hari, lampu rumah nyala dari aki."
+   "text": "That thump you feel on every bridge? That's the joint, doing its job."
   },
   {
-   "text": "Selamat! Rumahmu punya listrik sendiri. Tanpa token, tanpa tagihan."
+   "text": "The bridge was never broken. It was built to move."
   },
   {
-   "text": "Habis ini, kamu mau bikin apa? Tulis di komentar."
+   "text": "What should we build next? Tell me in the comments."
   }
  ],
  "shots": [
   {
    "line": 0,
-   "set": "set-hydro",
+   "set": "set-bridge",
    "camera": {
     "from": [
-     14,
-     10,
-     34
+     20,
+     22,
+     44
     ],
     "to": [
-     12,
-     10,
-     30
+     17,
+     21,
+     39
     ],
     "lookFrom": [
      0,
-     6,
+     14,
      0
     ],
     "lookTo": [
      0,
-     6,
+     14,
      0
     ]
    },
    "char": null,
    "charPos": null,
-   "anim": "stage0",
-   "label": "SELAMAT! PEMBANGKIT SENDIRI",
+   "anim": "stage2",
+   "label": "BUILT WITH A GAP",
    "sub": "phrase"
   },
   {
    "line": 1,
-   "set": "set-hydro",
+   "set": "set-bridge",
    "camera": {
     "from": [
-     10,
-     7,
-     26
+     13,
+     20,
+     30
     ],
     "to": [
-     9,
-     7,
-     23
+     11,
+     19,
+     26
     ],
     "lookFrom": [
-     4,
-     3,
-     4
+     0,
+     15,
+     0
     ],
     "lookTo": [
-     4,
-     3,
-     4
+     0,
+     15,
+     0
     ]
    },
    "char": null,
    "charPos": null,
-   "anim": "stage1",
-   "label": "MUTER PELAN BANGET",
+   "anim": "stage2",
+   "label": "IT LOOKS BROKEN",
    "sub": "phrase"
   },
   {
    "line": 2,
-   "set": "set-hydro",
+   "set": "set-bridge",
    "camera": {
     "from": [
-     12,
-     6,
-     24
+     16,
+     24,
+     36
     ],
     "to": [
-     11,
-     6,
-     21
+     14,
+     23,
+     32
     ],
     "lookFrom": [
      0,
-     2,
-     5
+     15,
+     0
     ],
     "lookTo": [
      0,
-     2,
-     5
+     15,
+     0
     ]
    },
    "char": null,
    "charPos": null,
-   "anim": "stage1",
-   "label": "NGGAK ADA TEKANAN",
+   "anim": "stage2",
+   "label": "STEEL GROWS IN HEAT",
    "sub": "phrase"
   },
   {
    "line": 3,
-   "set": "set-hydro",
+   "set": "set-bridge",
    "camera": {
     "from": [
-     8,
-     9,
-     26
+     12,
+     19,
+     27
     ],
     "to": [
-     7,
-     9,
-     23
+     10,
+     18,
+     24
     ],
     "lookFrom": [
-     -1,
-     4,
-     4
+     -2,
+     15,
+     0
     ],
     "lookTo": [
-     -1,
-     4,
-     4
+     -2,
+     15,
+     0
     ]
    },
    "char": null,
    "charPos": null,
    "anim": "stage2",
-   "label": "PENSTOCK",
+   "label": "NOWHERE TO GO",
    "sub": "phrase"
   },
   {
    "line": 4,
-   "set": "set-hydro",
+   "set": "set-bridge",
    "camera": {
     "from": [
-     11,
-     7,
+     10,
+     21,
      24
     ],
     "to": [
-     10,
-     7,
+     9,
+     20,
      21
     ],
     "lookFrom": [
-     4,
-     3,
-     5
+     0,
+     15.5,
+     0
     ],
     "lookTo": [
-     4,
-     3,
-     5
+     0,
+     15.5,
+     0
     ]
    },
    "char": null,
    "charPos": null,
-   "anim": "stage2",
-   "label": "TEKANAN BESAR",
+   "anim": "stage3",
+   "label": "EXPANSION JOINT",
    "sub": "phrase"
   },
   {
    "line": 5,
-   "set": "set-hydro",
+   "set": "set-bridge",
    "camera": {
     "from": [
-     14,
-     8,
-     24
+     11,
+     22,
+     26
     ],
     "to": [
-     13,
-     8,
-     21
+     10,
+     21,
+     23
     ],
     "lookFrom": [
-     8,
-     4,
-     3
+     0,
+     15,
+     0
     ],
     "lookTo": [
-     8,
-     4,
-     3
+     0,
+     15,
+     0
     ]
    },
    "char": null,
    "charPos": null,
    "anim": "stage3",
-   "label": "GENERATOR",
+   "label": "SUMMER CLOSES, WINTER OPENS",
    "sub": "phrase"
   },
   {
    "line": 6,
-   "set": "set-hydro",
+   "set": "set-bridge",
    "camera": {
     "from": [
-     16,
-     9,
-     26
-    ],
-    "to": [
      15,
-     9,
-     23
-    ],
-    "lookFrom": [
-     11,
-     6,
-     1
-    ],
-    "lookTo": [
-     11,
-     6,
-     1
-    ]
-   },
-   "char": null,
-   "charPos": null,
-   "anim": "stage3",
-   "label": "TERANG-REDUP",
-   "sub": "phrase"
-  },
-  {
-   "line": 7,
-   "set": "set-hydro",
-   "camera": {
-    "from": [
-     16,
-     9,
-     24
-    ],
-    "to": [
-     15,
-     9,
-     21
-    ],
-    "lookFrom": [
-     12.5,
-     6,
-     0
-    ],
-    "lookTo": [
-     12.5,
-     6,
-     0
-    ]
-   },
-   "char": null,
-   "charPos": null,
-   "anim": "stage4",
-   "label": "AVR",
-   "sub": "phrase"
-  },
-  {
-   "line": 8,
-   "set": "set-hydro",
-   "camera": {
-    "from": [
-     17,
-     10,
-     28
-    ],
-    "to": [
-     16,
-     10,
-     25
-    ],
-    "lookFrom": [
-     10,
-     5,
-     0
-    ],
-    "lookTo": [
-     10,
-     5,
-     0
-    ]
-   },
-   "char": null,
-   "charPos": null,
-   "anim": "stage4",
-   "label": "CUMA SATU LAMPU",
-   "sub": "phrase"
-  },
-  {
-   "line": 9,
-   "set": "set-hydro",
-   "camera": {
-    "from": [
-     14,
-     8,
-     25
+     21,
+     32
     ],
     "to": [
      13,
-     8,
-     22
+     20,
+     28
     ],
     "lookFrom": [
-     8.6,
-     3.5,
-     -1
+     -4,
+     16,
+     0
     ],
     "lookTo": [
-     8.6,
-     3.5,
-     -1
+     -4,
+     16,
+     0
     ]
    },
    "char": null,
    "charPos": null,
    "anim": "stage5",
-   "label": "ALTERNATOR",
+   "label": "CARS DRIVE OVER IT",
+   "sub": "phrase"
+  },
+  {
+   "line": 7,
+   "set": "set-bridge",
+   "camera": {
+    "from": [
+     8,
+     22,
+     18
+    ],
+    "to": [
+     7,
+     21,
+     16
+    ],
+    "lookFrom": [
+     0,
+     15.8,
+     0
+    ],
+    "lookTo": [
+     0,
+     15.8,
+     0
+    ]
+   },
+   "char": null,
+   "charPos": null,
+   "anim": "stage3",
+   "label": "FINGER JOINT",
+   "sub": "phrase"
+  },
+  {
+   "line": 8,
+   "set": "set-bridge",
+   "camera": {
+    "from": [
+     14,
+     20,
+     28
+    ],
+    "to": [
+     12,
+     19,
+     25
+    ],
+    "lookFrom": [
+     -5,
+     16.5,
+     0
+    ],
+    "lookTo": [
+     -5,
+     16.5,
+     0
+    ]
+   },
+   "char": null,
+   "charPos": null,
+   "anim": "stage5",
+   "label": "TEETH SLIDE PAST",
+   "sub": "phrase"
+  },
+  {
+   "line": 9,
+   "set": "set-bridge",
+   "camera": {
+    "from": [
+     18,
+     13,
+     34
+    ],
+    "to": [
+     16,
+     13,
+     30
+    ],
+    "lookFrom": [
+     0,
+     11,
+     0
+    ],
+    "lookTo": [
+     0,
+     11,
+     0
+    ]
+   },
+   "char": null,
+   "charPos": null,
+   "anim": "stage4",
+   "label": "BEARINGS",
    "sub": "phrase"
   },
   {
    "line": 10,
-   "set": "set-hydro",
+   "set": "set-bridge",
    "camera": {
     "from": [
-     18,
-     9,
-     27
+     20,
+     15,
+     38
     ],
     "to": [
-     17,
-     9,
-     24
+     18,
+     15,
+     34
     ],
     "lookFrom": [
-     13,
-     4,
-     -2
+     0,
+     12,
+     0
     ],
     "lookTo": [
-     13,
-     4,
-     -2
+     0,
+     12,
+     0
     ]
    },
    "char": null,
    "charPos": null,
-   "anim": "stage6",
-   "label": "AKI PENYIMPAN",
+   "anim": "stage4",
+   "label": "THOUSANDS OF TONS",
    "sub": "phrase"
   },
   {
    "line": 11,
-   "set": "set-hydro",
+   "set": "set-bridge",
    "camera": {
     "from": [
-     10,
-     11,
+     17,
+     21,
      36
     ],
     "to": [
-     9,
-     11,
+     15,
+     20,
      32
     ],
     "lookFrom": [
-     -4,
-     7,
-     -6
+     2,
+     15,
+     0
     ],
     "lookTo": [
-     -4,
-     7,
-     -6
+     2,
+     15,
+     0
     ]
    },
    "char": null,
    "charPos": null,
    "anim": "stage6",
-   "label": "NGECAS SENDIRI",
+   "label": "THAT THUMP?",
    "sub": "phrase"
   },
   {
    "line": 12,
-   "set": "set-hydro",
+   "set": "set-bridge",
    "camera": {
     "from": [
-     14,
-     10,
-     34
+     22,
+     23,
+     48
     ],
     "to": [
-     12,
-     10,
-     30
+     19,
+     22,
+     42
     ],
     "lookFrom": [
      0,
-     6,
+     14,
      0
     ],
     "lookTo": [
      0,
-     6,
+     14,
      0
     ]
    },
    "char": null,
    "charPos": null,
    "anim": "stage6",
-   "label": "TANPA TOKEN!",
+   "label": "BUILT TO MOVE",
    "sub": "phrase"
   },
   {
    "line": 13,
-   "set": "set-hydro",
+   "set": "set-bridge",
    "camera": {
     "from": [
-     12,
-     9,
-     30
+     18,
+     21,
+     40
     ],
     "to": [
-     11,
-     9,
-     27
+     16,
+     20,
+     35
     ],
     "lookFrom": [
      0,
-     6,
+     14.5,
      0
     ],
     "lookTo": [
      0,
-     6,
+     14.5,
      0
     ]
    },
    "char": null,
    "charPos": null,
    "anim": "stage6",
-   "label": "MAU BIKIN APA?",
+   "label": "BUILD WHAT NEXT?",
    "sub": "phrase"
   }
  ]
