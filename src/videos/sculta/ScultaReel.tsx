@@ -90,9 +90,114 @@ const CameraRig: React.FC<{ shot: TimedScultaShot; local: number; dur: number }>
   return null;
 };
 
+/** Tower-crane climbing anims (set-climb-close). Node prefixes:
+ * top_* rises when jacked, newsec_* is the incoming mast section,
+ * pin_* slide in, ram_piston scales. Heights in metres (three.js Y). */
+const CLIMB_ANIMS = ["unbolt", "balance", "trolley", "jack", "gap", "slide", "pin", "release"];
+
+type ClimbRefs = {
+  top: THREE.Group;
+  trolley: THREE.Group;
+  newsec: THREE.Group;
+  pins: { node: THREE.Object3D; baseX: number }[];
+  piston: THREE.Object3D | null;
+};
+
+const prepareClimb = (scene: THREE.Group): ClimbRefs => {
+  const top = new THREE.Group();
+  const trolley = new THREE.Group();
+  const newsec = new THREE.Group();
+  const pins: ClimbRefs["pins"] = [];
+  const found: THREE.Object3D[] = [];
+  scene.traverse((obj) => {
+    if (obj.name) found.push(obj);
+  });
+  for (const node of found) {
+    if (node.name === "top_trolley" || node.name === "top_cable" || node.name.startsWith("top_load_")) {
+      trolley.attach(node);
+    } else if (node.name.startsWith("top_")) {
+      top.attach(node);
+    } else if (node.name.startsWith("newsec_")) {
+      newsec.attach(node);
+    } else if (node.name.startsWith("pin_")) {
+      pins.push({ node, baseX: node.position.x });
+    }
+  }
+  scene.add(top, trolley, newsec);
+  return { top, trolley, newsec, pins, piston: scene.getObjectByName("ram_piston") ?? null };
+};
+
+const applyClimb = (refs: ClimbRefs, anim: string, t: number) => {
+  const inOut = (x: number) => interpolate(x, [0, 1], [0, 1], { easing: Easing.inOut(Easing.cubic) });
+  const easeOut = (x: number) => interpolate(x, [0, 1], [0, 1], { easing: Easing.out(Easing.cubic) });
+  let topY = 0;
+  let newY = 0;
+  let newZ = 4.6;
+  let pistonL = 2.5;
+  let trolleyX = 0;
+  let pinIn = 0;
+  let sway = 0;
+  if (anim === "unbolt") {
+    topY = 0.4 * easeOut(t);
+    pistonL = 2.5 + topY;
+  } else if (anim === "balance") {
+    topY = 0.4;
+    pistonL = 2.9;
+    sway = Math.sin(t * Math.PI * 2) * 0.006 * (1 - t);
+  } else if (anim === "trolley") {
+    topY = 0.4;
+    pistonL = 2.9;
+    trolleyX = -4.5 * inOut(t);
+  } else if (anim === "jack") {
+    const k = inOut(t);
+    topY = 0.4 + 6 * k;
+    newY = 6 * k;
+    pistonL = 2.9 + 6 * k;
+  } else if (anim === "gap") {
+    topY = 6.4;
+    newY = 6.4;
+    pistonL = 8.9;
+  } else if (anim === "slide") {
+    topY = 6.4;
+    newY = 6.4;
+    pistonL = 8.9;
+    newZ = 4.6 * (1 - inOut(t));
+  } else if (anim === "pin") {
+    const k = easeOut(t);
+    topY = 6.4 - 0.4 * k;
+    newY = 6.4 - 0.4 * k;
+    newZ = 0;
+    pistonL = 8.9 - 0.4 * k;
+    pinIn = k;
+  } else if (anim === "release") {
+    topY = 6.0;
+    newY = 6.0;
+    newZ = 0;
+    pinIn = 1;
+    pistonL = 8.5 - 6 * inOut(t);
+  }
+  refs.top.position.y = topY;
+  refs.top.rotation.z = sway;
+  refs.trolley.position.set(trolleyX, topY, 0);
+  refs.newsec.position.set(0, newY, newZ - 4.6);
+  for (const p of refs.pins) {
+    p.node.position.x = p.baseX - Math.sign(p.baseX) * 0.5 * pinIn;
+  }
+  if (refs.piston) {
+    refs.piston.scale.y = pistonL / 2.5;
+    refs.piston.position.y = 21.5 + pistonL / 2;
+  }
+};
+
 /** Apply the shot's special animation to a cloned set scene. */
 const applyAnim = (scene: THREE.Group, shot: TimedScultaShot, local: number, dur: number) => {
   const t = Math.min(Math.max(local / Math.max(dur - 1, 1), 0), 1);
+  if (shot.anim && CLIMB_ANIMS.includes(shot.anim)) {
+    const refs = prepareClimb(scene);
+    scene.userData.climbRefs = refs;
+    applyClimb(refs, shot.anim, t);
+    return scene;
+  }
   if (shot.anim === "tip-1" || shot.anim === "tip-2") {
     // Rotate the whole crane around its base edge (x = 3.5) toward +X.
     const pivot = new THREE.Group();
@@ -160,7 +265,10 @@ const SetModel: React.FC<{ shot: TimedScultaShot; local: number; dur: number }> 
   useEffect(() => {
     if (!root) return;
     const t = Math.min(Math.max(local / Math.max(dur - 1, 1), 0), 1);
-    if (shot.anim === "tip-1") {
+    if (shot.anim && CLIMB_ANIMS.includes(shot.anim)) {
+      const refs = root.userData.climbRefs as ClimbRefs | undefined;
+      if (refs) applyClimb(refs, shot.anim, t);
+    } else if (shot.anim === "tip-1") {
       root.rotation.z = interpolate(t, [0, 1], [0, -0.07], { easing: Easing.in(Easing.quad) });
     } else if (shot.anim === "tip-2") {
       root.rotation.z = interpolate(t, [0, 1], [-0.07, -0.62], {

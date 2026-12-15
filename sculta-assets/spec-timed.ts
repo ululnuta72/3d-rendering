@@ -59,1744 +59,1083 @@ export type TimedScultaSpec = {
 };
 
 export const SPEC: TimedScultaSpec = {
-  "character": "Adi, flat 2D cartoon engineer, oversized egg head, blue hard hat, orange vest",
+  "title": "How Does a Tower Crane Grow Taller by Itself?",
+  "niche": "CONSTRUCTION",
   "language": "en",
+  "voice": "avocado_v2:MAI_03",
+  "target_duration_seconds": 50,
+  "character": "none",
   "lines": [
     {
-      "text": "Adi hangs fifteen tons of concrete behind his crane.",
+      "text": "This crane is about to lift itself. No bigger crane is coming.",
       "karaoke": [
         {
-          "word": "Adi",
+          "word": "This",
           "startFrame": 0,
-          "endFrame": 9
-        },
-        {
-          "word": "hangs",
-          "startFrame": 10,
-          "endFrame": 14
-        },
-        {
-          "word": "fifteen",
-          "startFrame": 15,
-          "endFrame": 28
-        },
-        {
-          "word": "tons",
-          "startFrame": 29,
-          "endFrame": 39
-        },
-        {
-          "word": "of",
-          "startFrame": 40,
-          "endFrame": 45
-        },
-        {
-          "word": "concrete",
-          "startFrame": 46,
-          "endFrame": 54
-        },
-        {
-          "word": "behind",
-          "startFrame": 55,
-          "endFrame": 63
-        },
-        {
-          "word": "his",
-          "startFrame": 64,
-          "endFrame": 69
-        },
-        {
-          "word": "crane.",
-          "startFrame": 70,
-          "endFrame": 75
-        }
-      ]
-    },
-    {
-      "text": "On purpose. It lifts nothing.",
-      "karaoke": [
-        {
-          "word": "On",
-          "startFrame": 92,
-          "endFrame": 93
-        },
-        {
-          "word": "purpose.",
-          "startFrame": 94,
-          "endFrame": 100
-        },
-        {
-          "word": "It",
-          "startFrame": 113,
-          "endFrame": 115
-        },
-        {
-          "word": "lifts",
-          "startFrame": 116,
-          "endFrame": 130
-        },
-        {
-          "word": "nothing.",
-          "startFrame": 131,
-          "endFrame": 145
-        }
-      ]
-    },
-    {
-      "text": "Two cranes. One tower. Winner takes the contract.",
-      "karaoke": [
-        {
-          "word": "Two",
-          "startFrame": 160,
-          "endFrame": 163
-        },
-        {
-          "word": "cranes.",
-          "startFrame": 164,
-          "endFrame": 171
-        },
-        {
-          "word": "One",
-          "startFrame": 182,
-          "endFrame": 184
-        },
-        {
-          "word": "tower.",
-          "startFrame": 185,
-          "endFrame": 192
-        },
-        {
-          "word": "Winner",
-          "startFrame": 206,
-          "endFrame": 209
-        },
-        {
-          "word": "takes",
-          "startFrame": 210,
-          "endFrame": 215
-        },
-        {
-          "word": "the",
-          "startFrame": 216,
-          "endFrame": 219
-        },
-        {
-          "word": "contract.",
-          "startFrame": 220,
-          "endFrame": 229
-        }
-      ]
-    },
-    {
-      "text": "The rival's crane is perfect. All muscle, no baggage.",
-      "karaoke": [
-        {
-          "word": "The",
-          "startFrame": 244,
-          "endFrame": 246
-        },
-        {
-          "word": "rival's",
-          "startFrame": 247,
-          "endFrame": 255
+          "endFrame": 6
         },
         {
           "word": "crane",
-          "startFrame": 256,
-          "endFrame": 260
+          "startFrame": 7,
+          "endFrame": 15
         },
         {
           "word": "is",
-          "startFrame": 261,
-          "endFrame": 264
+          "startFrame": 16,
+          "endFrame": 28
         },
         {
-          "word": "perfect.",
-          "startFrame": 265,
-          "endFrame": 275
+          "word": "about",
+          "startFrame": 29,
+          "endFrame": 35
         },
         {
-          "word": "All",
-          "startFrame": 285,
-          "endFrame": 288
+          "word": "to",
+          "startFrame": 36,
+          "endFrame": 40
         },
         {
-          "word": "muscle,",
-          "startFrame": 289,
-          "endFrame": 295
+          "word": "lift",
+          "startFrame": 41,
+          "endFrame": 49
         },
         {
-          "word": "no",
-          "startFrame": 304,
-          "endFrame": 307
+          "word": "itself.",
+          "startFrame": 50,
+          "endFrame": 61
         },
         {
-          "word": "baggage.",
-          "startFrame": 308,
+          "word": "No",
+          "startFrame": 76,
+          "endFrame": 84
+        },
+        {
+          "word": "bigger",
+          "startFrame": 85,
+          "endFrame": 94
+        },
+        {
+          "word": "crane",
+          "startFrame": 95,
+          "endFrame": 103
+        },
+        {
+          "word": "is",
+          "startFrame": 104,
+          "endFrame": 108
+        },
+        {
+          "word": "coming.",
+          "startFrame": 109,
+          "endFrame": 117
+        }
+      ]
+    },
+    {
+      "text": "So how does it grow, one section at a time?",
+      "karaoke": [
+        {
+          "word": "So",
+          "startFrame": 133,
+          "endFrame": 135
+        },
+        {
+          "word": "how",
+          "startFrame": 136,
+          "endFrame": 149
+        },
+        {
+          "word": "does",
+          "startFrame": 150,
+          "endFrame": 152
+        },
+        {
+          "word": "it",
+          "startFrame": 153,
+          "endFrame": 155
+        },
+        {
+          "word": "grow,",
+          "startFrame": 156,
+          "endFrame": 164
+        },
+        {
+          "word": "one",
+          "startFrame": 179,
+          "endFrame": 182
+        },
+        {
+          "word": "section",
+          "startFrame": 183,
+          "endFrame": 198
+        },
+        {
+          "word": "at",
+          "startFrame": 199,
+          "endFrame": 203
+        },
+        {
+          "word": "a",
+          "startFrame": 204,
+          "endFrame": 206
+        },
+        {
+          "word": "time?",
+          "startFrame": 207,
+          "endFrame": 214
+        }
+      ]
+    },
+    {
+      "text": "Around the top of the mast sits a steel cage.",
+      "karaoke": [
+        {
+          "word": "Around",
+          "startFrame": 229,
+          "endFrame": 232
+        },
+        {
+          "word": "the",
+          "startFrame": 233,
+          "endFrame": 237
+        },
+        {
+          "word": "top",
+          "startFrame": 238,
+          "endFrame": 246
+        },
+        {
+          "word": "of",
+          "startFrame": 247,
+          "endFrame": 251
+        },
+        {
+          "word": "the",
+          "startFrame": 252,
+          "endFrame": 255
+        },
+        {
+          "word": "mast",
+          "startFrame": 256,
+          "endFrame": 263
+        },
+        {
+          "word": "sits",
+          "startFrame": 264,
+          "endFrame": 279
+        },
+        {
+          "word": "a",
+          "startFrame": 280,
+          "endFrame": 287
+        },
+        {
+          "word": "steel",
+          "startFrame": 288,
+          "endFrame": 302
+        },
+        {
+          "word": "cage.",
+          "startFrame": 303,
           "endFrame": 316
         }
       ]
     },
     {
-      "text": "And the biggest beam is still coming.",
+      "text": "First, the whole top is unbolted from the mast.",
       "karaoke": [
         {
-          "word": "And",
-          "startFrame": 332,
-          "endFrame": 337
+          "word": "First,",
+          "startFrame": 334,
+          "endFrame": 340
         },
         {
           "word": "the",
-          "startFrame": 338,
-          "endFrame": 342
-        },
-        {
-          "word": "biggest",
-          "startFrame": 343,
-          "endFrame": 354
-        },
-        {
-          "word": "beam",
-          "startFrame": 355,
-          "endFrame": 363
-        },
-        {
-          "word": "is",
-          "startFrame": 364,
-          "endFrame": 374
-        },
-        {
-          "word": "still",
-          "startFrame": 375,
-          "endFrame": 385
-        },
-        {
-          "word": "coming.",
-          "startFrame": 386,
-          "endFrame": 397
-        }
-      ]
-    },
-    {
-      "text": "The boss laughs. \"Cranes lift. They don't seesaw.\"",
-      "karaoke": [
-        {
-          "word": "The",
-          "startFrame": 409,
-          "endFrame": 418
-        },
-        {
-          "word": "boss",
-          "startFrame": 419,
-          "endFrame": 428
-        },
-        {
-          "word": "laughs.",
-          "startFrame": 429,
-          "endFrame": 439
-        },
-        {
-          "word": "\"Cranes",
-          "startFrame": 440,
-          "endFrame": 449
-        },
-        {
-          "word": "lift.",
-          "startFrame": 450,
-          "endFrame": 459
-        },
-        {
-          "word": "They",
-          "startFrame": 460,
-          "endFrame": 469
-        },
-        {
-          "word": "don't",
-          "startFrame": 470,
-          "endFrame": 480
-        },
-        {
-          "word": "seesaw.\"",
-          "startFrame": 481,
-          "endFrame": 490
-        }
-      ]
-    },
-    {
-      "text": "The crew calls Adi's crane \"the seesaw.\"",
-      "karaoke": [
-        {
-          "word": "The",
-          "startFrame": 495,
-          "endFrame": 506
-        },
-        {
-          "word": "crew",
-          "startFrame": 507,
-          "endFrame": 517
-        },
-        {
-          "word": "calls",
-          "startFrame": 518,
-          "endFrame": 528
-        },
-        {
-          "word": "Adi's",
-          "startFrame": 529,
-          "endFrame": 539
-        },
-        {
-          "word": "crane",
-          "startFrame": 540,
-          "endFrame": 550
-        },
-        {
-          "word": "\"the",
-          "startFrame": 551,
-          "endFrame": 561
-        },
-        {
-          "word": "seesaw.\"",
-          "startFrame": 562,
-          "endFrame": 572
-        }
-      ]
-    },
-    {
-      "text": "Adi says nothing. He adds another block.",
-      "karaoke": [
-        {
-          "word": "Adi",
-          "startFrame": 580,
-          "endFrame": 585
-        },
-        {
-          "word": "says",
-          "startFrame": 586,
-          "endFrame": 591
-        },
-        {
-          "word": "nothing.",
-          "startFrame": 592,
-          "endFrame": 604
-        },
-        {
-          "word": "He",
-          "startFrame": 615,
-          "endFrame": 617
-        },
-        {
-          "word": "adds",
-          "startFrame": 618,
-          "endFrame": 625
-        },
-        {
-          "word": "another",
-          "startFrame": 626,
-          "endFrame": 635
-        },
-        {
-          "word": "block.",
-          "startFrame": 636,
-          "endFrame": 645
-        }
-      ]
-    },
-    {
-      "text": "The perfect crane lifts beam after beam.",
-      "karaoke": [
-        {
-          "word": "The",
-          "startFrame": 660,
-          "endFrame": 661
-        },
-        {
-          "word": "perfect",
-          "startFrame": 662,
-          "endFrame": 673
-        },
-        {
-          "word": "crane",
-          "startFrame": 674,
-          "endFrame": 682
-        },
-        {
-          "word": "lifts",
-          "startFrame": 683,
-          "endFrame": 691
-        },
-        {
-          "word": "beam",
-          "startFrame": 692,
-          "endFrame": 703
-        },
-        {
-          "word": "after",
-          "startFrame": 704,
-          "endFrame": 716
-        },
-        {
-          "word": "beam.",
-          "startFrame": 717,
-          "endFrame": 724
-        }
-      ]
-    },
-    {
-      "text": "Twice as fast. Twice as heavy.",
-      "karaoke": [
-        {
-          "word": "Twice",
-          "startFrame": 742,
-          "endFrame": 748
-        },
-        {
-          "word": "as",
-          "startFrame": 749,
-          "endFrame": 756
-        },
-        {
-          "word": "fast.",
-          "startFrame": 757,
-          "endFrame": 762
-        },
-        {
-          "word": "Twice",
-          "startFrame": 777,
-          "endFrame": 785
-        },
-        {
-          "word": "as",
-          "startFrame": 786,
-          "endFrame": 792
-        },
-        {
-          "word": "heavy.",
-          "startFrame": 793,
-          "endFrame": 797
-        }
-      ]
-    },
-    {
-      "text": "The crowd cheers for the perfect crane.",
-      "karaoke": [
-        {
-          "word": "The",
-          "startFrame": 807,
-          "endFrame": 817
-        },
-        {
-          "word": "crowd",
-          "startFrame": 818,
-          "endFrame": 827
-        },
-        {
-          "word": "cheers",
-          "startFrame": 828,
-          "endFrame": 837
-        },
-        {
-          "word": "for",
-          "startFrame": 838,
-          "endFrame": 848
-        },
-        {
-          "word": "the",
-          "startFrame": 849,
-          "endFrame": 858
-        },
-        {
-          "word": "perfect",
-          "startFrame": 859,
-          "endFrame": 868
-        },
-        {
-          "word": "crane.",
-          "startFrame": 869,
-          "endFrame": 879
-        }
-      ]
-    },
-    {
-      "text": "Adi's crane creeps. Slow and steady.",
-      "karaoke": [
-        {
-          "word": "Adi's",
-          "startFrame": 884,
-          "endFrame": 897
-        },
-        {
-          "word": "crane",
-          "startFrame": 898,
-          "endFrame": 910
-        },
-        {
-          "word": "creeps.",
-          "startFrame": 911,
-          "endFrame": 924
-        },
-        {
-          "word": "Slow",
-          "startFrame": 925,
-          "endFrame": 937
-        },
-        {
-          "word": "and",
-          "startFrame": 938,
-          "endFrame": 951
-        },
-        {
-          "word": "steady.",
-          "startFrame": 952,
-          "endFrame": 964
-        }
-      ]
-    },
-    {
-      "text": "By lunch, nobody watches Adi anymore.",
-      "karaoke": [
-        {
-          "word": "By",
-          "startFrame": 973,
-          "endFrame": 975
-        },
-        {
-          "word": "lunch,",
-          "startFrame": 976,
-          "endFrame": 982
-        },
-        {
-          "word": "nobody",
-          "startFrame": 991,
-          "endFrame": 1000
-        },
-        {
-          "word": "watches",
-          "startFrame": 1001,
-          "endFrame": 1012
-        },
-        {
-          "word": "Adi",
-          "startFrame": 1013,
-          "endFrame": 1024
-        },
-        {
-          "word": "anymore.",
-          "startFrame": 1025,
-          "endFrame": 1035
-        }
-      ]
-    },
-    {
-      "text": "So Adi balances a ruler on a cup.",
-      "karaoke": [
-        {
-          "word": "So",
-          "startFrame": 1048,
-          "endFrame": 1051
-        },
-        {
-          "word": "Adi",
-          "startFrame": 1052,
-          "endFrame": 1071
-        },
-        {
-          "word": "balances",
-          "startFrame": 1072,
-          "endFrame": 1084
-        },
-        {
-          "word": "a",
-          "startFrame": 1085,
-          "endFrame": 1090
-        },
-        {
-          "word": "ruler",
-          "startFrame": 1091,
-          "endFrame": 1099
-        },
-        {
-          "word": "on",
-          "startFrame": 1100,
-          "endFrame": 1110
-        },
-        {
-          "word": "a",
-          "startFrame": 1111,
-          "endFrame": 1113
-        },
-        {
-          "word": "cup.",
-          "startFrame": 1114,
-          "endFrame": 1118
-        }
-      ]
-    },
-    {
-      "text": "One coin on the end. It crashes down.",
-      "karaoke": [
-        {
-          "word": "One",
-          "startFrame": 1133,
-          "endFrame": 1138
-        },
-        {
-          "word": "coin",
-          "startFrame": 1139,
-          "endFrame": 1144
-        },
-        {
-          "word": "on",
-          "startFrame": 1145,
-          "endFrame": 1149
-        },
-        {
-          "word": "the",
-          "startFrame": 1150,
-          "endFrame": 1152
-        },
-        {
-          "word": "end.",
-          "startFrame": 1153,
-          "endFrame": 1159
-        },
-        {
-          "word": "It",
-          "startFrame": 1168,
-          "endFrame": 1170
-        },
-        {
-          "word": "crashes",
-          "startFrame": 1171,
-          "endFrame": 1183
-        },
-        {
-          "word": "down.",
-          "startFrame": 1184,
-          "endFrame": 1193
-        }
-      ]
-    },
-    {
-      "text": "One coin behind. It floats, perfectly still.",
-      "karaoke": [
-        {
-          "word": "One",
-          "startFrame": 1207,
-          "endFrame": 1211
-        },
-        {
-          "word": "coin",
-          "startFrame": 1212,
-          "endFrame": 1219
-        },
-        {
-          "word": "behind.",
-          "startFrame": 1220,
-          "endFrame": 1230
-        },
-        {
-          "word": "It",
-          "startFrame": 1241,
-          "endFrame": 1244
-        },
-        {
-          "word": "floats,",
-          "startFrame": 1245,
-          "endFrame": 1255
-        },
-        {
-          "word": "perfectly",
-          "startFrame": 1256,
-          "endFrame": 1280
-        },
-        {
-          "word": "still.",
-          "startFrame": 1281,
-          "endFrame": 1291
-        }
-      ]
-    },
-    {
-      "text": "\"Cute trick,\" the boss snorts.",
-      "karaoke": [
-        {
-          "word": "\"Cute",
-          "startFrame": 1304,
-          "endFrame": 1310
-        },
-        {
-          "word": "trick,\"",
-          "startFrame": 1311,
-          "endFrame": 1320
-        },
-        {
-          "word": "the",
-          "startFrame": 1329,
-          "endFrame": 1330
-        },
-        {
-          "word": "boss",
-          "startFrame": 1331,
-          "endFrame": 1336
-        },
-        {
-          "word": "snorts.",
-          "startFrame": 1337,
-          "endFrame": 1347
-        }
-      ]
-    },
-    {
-      "text": "Adi stacks coin after coin. Still floating.",
-      "karaoke": [
-        {
-          "word": "Adi",
-          "startFrame": 1363,
-          "endFrame": 1371
-        },
-        {
-          "word": "stacks",
-          "startFrame": 1372,
-          "endFrame": 1378
-        },
-        {
-          "word": "coin",
-          "startFrame": 1379,
-          "endFrame": 1390
-        },
-        {
-          "word": "after",
-          "startFrame": 1391,
-          "endFrame": 1398
-        },
-        {
-          "word": "coin.",
-          "startFrame": 1399,
-          "endFrame": 1405
-        },
-        {
-          "word": "Still",
-          "startFrame": 1415,
-          "endFrame": 1424
-        },
-        {
-          "word": "floating.",
-          "startFrame": 1425,
-          "endFrame": 1436
-        }
-      ]
-    },
-    {
-      "text": "Meanwhile, the biggest beam finally arrives.",
-      "karaoke": [
-        {
-          "word": "Meanwhile,",
-          "startFrame": 1452,
-          "endFrame": 1460
-        },
-        {
-          "word": "the",
-          "startFrame": 1470,
-          "endFrame": 1471
-        },
-        {
-          "word": "biggest",
-          "startFrame": 1472,
-          "endFrame": 1483
-        },
-        {
-          "word": "beam",
-          "startFrame": 1484,
-          "endFrame": 1491
-        },
-        {
-          "word": "finally",
-          "startFrame": 1492,
-          "endFrame": 1511
-        },
-        {
-          "word": "arrives.",
-          "startFrame": 1512,
-          "endFrame": 1523
-        }
-      ]
-    },
-    {
-      "text": "The perfect crane hooks it at the very tip.",
-      "karaoke": [
-        {
-          "word": "The",
-          "startFrame": 1538,
-          "endFrame": 1542
-        },
-        {
-          "word": "perfect",
-          "startFrame": 1543,
-          "endFrame": 1554
-        },
-        {
-          "word": "crane",
-          "startFrame": 1555,
-          "endFrame": 1563
-        },
-        {
-          "word": "hooks",
-          "startFrame": 1564,
-          "endFrame": 1576
-        },
-        {
-          "word": "it",
-          "startFrame": 1577,
-          "endFrame": 1581
-        },
-        {
-          "word": "at",
-          "startFrame": 1582,
-          "endFrame": 1584
-        },
-        {
-          "word": "the",
-          "startFrame": 1585,
-          "endFrame": 1587
-        },
-        {
-          "word": "very",
-          "startFrame": 1588,
-          "endFrame": 1598
-        },
-        {
-          "word": "tip.",
-          "startFrame": 1599,
-          "endFrame": 1606
-        }
-      ]
-    },
-    {
-      "text": "The cable screams. The tower groans.",
-      "karaoke": [
-        {
-          "word": "The",
-          "startFrame": 1619,
-          "endFrame": 1632
-        },
-        {
-          "word": "cable",
-          "startFrame": 1633,
-          "endFrame": 1645
-        },
-        {
-          "word": "screams.",
-          "startFrame": 1646,
-          "endFrame": 1658
-        },
-        {
-          "word": "The",
-          "startFrame": 1659,
-          "endFrame": 1672
-        },
-        {
-          "word": "tower",
-          "startFrame": 1673,
-          "endFrame": 1685
-        },
-        {
-          "word": "groans.",
-          "startFrame": 1686,
-          "endFrame": 1698
-        }
-      ]
-    },
-    {
-      "text": "Adi's crane lifts its beam without a wobble.",
-      "karaoke": [
-        {
-          "word": "Adi's",
-          "startFrame": 1716,
-          "endFrame": 1721
-        },
-        {
-          "word": "crane",
-          "startFrame": 1722,
-          "endFrame": 1732
-        },
-        {
-          "word": "lifts",
-          "startFrame": 1733,
-          "endFrame": 1739
-        },
-        {
-          "word": "its",
-          "startFrame": 1740,
-          "endFrame": 1746
-        },
-        {
-          "word": "beam",
-          "startFrame": 1747,
-          "endFrame": 1762
-        },
-        {
-          "word": "without",
-          "startFrame": 1763,
-          "endFrame": 1767
-        },
-        {
-          "word": "a",
-          "startFrame": 1768,
-          "endFrame": 1776
-        },
-        {
-          "word": "wobble.",
-          "startFrame": 1783,
-          "endFrame": 1788
-        }
-      ]
-    },
-    {
-      "text": "The perfect crane lifts, and its feet leave the ground.",
-      "karaoke": [
-        {
-          "word": "The",
-          "startFrame": 1785,
-          "endFrame": 1792
-        },
-        {
-          "word": "perfect",
-          "startFrame": 1793,
-          "endFrame": 1801
-        },
-        {
-          "word": "crane",
-          "startFrame": 1802,
-          "endFrame": 1810
-        },
-        {
-          "word": "lifts,",
-          "startFrame": 1811,
-          "endFrame": 1819
-        },
-        {
-          "word": "and",
-          "startFrame": 1820,
-          "endFrame": 1827
-        },
-        {
-          "word": "its",
-          "startFrame": 1828,
-          "endFrame": 1836
-        },
-        {
-          "word": "feet",
-          "startFrame": 1837,
-          "endFrame": 1845
-        },
-        {
-          "word": "leave",
-          "startFrame": 1846,
-          "endFrame": 1853
-        },
-        {
-          "word": "the",
-          "startFrame": 1854,
-          "endFrame": 1862
-        },
-        {
-          "word": "ground.",
-          "startFrame": 1863,
-          "endFrame": 1871
-        }
-      ]
-    },
-    {
-      "text": "The whole tower tips toward the street.",
-      "karaoke": [
-        {
-          "word": "The",
-          "startFrame": 1878,
-          "endFrame": 1882
+          "startFrame": 351,
+          "endFrame": 355
         },
         {
           "word": "whole",
-          "startFrame": 1883,
-          "endFrame": 1888
+          "startFrame": 356,
+          "endFrame": 364
         },
         {
-          "word": "tower",
-          "startFrame": 1889,
-          "endFrame": 1900
+          "word": "top",
+          "startFrame": 365,
+          "endFrame": 374
         },
         {
-          "word": "tips",
-          "startFrame": 1901,
-          "endFrame": 1912
+          "word": "is",
+          "startFrame": 375,
+          "endFrame": 387
         },
         {
-          "word": "toward",
-          "startFrame": 1913,
-          "endFrame": 1921
+          "word": "unbolted",
+          "startFrame": 388,
+          "endFrame": 409
+        },
+        {
+          "word": "from",
+          "startFrame": 410,
+          "endFrame": 414
         },
         {
           "word": "the",
-          "startFrame": 1922,
-          "endFrame": 1926
+          "startFrame": 415,
+          "endFrame": 418
         },
         {
-          "word": "street.",
-          "startFrame": 1927,
-          "endFrame": 1932
+          "word": "mast.",
+          "startFrame": 419,
+          "endFrame": 424
+        }
+      ]
+    },
+    {
+      "text": "It can weigh a hundred tons, so it must balance perfectly.",
+      "karaoke": [
+        {
+          "word": "It",
+          "startFrame": 443,
+          "endFrame": 453
+        },
+        {
+          "word": "can",
+          "startFrame": 454,
+          "endFrame": 465
+        },
+        {
+          "word": "weigh",
+          "startFrame": 466,
+          "endFrame": 476
+        },
+        {
+          "word": "a",
+          "startFrame": 477,
+          "endFrame": 488
+        },
+        {
+          "word": "hundred",
+          "startFrame": 489,
+          "endFrame": 500
+        },
+        {
+          "word": "tons,",
+          "startFrame": 501,
+          "endFrame": 511
+        },
+        {
+          "word": "so",
+          "startFrame": 512,
+          "endFrame": 523
+        },
+        {
+          "word": "it",
+          "startFrame": 524,
+          "endFrame": 534
+        },
+        {
+          "word": "must",
+          "startFrame": 535,
+          "endFrame": 546
+        },
+        {
+          "word": "balance",
+          "startFrame": 547,
+          "endFrame": 557
+        },
+        {
+          "word": "perfectly.",
+          "startFrame": 558,
+          "endFrame": 569
+        }
+      ]
+    },
+    {
+      "text": "The trolley is parked at exactly the right spot.",
+      "karaoke": [
+        {
+          "word": "The",
+          "startFrame": 577,
+          "endFrame": 580
+        },
+        {
+          "word": "trolley",
+          "startFrame": 581,
+          "endFrame": 590
+        },
+        {
+          "word": "is",
+          "startFrame": 591,
+          "endFrame": 594
+        },
+        {
+          "word": "parked",
+          "startFrame": 595,
+          "endFrame": 601
+        },
+        {
+          "word": "at",
+          "startFrame": 602,
+          "endFrame": 609
+        },
+        {
+          "word": "exactly",
+          "startFrame": 610,
+          "endFrame": 631
+        },
+        {
+          "word": "the",
+          "startFrame": 632,
+          "endFrame": 645
+        },
+        {
+          "word": "right",
+          "startFrame": 646,
+          "endFrame": 651
+        },
+        {
+          "word": "spot.",
+          "startFrame": 652,
+          "endFrame": 661
+        }
+      ]
+    },
+    {
+      "text": "A hydraulic ram inside the cage pushes it upward.",
+      "karaoke": [
+        {
+          "word": "A",
+          "startFrame": 679,
+          "endFrame": 681
+        },
+        {
+          "word": "hydraulic",
+          "startFrame": 682,
+          "endFrame": 694
+        },
+        {
+          "word": "ram",
+          "startFrame": 695,
+          "endFrame": 706
+        },
+        {
+          "word": "inside",
+          "startFrame": 707,
+          "endFrame": 721
+        },
+        {
+          "word": "the",
+          "startFrame": 722,
+          "endFrame": 729
+        },
+        {
+          "word": "cage",
+          "startFrame": 730,
+          "endFrame": 736
+        },
+        {
+          "word": "pushes",
+          "startFrame": 737,
+          "endFrame": 753
+        },
+        {
+          "word": "it",
+          "startFrame": 754,
+          "endFrame": 760
+        },
+        {
+          "word": "upward.",
+          "startFrame": 761,
+          "endFrame": 771
+        }
+      ]
+    },
+    {
+      "text": "A gap opens in the mast, one section tall.",
+      "karaoke": [
+        {
+          "word": "A",
+          "startFrame": 787,
+          "endFrame": 797
+        },
+        {
+          "word": "gap",
+          "startFrame": 798,
+          "endFrame": 807
+        },
+        {
+          "word": "opens",
+          "startFrame": 808,
+          "endFrame": 817
+        },
+        {
+          "word": "in",
+          "startFrame": 818,
+          "endFrame": 828
+        },
+        {
+          "word": "the",
+          "startFrame": 829,
+          "endFrame": 838
+        },
+        {
+          "word": "mast,",
+          "startFrame": 839,
+          "endFrame": 849
+        },
+        {
+          "word": "one",
+          "startFrame": 850,
+          "endFrame": 859
+        },
+        {
+          "word": "section",
+          "startFrame": 860,
+          "endFrame": 869
+        },
+        {
+          "word": "tall.",
+          "startFrame": 870,
+          "endFrame": 880
+        }
+      ]
+    },
+    {
+      "text": "The new section rolls in on a rail.",
+      "karaoke": [
+        {
+          "word": "The",
+          "startFrame": 887,
+          "endFrame": 897
+        },
+        {
+          "word": "new",
+          "startFrame": 898,
+          "endFrame": 908
+        },
+        {
+          "word": "section",
+          "startFrame": 909,
+          "endFrame": 920
+        },
+        {
+          "word": "rolls",
+          "startFrame": 921,
+          "endFrame": 931
+        },
+        {
+          "word": "in",
+          "startFrame": 932,
+          "endFrame": 942
+        },
+        {
+          "word": "on",
+          "startFrame": 943,
+          "endFrame": 953
+        },
+        {
+          "word": "a",
+          "startFrame": 954,
+          "endFrame": 965
+        },
+        {
+          "word": "rail.",
+          "startFrame": 966,
+          "endFrame": 976
+        }
+      ]
+    },
+    {
+      "text": "It is pinned in place, top and bottom.",
+      "karaoke": [
+        {
+          "word": "It",
+          "startFrame": 985,
+          "endFrame": 987
+        },
+        {
+          "word": "is",
+          "startFrame": 988,
+          "endFrame": 996
+        },
+        {
+          "word": "pinned",
+          "startFrame": 997,
+          "endFrame": 1007
+        },
+        {
+          "word": "in",
+          "startFrame": 1008,
+          "endFrame": 1015
+        },
+        {
+          "word": "place,",
+          "startFrame": 1016,
+          "endFrame": 1026
+        },
+        {
+          "word": "top",
+          "startFrame": 1039,
+          "endFrame": 1045
+        },
+        {
+          "word": "and",
+          "startFrame": 1046,
+          "endFrame": 1056
+        },
+        {
+          "word": "bottom.",
+          "startFrame": 1057,
+          "endFrame": 1068
+        }
+      ]
+    },
+    {
+      "text": "The ram lets go. The crane stands taller.",
+      "karaoke": [
+        {
+          "word": "The",
+          "startFrame": 1084,
+          "endFrame": 1086
+        },
+        {
+          "word": "ram",
+          "startFrame": 1087,
+          "endFrame": 1095
+        },
+        {
+          "word": "lets",
+          "startFrame": 1096,
+          "endFrame": 1104
+        },
+        {
+          "word": "go.",
+          "startFrame": 1105,
+          "endFrame": 1114
+        },
+        {
+          "word": "The",
+          "startFrame": 1129,
+          "endFrame": 1133
+        },
+        {
+          "word": "crane",
+          "startFrame": 1134,
+          "endFrame": 1145
+        },
+        {
+          "word": "stands",
+          "startFrame": 1146,
+          "endFrame": 1160
+        },
+        {
+          "word": "taller.",
+          "startFrame": 1161,
+          "endFrame": 1176
+        }
+      ]
+    },
+    {
+      "text": "Repeat, and the crane climbs with the building.",
+      "karaoke": [
+        {
+          "word": "Repeat,",
+          "startFrame": 1192,
+          "endFrame": 1199
+        },
+        {
+          "word": "and",
+          "startFrame": 1216,
+          "endFrame": 1218
+        },
+        {
+          "word": "the",
+          "startFrame": 1219,
+          "endFrame": 1225
+        },
+        {
+          "word": "crane",
+          "startFrame": 1226,
+          "endFrame": 1236
+        },
+        {
+          "word": "climbs",
+          "startFrame": 1237,
+          "endFrame": 1256
+        },
+        {
+          "word": "with",
+          "startFrame": 1257,
+          "endFrame": 1266
+        },
+        {
+          "word": "the",
+          "startFrame": 1267,
+          "endFrame": 1272
+        },
+        {
+          "word": "building.",
+          "startFrame": 1273,
+          "endFrame": 1284
+        }
+      ]
+    },
+    {
+      "text": "Next time you see one, look for the cage.",
+      "karaoke": [
+        {
+          "word": "Next",
+          "startFrame": 1298,
+          "endFrame": 1306
+        },
+        {
+          "word": "time",
+          "startFrame": 1307,
+          "endFrame": 1312
+        },
+        {
+          "word": "you",
+          "startFrame": 1313,
+          "endFrame": 1315
+        },
+        {
+          "word": "see",
+          "startFrame": 1316,
+          "endFrame": 1321
+        },
+        {
+          "word": "one,",
+          "startFrame": 1322,
+          "endFrame": 1330
+        },
+        {
+          "word": "look",
+          "startFrame": 1340,
+          "endFrame": 1346
+        },
+        {
+          "word": "for",
+          "startFrame": 1347,
+          "endFrame": 1352
+        },
+        {
+          "word": "the",
+          "startFrame": 1353,
+          "endFrame": 1356
+        },
+        {
+          "word": "cage.",
+          "startFrame": 1357,
+          "endFrame": 1367
         }
       ]
     }
   ],
-  "niche": "WHAT IF",
   "shots": [
     {
-      "anim": null,
-      "camera": {
-        "from": [
-          -38,
-          34,
-          52
-        ],
-        "lookFrom": [
-          -9,
-          38,
-          0
-        ],
-        "lookTo": [
-          -10,
-          37,
-          0
-        ],
-        "to": [
-          -26,
-          30,
-          40
-        ]
-      },
-      "char": "char-adi-point",
-      "charPos": "BL",
       "line": 0,
-      "set": "set-crane-hero",
-      "startFrame": 0,
-      "endFrame": 87
-    },
-    {
-      "anim": null,
+      "set": "set-climb-wide",
       "camera": {
         "from": [
-          -24,
-          40,
-          30
-        ],
-        "lookFrom": [
-          -11,
-          39,
-          0
-        ],
-        "lookTo": [
-          -11,
-          39,
-          0
-        ],
-        "to": [
-          -19,
-          39,
-          22
-        ]
-      },
-      "char": null,
-      "charPos": null,
-      "line": 1,
-      "set": "set-crane-hero",
-      "startFrame": 88,
-      "endFrame": 157
-    },
-    {
-      "anim": null,
-      "camera": {
-        "from": [
-          0,
-          18,
-          105
-        ],
-        "lookFrom": [
-          0,
-          22,
-          -6
-        ],
-        "lookTo": [
-          0,
-          22,
-          -6
-        ],
-        "to": [
-          0,
-          34,
-          95
-        ]
-      },
-      "char": null,
-      "charPos": null,
-      "line": 2,
-      "set": "set-site-wide",
-      "startFrame": 158,
-      "endFrame": 241
-    },
-    {
-      "anim": null,
-      "camera": {
-        "from": [
-          30,
           26,
+          10,
           58
         ],
+        "to": [
+          22,
+          14,
+          50
+        ],
         "lookFrom": [
-          10,
+          6,
+          20,
+          0
+        ],
+        "lookTo": [
+          4,
+          23,
+          0
+        ]
+      },
+      "char": null,
+      "charPos": null,
+      "anim": null,
+      "startFrame": 0,
+      "endFrame": 130
+    },
+    {
+      "line": 1,
+      "set": "set-climb-wide",
+      "camera": {
+        "from": [
+          -30,
+          16,
+          52
+        ],
+        "to": [
+          -24,
+          20,
+          46
+        ],
+        "lookFrom": [
+          2,
           24,
           0
         ],
         "lookTo": [
-          10,
-          24,
+          2,
+          25,
           0
+        ]
+      },
+      "char": null,
+      "charPos": null,
+      "anim": null,
+      "startFrame": 131,
+      "endFrame": 226
+    },
+    {
+      "line": 2,
+      "set": "set-climb-close",
+      "camera": {
+        "from": [
+          13,
+          26,
+          20
+        ],
+        "to": [
+          11,
+          27,
+          17
+        ],
+        "lookFrom": [
+          0,
+          22,
+          0
+        ],
+        "lookTo": [
+          0,
+          23,
+          0
+        ]
+      },
+      "char": null,
+      "charPos": null,
+      "anim": null,
+      "startFrame": 227,
+      "endFrame": 334
+    },
+    {
+      "line": 3,
+      "set": "set-climb-close",
+      "camera": {
+        "from": [
+          9,
+          27,
+          14
         ],
         "to": [
           8,
-          30,
-          52
-        ]
-      },
-      "char": null,
-      "charPos": null,
-      "line": 3,
-      "set": "set-crane-rival",
-      "startFrame": 242,
-      "endFrame": 329
-    },
-    {
-      "anim": null,
-      "camera": {
-        "from": [
-          -16,
-          6,
-          26
+          27.5,
+          12.5
         ],
         "lookFrom": [
-          2,
-          3,
+          0,
+          24.5,
           0
         ],
         "lookTo": [
-          2,
-          3,
+          0,
+          24.5,
           0
-        ],
-        "to": [
-          -8,
-          5,
-          19
         ]
       },
       "char": null,
       "charPos": null,
+      "anim": "unbolt",
+      "startFrame": 335,
+      "endFrame": 442
+    },
+    {
       "line": 4,
-      "set": "set-beam",
-      "startFrame": 330,
-      "endFrame": 408
-    },
-    {
-      "anim": null,
+      "set": "set-climb-close",
       "camera": {
         "from": [
-          -20,
-          4,
-          70
-        ],
-        "lookFrom": [
-          0,
-          26,
-          -4
-        ],
-        "lookTo": [
-          0,
-          26,
-          -4
-        ],
-        "to": [
-          -14,
-          6,
-          58
-        ]
-      },
-      "char": "char-boss-laugh",
-      "charPos": "BR",
-      "line": 5,
-      "set": "set-site-wide",
-      "startFrame": 409,
-      "endFrame": 494
-    },
-    {
-      "anim": null,
-      "camera": {
-        "from": [
-          -34,
-          36,
-          48
-        ],
-        "lookFrom": [
-          -10,
-          37,
-          0
-        ],
-        "lookTo": [
-          -10,
-          37,
-          0
-        ],
-        "to": [
-          -22,
-          34,
-          44
-        ]
-      },
-      "char": "char-crew-cheer",
-      "charPos": "BL",
-      "line": 6,
-      "set": "set-crane-hero",
-      "startFrame": 495,
-      "endFrame": 576
-    },
-    {
-      "anim": null,
-      "camera": {
-        "from": [
-          -22,
-          38,
+          20,
+          30,
           34
         ],
-        "lookFrom": [
-          -11,
-          38,
-          0
-        ],
-        "lookTo": [
-          -11,
-          38,
-          0
-        ],
         "to": [
-          -17,
-          38,
-          26
-        ]
-      },
-      "char": "char-adi-push",
-      "charPos": "BL",
-      "line": 7,
-      "set": "set-crane-hero",
-      "startFrame": 577,
-      "endFrame": 656
-    },
-    {
-      "anim": null,
-      "camera": {
-        "from": [
-          26,
-          8,
-          50
-        ],
-        "lookFrom": [
           18,
-          26,
-          0
-        ],
-        "lookTo": [
-          20,
-          34,
-          0
-        ],
-        "to": [
-          24,
           30,
-          46
-        ]
-      },
-      "char": null,
-      "charPos": null,
-      "line": 8,
-      "set": "set-crane-rival",
-      "startFrame": 657,
-      "endFrame": 739
-    },
-    {
-      "anim": null,
-      "camera": {
-        "from": [
-          -26,
-          30,
-          92
-        ],
-        "lookFrom": [
-          0,
-          24,
-          -4
-        ],
-        "lookTo": [
-          0,
-          24,
-          -4
-        ],
-        "to": [
-          26,
-          30,
-          92
-        ]
-      },
-      "char": null,
-      "charPos": null,
-      "line": 9,
-      "set": "set-site-wide",
-      "startFrame": 740,
-      "endFrame": 806
-    },
-    {
-      "anim": null,
-      "camera": {
-        "from": [
-          6,
-          3,
-          52
-        ],
-        "lookFrom": [
-          14,
-          30,
-          0
-        ],
-        "lookTo": [
-          14,
-          30,
-          0
-        ],
-        "to": [
-          10,
-          5,
-          42
-        ]
-      },
-      "char": "char-crew-cheer",
-      "charPos": "BL",
-      "line": 10,
-      "set": "set-crane-rival",
-      "startFrame": 807,
-      "endFrame": 883
-    },
-    {
-      "anim": null,
-      "camera": {
-        "from": [
-          20,
-          24,
-          60
-        ],
-        "lookFrom": [
-          8,
-          26,
-          0
-        ],
-        "lookTo": [
-          8,
-          26,
-          0
-        ],
-        "to": [
-          16,
-          23,
-          50
-        ]
-      },
-      "char": null,
-      "charPos": null,
-      "line": 11,
-      "set": "set-crane-hero",
-      "startFrame": 884,
-      "endFrame": 969
-    },
-    {
-      "anim": null,
-      "camera": {
-        "from": [
-          14,
-          20,
-          58
-        ],
-        "lookFrom": [
-          6,
-          22,
-          0
-        ],
-        "lookTo": [
-          6,
-          22,
-          0
-        ],
-        "to": [
-          22,
-          26,
-          84
-        ]
-      },
-      "char": "char-adi-folded",
-      "charPos": "BL",
-      "line": 12,
-      "set": "set-crane-hero",
-      "startFrame": 970,
-      "endFrame": 1045
-    },
-    {
-      "anim": null,
-      "camera": {
-        "from": [
-          0.55,
-          1.35,
-          1.15
-        ],
-        "lookFrom": [
-          0,
-          0.95,
-          0
-        ],
-        "lookTo": [
-          0,
-          0.95,
-          0
-        ],
-        "to": [
-          0.4,
-          1.25,
-          0.85
-        ]
-      },
-      "char": "char-adi-table",
-      "charPos": "BL",
-      "line": 13,
-      "set": "set-proof-a",
-      "startFrame": 1046,
-      "endFrame": 1130
-    },
-    {
-      "anim": "ruler-crash",
-      "camera": {
-        "from": [
-          0.4,
-          1.25,
-          0.85
-        ],
-        "lookFrom": [
-          0.05,
-          0.92,
-          0
-        ],
-        "lookTo": [
-          0.05,
-          0.92,
-          0
-        ],
-        "to": [
-          0.34,
-          1.18,
-          0.72
-        ]
-      },
-      "char": null,
-      "charPos": null,
-      "line": 14,
-      "set": "set-proof-a",
-      "startFrame": 1131,
-      "endFrame": 1204
-    },
-    {
-      "anim": null,
-      "camera": {
-        "from": [
-          0.45,
-          1.28,
-          0.9
-        ],
-        "lookFrom": [
-          -0.02,
-          0.95,
-          0
-        ],
-        "lookTo": [
-          -0.02,
-          0.95,
-          0
-        ],
-        "to": [
-          0.36,
-          1.2,
-          0.74
-        ]
-      },
-      "char": null,
-      "charPos": null,
-      "line": 15,
-      "set": "set-proof-b",
-      "startFrame": 1205,
-      "endFrame": 1301
-    },
-    {
-      "anim": null,
-      "camera": {
-        "from": [
-          0.7,
-          1.5,
-          1.5
-        ],
-        "lookFrom": [
-          0,
-          0.95,
-          0
-        ],
-        "lookTo": [
-          0,
-          0.95,
-          0
-        ],
-        "to": [
-          0.6,
-          1.4,
-          1.3
-        ]
-      },
-      "char": "char-boss-snort",
-      "charPos": "BR",
-      "line": 16,
-      "set": "set-proof-b",
-      "startFrame": 1302,
-      "endFrame": 1360
-    },
-    {
-      "anim": null,
-      "camera": {
-        "from": [
-          -0.45,
-          1.2,
-          0.8
-        ],
-        "lookFrom": [
-          -0.18,
-          0.96,
-          0
-        ],
-        "lookTo": [
-          -0.18,
-          0.96,
-          0
-        ],
-        "to": [
-          -0.36,
-          1.14,
-          0.64
-        ]
-      },
-      "char": "char-adi-smile",
-      "charPos": "BR",
-      "line": 17,
-      "set": "set-proof-c",
-      "startFrame": 1361,
-      "endFrame": 1449
-    },
-    {
-      "anim": null,
-      "camera": {
-        "from": [
-          18,
-          7,
           30
         ],
         "lookFrom": [
-          0,
-          3.5,
+          2,
+          26,
           0
         ],
         "lookTo": [
-          0,
-          3.5,
+          2,
+          26,
           0
-        ],
-        "to": [
-          -6,
-          6,
-          26
         ]
       },
       "char": null,
       "charPos": null,
-      "line": 18,
-      "set": "set-beam",
-      "startFrame": 1450,
-      "endFrame": 1537
+      "anim": "balance",
+      "startFrame": 443,
+      "endFrame": 575
     },
     {
-      "anim": null,
+      "line": 5,
+      "set": "set-climb-close",
       "camera": {
         "from": [
+          24,
           28,
+          22
+        ],
+        "to": [
+          21,
           28,
-          36
+          19
         ],
         "lookFrom": [
-          35,
-          34,
+          14,
+          23,
           0
         ],
         "lookTo": [
-          35,
-          34,
+          11,
+          23,
           0
-        ],
-        "to": [
-          32,
-          33,
-          27
         ]
       },
       "char": null,
       "charPos": null,
-      "line": 19,
-      "set": "set-crane-rival",
-      "startFrame": 1538,
-      "endFrame": 1618
+      "anim": "trolley",
+      "startFrame": 576,
+      "endFrame": 676
     },
     {
-      "anim": "shake",
+      "line": 6,
+      "set": "set-climb-close",
       "camera": {
         "from": [
-          10,
-          40,
-          26
+          12,
+          27,
+          19
+        ],
+        "to": [
+          11,
+          30,
+          17
         ],
         "lookFrom": [
-          4,
-          42,
+          0,
+          24,
           0
         ],
         "lookTo": [
-          4,
-          42,
+          0,
+          27,
           0
+        ]
+      },
+      "char": null,
+      "charPos": null,
+      "anim": "jack",
+      "startFrame": 677,
+      "endFrame": 786
+    },
+    {
+      "line": 7,
+      "set": "set-climb-close",
+      "camera": {
+        "from": [
+          8.5,
+          29,
+          13
+        ],
+        "to": [
+          7.5,
+          29.5,
+          11.5
+        ],
+        "lookFrom": [
+          0,
+          27,
+          0
+        ],
+        "lookTo": [
+          0,
+          27,
+          0
+        ]
+      },
+      "char": null,
+      "charPos": null,
+      "anim": "gap",
+      "startFrame": 787,
+      "endFrame": 886
+    },
+    {
+      "line": 8,
+      "set": "set-climb-close",
+      "camera": {
+        "from": [
+          2,
+          28,
+          21
+        ],
+        "to": [
+          1,
+          28.5,
+          18
+        ],
+        "lookFrom": [
+          0,
+          27,
+          2
+        ],
+        "lookTo": [
+          0,
+          27,
+          0
+        ]
+      },
+      "char": null,
+      "charPos": null,
+      "anim": "slide",
+      "startFrame": 887,
+      "endFrame": 982
+    },
+    {
+      "line": 9,
+      "set": "set-climb-close",
+      "camera": {
+        "from": [
+          7,
+          26.5,
+          10.5
+        ],
+        "to": [
+          6.2,
+          26.5,
+          9.5
+        ],
+        "lookFrom": [
+          0,
+          25.5,
+          0
+        ],
+        "lookTo": [
+          0,
+          25.5,
+          0
+        ]
+      },
+      "char": null,
+      "charPos": null,
+      "anim": "pin",
+      "startFrame": 983,
+      "endFrame": 1081
+    },
+    {
+      "line": 10,
+      "set": "set-climb-close",
+      "camera": {
+        "from": [
+          11,
+          30,
+          17
         ],
         "to": [
           12,
-          41,
-          22
+          31,
+          19
+        ],
+        "lookFrom": [
+          0,
+          27,
+          0
+        ],
+        "lookTo": [
+          0,
+          27,
+          0
         ]
       },
       "char": null,
       "charPos": null,
-      "line": 20,
-      "set": "set-crane-rival",
-      "startFrame": 1619,
-      "endFrame": 1703
+      "anim": "release",
+      "startFrame": 1082,
+      "endFrame": 1188
     },
     {
+      "line": 11,
+      "set": "set-climb-tall",
+      "camera": {
+        "from": [
+          28,
+          14,
+          62
+        ],
+        "to": [
+          24,
+          20,
+          54
+        ],
+        "lookFrom": [
+          5,
+          24,
+          0
+        ],
+        "lookTo": [
+          4,
+          28,
+          0
+        ]
+      },
+      "char": null,
+      "charPos": null,
       "anim": null,
+      "startFrame": 1189,
+      "endFrame": 1296
+    },
+    {
+      "line": 12,
+      "set": "set-climb-tall",
       "camera": {
         "from": [
           18,
-          14,
-          56
-        ],
-        "lookFrom": [
-          10,
-          28,
-          0
-        ],
-        "lookTo": [
-          10,
-          28,
-          0
-        ],
-        "to": [
-          16,
           26,
-          52
-        ]
-      },
-      "char": "char-adi-folded",
-      "charPos": "BL",
-      "line": 21,
-      "set": "set-crane-hero",
-      "startFrame": 1704,
-      "endFrame": 1784
-    },
-    {
-      "anim": "tip-1",
-      "camera": {
-        "from": [
-          16,
-          10,
-          58
+          40
+        ],
+        "to": [
+          13,
+          30,
+          30
         ],
         "lookFrom": [
-          8,
-          20,
+          2,
+          30,
           0
         ],
         "lookTo": [
-          8,
-          20,
+          0,
+          34,
           0
-        ],
-        "to": [
-          18,
-          14,
-          54
         ]
       },
       "char": null,
       "charPos": null,
-      "line": 22,
-      "set": "set-tip",
-      "startFrame": 1785,
-      "endFrame": 1875
-    },
-    {
-      "anim": "tip-2",
-      "camera": {
-        "from": [
-          18,
-          14,
-          54
-        ],
-        "lookFrom": [
-          10,
-          22,
-          0
-        ],
-        "lookTo": [
-          10,
-          22,
-          0
-        ],
-        "to": [
-          20,
-          16,
-          50
-        ]
-      },
-      "char": null,
-      "charPos": null,
-      "line": 23,
-      "set": "set-tip",
-      "startFrame": 1876,
-      "endFrame": 1940
+      "anim": null,
+      "startFrame": 1297,
+      "endFrame": 1379
     }
   ],
-  "target_duration_seconds": 63,
-  "title": "Why Perfect Cranes Don't Work",
-  "voice": "avocado_v2:MAI_03",
-  "totalFrames": 1941
+  "totalFrames": 1380
 };
