@@ -388,7 +388,7 @@ const polishLife = (root: THREE.Object3D, frame: number) => {
     const base = obj.userData.basePos as THREE.Vector3;
     if (name.startsWith("char_")) {
       obj.position.y = base.y + Math.sin(t * 2.2) * 0.09;
-      if (name === "char_armR") obj.rotation.z = obj.userData.baseRotZ + Math.sin(t * 3.4) * 0.06;
+      if (name === "char_armR") obj.rotation.z = obj.userData.baseRotZ + 0;
       if (name === "char_head" || name === "char_hat" || name === "char_hatbrim")
         obj.rotation.z = obj.userData.baseRotZ + Math.sin(t * 1.7) * 0.07;
     } else if (name.startsWith("cloud")) {
