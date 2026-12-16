@@ -43,8 +43,8 @@ e.box("wall_back", 26, 1.0, 13, -3, 11, 14.3, mat("wall_m", CREAM, rough=1.0))
 e.box("wall_left", 1.0, 15, 13, -15.5, 4, 14.3, mat("wallL_m", CREAM, rough=1.0))
 e.box("wall_right", 1.0, 15, 13, 9.5, 4, 14.3, mat("wallR_m", (0.95, 0.85, 0.65), rough=1.0))
 # roof: two slabs
-e.raw(f"roofL = box(17, 17, 0.9, at=(-9.5, 4, 23.6), rot=(0, 32, 0)) | {mat('roof_m', BRICK, rough=0.9)}")
-e.raw(f"roofR = box(17, 17, 0.9, at=(3.5, 4, 23.6), rot=(0, -32, 0)) | {mat('roof2_m', BRICK, rough=0.9)}")
+e.box("roofL", 29, 18, 1.1, -3, 4, 21.6, mat("roof_m", BRICK, rough=0.9))
+e.box("roofR", 20, 13, 2.2, -3, 4, 23.2, mat("roof2_m", (0.75, 0.25, 0.17), rough=0.9))
 e.box("chimney", 2.4, 2.4, 6, 5, 8, 26.5, mat("chim_m", BRICK, rough=1.0))
 # glowing windows on back wall
 for i, wx in enumerate([-10, -3, 4]):
@@ -120,15 +120,15 @@ sphere(e, "stage4_signdot", 0.34, -18.5, -5.85, 11.35, mat("signdot_m", DARK, ro
 
 # stage5: warm flow arrows up into house + cool return
 for i, ax in enumerate([-10, -3, 4]):
-    e.raw(f"stage5_flow{i} = cone(r0=1.05, r1=0.05, h=3.4, at=({ax}, -1.2, 11.5)) | {mat(f'flow{i}_m', (1.0, 0.45, 0.05), rough=0.6)}")
-    e.cyl(f"stage5_flowshaft{i}", 0.42, 2.6, ax, -1.2, 8.9, mat(f"shaft{i}_m", (1.0, 0.45, 0.05), rough=0.6), segs=14)
+    e.raw(f"stage5_flow{i} = cone(r0=0.62, r1=0.05, h=2.2, at=({ax}, -1.2, 11.5)) | {mat(f'flow{i}_m', (1.0, 0.45, 0.05), rough=0.6)}")
+    e.cyl(f"stage5_flowshaft{i}", 0.26, 1.8, ax, -1.2, 9.2, mat(f"shaft{i}_m", (1.0, 0.45, 0.05), rough=0.6), segs=14)
 for i, ax in enumerate([-6.5, 0.5]):
-    e.raw(f"stage5_cool{i} = cone(r0=0.85, r1=0.05, h=2.8, at=({ax}, 1.8, 9.6), rot=(180, 0, 0)) | {mat(f'cool{i}_m', BLUE, rough=0.6)}")
+    e.raw(f"stage5_cool{i} = cone(r0=0.55, r1=0.05, h=1.9, at=({ax}, 1.8, 9.6), rot=(180, 0, 0)) | {mat(f'cool{i}_m', BLUE, rough=0.6)}")
 
 # stage6: snow payoff
 e.box("stage6_snowground", 66, 26, 0.7, 0, 5, 7.15, mat("snow_m", WHITE, rough=1.0))
-e.raw(f"stage6_snowroofL = box(17, 17, 0.7, at=(-9.5, 4, 24.35), rot=(0, 32, 0)) | {mat('snowr_m', WHITE, rough=1.0)}")
-e.raw(f"stage6_snowroofR = box(17, 17, 0.7, at=(3.5, 4, 24.35), rot=(0, -32, 0)) | {mat('snowr2_m', WHITE, rough=1.0)}")
+e.box("stage6_snowroofL", 29.4, 18.4, 0.7, -3, 4, 22.4, mat("snowr_m", WHITE, rough=1.0))
+e.box("stage6_snowroofR", 20.4, 13.4, 0.7, -3, 4, 24.6, mat("snowr2_m", WHITE, rough=1.0))
 sphere(e, "stage6_snowman", 1.9, -21, -4, 9.2, mat("snowman_m", WHITE, rough=1.0))
 sphere(e, "stage6_snowhead", 1.25, -21, -4, 11.9, mat("snowhead_m", WHITE, rough=1.0))
 e.raw(f"stage6_carrot = cone(r0=0.32, r1=0.03, h=1.7, at=(-21, -5.6, 11.9), rot=(-90, 0, 0)) | {mat('carrot_m', ORANGE, rough=0.8)}")
