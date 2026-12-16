@@ -261,6 +261,10 @@ const STAGE_CENTERS: Record<string, Record<number, [number, number, number]>> = 
     1: [4, 2.6, 6], 2: [-2, 3, 5], 3: [10, 4, 2.5],
     4: [12.5, 5.2, 0], 5: [8.6, 3, -1.8], 6: [10, 3, -4],
   },
+  "set-rocks": {
+    1: [-3, 0, 3], 2: [-3, 1, 3], 3: [17, 10, 0],
+    4: [4, 7, 2], 5: [-3, 9, 1], 6: [-3, 14, 0],
+  },
   "set-bridge": {
     1: [-13, 12, 0], 2: [13, 14, 0], 3: [0, 15.8, 0],
     4: [0, 11, 0], 5: [-8, 17, -2.6], 6: [14, 17, 2.6],
@@ -407,6 +411,11 @@ const polishLife = (root: THREE.Object3D, frame: number) => {
       const drive = 13 - ((t * 2.2 + 9) % 26);
       obj.position.x = base.x + drive - 13;
       if (name.includes("wheel")) obj.rotation.z = obj.userData.baseRotZ + t * 2.3;
+    } else if (name.startsWith("stage5_flow") || name.startsWith("stage5_cool")) {
+      const up = name.startsWith("stage5_flow");
+      obj.position.y = base.y + (up ? 1 : -1) * ((t * 1.8 + Math.abs(base.x)) % 1.6);
+      const s = obj.userData.baseScale * (0.88 + Math.sin(t * 5 + base.x) * 0.16);
+      obj.scale.setScalar(s);
     } else if (name.startsWith("stage3_flow")) {
       const dir = base.x < 0 ? 1 : -1;
       obj.position.x = base.x + dir * ((t * 2.4 + Math.abs(base.x)) % 2.2);

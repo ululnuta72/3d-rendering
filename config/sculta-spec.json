@@ -1,487 +1,487 @@
 {
- "title": "Why Bridges Are Built With a Gap",
+ "title": "How a Pile of Rocks Becomes a Battery",
  "niche": "ENGINEERING",
  "language": "en",
  "voice": "avocado_v2:MAI_03",
- "target_duration_seconds": 65,
+ "target_duration_seconds": 60,
  "character": "none",
  "lines": [
   {
-   "text": "This bridge is built with a gap in the middle. On purpose."
+   "text": "If you bury a pile of rocks under your house, you have a battery that never dies."
   },
   {
-   "text": "It looks broken. But that gap is saving the bridge."
+   "text": "It sounds fake. But rocks are excellent at holding heat."
   },
   {
-   "text": "In summer heat, steel grows. A long deck can grow by inches."
+   "text": "Dig a pit under the house and fill it with clean, fist-sized rocks."
   },
   {
-   "text": "But never lock both ends solid. The force cracks concrete and buckles steel."
+   "text": "But bare rocks leak that heat into cold soil within hours."
   },
   {
-   "text": "So engineers leave a planned gap. This is called an expansion joint."
+   "text": "So wrap the whole bed in thick insulation, like a giant cooler."
   },
   {
-   "text": "Summer closes it. Winter opens it back up."
+   "text": "On sunny days, a solar collector heats air for free."
   },
   {
-   "text": "But cars still have to drive over it, without falling in."
+   "text": "A small fan pushes that hot air down through the rocks."
   },
   {
-   "text": "So they add interlocking steel teeth. This is called a finger joint."
+   "text": "The rocks soak it up, and a big bed can stay warm for days."
   },
   {
-   "text": "The teeth slide past each other. Your tires never notice."
+   "text": "But never seal it wet without airflow. Trapped moisture invites mold."
   },
   {
-   "text": "Underneath, the deck rests on sliding pads. These are called bearings."
+   "text": "At night, the thermostat reverses the fan."
   },
   {
-   "text": "They carry thousands of tons, while letting the bridge breathe."
+   "text": "Cool room air travels through the warm rocks and comes back heated."
   },
   {
-   "text": "That thump on every bridge? That's the joint, doing its job."
+   "text": "Even in snow, the house sips stored sunshine instead of burning fuel."
   },
   {
-   "text": "The bridge was never broken. It was built to move."
+   "text": "Congratulations, you just built a battery out of a pile of rocks."
   },
   {
-   "text": "Dare to drive over it now? Tell me in the comments."
+   "text": "If you bury a pile of rocks under your house, you have a battery that never dies. Send this to someone whose heating bill hurts."
   }
  ],
  "shots": [
   {
    "line": 0,
-   "set": "set-bridge",
+   "set": "set-rocks",
    "camera": {
     "from": [
-     20,
-     22,
-     44
+     16,
+     16,
+     46
     ],
     "to": [
-     17,
-     21,
-     39
+     14,
+     15,
+     40
     ],
     "lookFrom": [
-     0,
-     14,
+     -2,
+     7,
      0
     ],
     "lookTo": [
-     0,
-     14,
+     -2,
+     7,
      0
+    ]
+   },
+   "char": null,
+   "charPos": null,
+   "anim": "stage1",
+   "label": "A BATTERY OF ROCKS",
+   "sub": "phrase"
+  },
+  {
+   "line": 1,
+   "set": "set-rocks",
+   "camera": {
+    "from": [
+     11,
+     10,
+     30
+    ],
+    "to": [
+     10,
+     9,
+     26
+    ],
+    "lookFrom": [
+     -3,
+     2,
+     2
+    ],
+    "lookTo": [
+     -3,
+     2,
+     2
+    ]
+   },
+   "char": null,
+   "charPos": null,
+   "anim": "stage1s",
+   "label": "ROCKS HOLD HEAT",
+   "sub": "phrase"
+  },
+  {
+   "line": 2,
+   "set": "set-rocks",
+   "camera": {
+    "from": [
+     13,
+     8,
+     34
+    ],
+    "to": [
+     11,
+     7,
+     29
+    ],
+    "lookFrom": [
+     -3,
+     1,
+     2
+    ],
+    "lookTo": [
+     -3,
+     1,
+     2
+    ]
+   },
+   "char": null,
+   "charPos": null,
+   "anim": "stage1s",
+   "label": "DIG THE PIT",
+   "sub": "phrase"
+  },
+  {
+   "line": 3,
+   "set": "set-rocks",
+   "camera": {
+    "from": [
+     9,
+     6,
+     24
+    ],
+    "to": [
+     8,
+     6,
+     21
+    ],
+    "lookFrom": [
+     -4,
+     0,
+     2
+    ],
+    "lookTo": [
+     -4,
+     0,
+     2
+    ]
+   },
+   "char": null,
+   "charPos": null,
+   "anim": "stage1s",
+   "label": "HEAT LEAKS OUT",
+   "sub": "phrase"
+  },
+  {
+   "line": 4,
+   "set": "set-rocks",
+   "camera": {
+    "from": [
+     14,
+     9,
+     32
+    ],
+    "to": [
+     12,
+     8,
+     28
+    ],
+    "lookFrom": [
+     -3,
+     2,
+     2
+    ],
+    "lookTo": [
+     -3,
+     2,
+     2
     ]
    },
    "char": null,
    "charPos": null,
    "anim": "stage2",
-   "label": "BUILT WITH A GAP",
+   "label": "INSULATE IT",
    "sub": "phrase"
   },
   {
-   "line": 1,
-   "set": "set-bridge",
+   "line": 5,
+   "set": "set-rocks",
    "camera": {
     "from": [
-     13,
+     22,
+     15,
+     38
+    ],
+    "to": [
      20,
-     30
-    ],
-    "to": [
-     11,
-     19,
-     26
-    ],
-    "lookFrom": [
-     0,
-     15,
-     0
-    ],
-    "lookTo": [
-     0,
-     15,
-     0
-    ]
-   },
-   "char": null,
-   "charPos": null,
-   "anim": "stage2s",
-   "label": "IT LOOKS BROKEN",
-   "sub": "phrase"
-  },
-  {
-   "line": 2,
-   "set": "set-bridge",
-   "camera": {
-    "from": [
-     16,
-     24,
-     36
-    ],
-    "to": [
      14,
-     23,
-     32
+     33
     ],
     "lookFrom": [
-     0,
-     15,
+     8,
+     8,
      0
     ],
     "lookTo": [
-     0,
-     15,
-     0
-    ]
-   },
-   "char": null,
-   "charPos": null,
-   "anim": "stage2s",
-   "label": "STEEL GROWS IN HEAT",
-   "sub": "phrase"
-  },
-  {
-   "line": 3,
-   "set": "set-bridge",
-   "camera": {
-    "from": [
-     12,
-     19,
-     27
-    ],
-    "to": [
-     10,
-     18,
-     24
-    ],
-    "lookFrom": [
-     -2,
-     15,
-     0
-    ],
-    "lookTo": [
-     -2,
-     15,
-     0
-    ]
-   },
-   "char": null,
-   "charPos": null,
-   "anim": "stage2s",
-   "label": "NEVER LOCK IT SOLID",
-   "sub": "phrase"
-  },
-  {
-   "line": 4,
-   "set": "set-bridge",
-   "camera": {
-    "from": [
-     10,
-     21,
-     24
-    ],
-    "to": [
-     9,
-     20,
-     21
-    ],
-    "lookFrom": [
-     0,
-     15.5,
-     0
-    ],
-    "lookTo": [
-     0,
-     15.5,
+     8,
+     8,
      0
     ]
    },
    "char": null,
    "charPos": null,
    "anim": "stage3",
-   "label": "EXPANSION JOINT",
-   "sub": "phrase"
-  },
-  {
-   "line": 5,
-   "set": "set-bridge",
-   "camera": {
-    "from": [
-     11,
-     22,
-     26
-    ],
-    "to": [
-     10,
-     21,
-     23
-    ],
-    "lookFrom": [
-     0,
-     15,
-     0
-    ],
-    "lookTo": [
-     0,
-     15,
-     0
-    ]
-   },
-   "char": null,
-   "charPos": null,
-   "anim": "stage3s",
-   "label": "SUMMER CLOSES IT",
+   "label": "SOLAR COLLECTOR",
    "sub": "phrase"
   },
   {
    "line": 6,
-   "set": "set-bridge",
+   "set": "set-rocks",
    "camera": {
     "from": [
-     15,
-     21,
-     32
+     18,
+     11,
+     30
     ],
     "to": [
-     13,
-     20,
-     28
+     16,
+     10,
+     26
     ],
     "lookFrom": [
-     -4,
-     16,
-     0
+     6,
+     4,
+     1
     ],
     "lookTo": [
-     -4,
-     16,
-     0
+     6,
+     4,
+     1
     ]
    },
    "char": null,
    "charPos": null,
    "anim": "stage3s",
-   "label": "CARS DRIVE OVER IT",
+   "label": "FAN PUSHES HEAT DOWN",
    "sub": "phrase"
   },
   {
    "line": 7,
-   "set": "set-bridge",
+   "set": "set-rocks",
    "camera": {
     "from": [
-     8,
-     22,
-     18
+     10,
+     7,
+     26
     ],
     "to": [
+     9,
      7,
-     21,
-     16
+     22
     ],
     "lookFrom": [
-     0,
-     15.8,
-     0
+     -3,
+     1,
+     2
     ],
     "lookTo": [
-     0,
-     15.8,
-     0
+     -3,
+     1,
+     2
     ]
    },
    "char": null,
    "charPos": null,
    "anim": "stage3s",
-   "label": "FINGER JOINT",
+   "label": "WARM FOR DAYS",
    "sub": "phrase"
   },
   {
    "line": 8,
-   "set": "set-bridge",
+   "set": "set-rocks",
    "camera": {
     "from": [
-     14,
-     20,
-     28
-    ],
-    "to": [
      12,
-     19,
-     25
-    ],
-    "lookFrom": [
-     -5,
-     16.5,
-     0
-    ],
-    "lookTo": [
-     -5,
-     16.5,
-     0
-    ]
-   },
-   "char": null,
-   "charPos": null,
-   "anim": "stage3s",
-   "label": "TEETH SLIDE PAST",
-   "sub": "phrase"
-  },
-  {
-   "line": 9,
-   "set": "set-bridge",
-   "camera": {
-    "from": [
-     18,
-     13,
-     34
-    ],
-    "to": [
-     16,
-     13,
+     10,
      30
     ],
+    "to": [
+     10,
+     9,
+     26
+    ],
     "lookFrom": [
-     0,
-     11,
-     0
+     -6,
+     5,
+     1
     ],
     "lookTo": [
-     0,
-     11,
-     0
+     -6,
+     5,
+     1
     ]
    },
    "char": null,
    "charPos": null,
    "anim": "stage4",
-   "label": "BEARINGS",
+   "label": "NEVER SEAL IT WET",
    "sub": "phrase"
   },
   {
-   "line": 10,
-   "set": "set-bridge",
+   "line": 9,
+   "set": "set-rocks",
    "camera": {
     "from": [
-     20,
      15,
-     38
+     13,
+     34
     ],
     "to": [
-     18,
-     15,
-     34
+     13,
+     12,
+     29
     ],
     "lookFrom": [
      0,
-     12,
+     8,
      0
     ],
     "lookTo": [
      0,
-     12,
+     8,
      0
     ]
    },
    "char": null,
    "charPos": null,
    "anim": "stage4s",
-   "label": "THOUSANDS OF TONS",
+   "label": "THERMOSTAT REVERSES",
    "sub": "phrase"
   },
   {
-   "line": 11,
-   "set": "set-bridge",
+   "line": 10,
+   "set": "set-rocks",
    "camera": {
     "from": [
-     17,
-     21,
-     36
+     11,
+     14,
+     28
     ],
     "to": [
-     15,
-     20,
-     32
+     10,
+     13,
+     24
     ],
     "lookFrom": [
-     2,
-     15,
+     -3,
+     10,
      0
     ],
     "lookTo": [
-     2,
-     15,
+     -3,
+     10,
      0
     ]
    },
    "char": null,
    "charPos": null,
    "anim": "stage5",
-   "label": "THAT THUMP?",
+   "label": "WARM AIR RETURNS",
    "sub": "phrase"
   },
   {
-   "line": 12,
-   "set": "set-bridge",
+   "line": 11,
+   "set": "set-rocks",
    "camera": {
     "from": [
-     22,
-     23,
-     48
+     19,
+     17,
+     44
     ],
     "to": [
-     19,
-     22,
-     42
+     17,
+     16,
+     38
     ],
     "lookFrom": [
-     0,
-     14,
+     -2,
+     9,
      0
     ],
     "lookTo": [
-     0,
-     14,
+     -2,
+     9,
      0
     ]
    },
    "char": null,
    "charPos": null,
    "anim": "stage6",
-   "label": "BUILT TO MOVE",
+   "label": "STORED SUNSHINE",
    "sub": "phrase"
   },
   {
-   "line": 13,
-   "set": "set-bridge",
+   "line": 12,
+   "set": "set-rocks",
    "camera": {
     "from": [
-     18,
-     21,
-     40
+     17,
+     16,
+     42
     ],
     "to": [
-     16,
-     20,
-     35
+     15,
+     15,
+     37
     ],
     "lookFrom": [
-     0,
-     14.5,
+     -2,
+     8,
      0
     ],
     "lookTo": [
-     0,
-     14.5,
+     -2,
+     8,
      0
     ]
    },
    "char": null,
    "charPos": null,
    "anim": "stage6s",
-   "label": "DARE TO CROSS?",
+   "label": "YOU BUILT A BATTERY",
+   "sub": "phrase"
+  },
+  {
+   "line": 13,
+   "set": "set-rocks",
+   "camera": {
+    "from": [
+     16,
+     16,
+     46
+    ],
+    "to": [
+     14,
+     15,
+     40
+    ],
+    "lookFrom": [
+     -2,
+     7,
+     0
+    ],
+    "lookTo": [
+     -2,
+     7,
+     0
+    ]
+   },
+   "char": null,
+   "charPos": null,
+   "anim": "stage6s",
+   "label": "SEND THIS",
    "sub": "phrase"
   }
  ]
