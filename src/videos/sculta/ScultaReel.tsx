@@ -388,7 +388,7 @@ const polishLife = (root: THREE.Object3D, frame: number) => {
     const base = obj.userData.basePos as THREE.Vector3;
     if (name.startsWith("char_")) {
       obj.position.y = base.y + Math.sin(t * 2.2) * 0.09;
-      if (name === "char_armR") obj.rotation.z = obj.userData.baseRotZ + Math.sin(t * 3.4) * 0.38;
+      if (name === "char_armR") obj.rotation.z = obj.userData.baseRotZ + Math.sin(t * 3.4) * 0.06;
       if (name === "char_head" || name === "char_hat" || name === "char_hatbrim")
         obj.rotation.z = obj.userData.baseRotZ + Math.sin(t * 1.7) * 0.07;
     } else if (name.startsWith("cloud")) {
@@ -568,7 +568,7 @@ const LabelPlate: React.FC<{ text: string; local: number }> = ({ text, local }) 
         >
           {text}
         </div>
-        <div style={{ width: 6, height: 120, backgroundColor: "#ffffff", borderLeft: "3px solid #141414", borderRight: "3px solid #141414" }} />
+        <div style={{ width: 6, height: 56, backgroundColor: "#ffffff", borderLeft: "3px solid #141414", borderRight: "3px solid #141414" }} />
         <div style={{ width: 26, height: 26, borderRadius: 999, backgroundColor: "#ffd21f", border: "5px solid #141414", marginTop: -6 }} />
       </div>
     </div>

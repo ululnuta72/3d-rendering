@@ -37,7 +37,7 @@ for i, x in enumerate([-34, -42, 34, 43]):
     sphere(e, f"tree{i}", 2.8, x, 12, 13.4, mat(f"tree{i}_m", GRASS, rough=1.0))
 
 # worker character on left deck
-cx, cy, cz = -10, -3.4, 14.6
+cx, cy, cz = -6.8, -3.4, 14.6
 e.box("char_legL", 0.9, 0.9, 3.2, cx - 0.6, cy, cz + 1.6, mat("pants_m", (0.2, 0.25, 0.45), rough=1.0))
 e.box("char_legR", 0.9, 0.9, 3.2, cx + 0.6, cy, cz + 1.6, mat("pants2_m", (0.2, 0.25, 0.45), rough=1.0))
 e.box("char_torso", 2.8, 1.6, 3.4, cx, cy, cz + 4.9, mat("vest_m", ORANGE, rough=1.0))
@@ -143,9 +143,9 @@ e.box("stage2_signbar", 0.55, 0.42, 1.5, -4.2, -4.75, 21.45, mat("signbar_m", DA
 e.sphere if False else None
 sphere(e, "stage2_signdot", 0.34, -4.2, -4.85, 20.35, mat("signdot_m", DARK, rough=0.8))
 # toolbox + wrench by character
-e.box("toolbox", 3.0, 1.7, 1.5, -7.2, -3.6, 16.65, mat("toolbox_m", RED, rough=0.6))
-e.box("toolbox_lid", 3.1, 1.8, 0.45, -7.2, -3.6, 17.6, mat("toolboxlid_m", (0.7, 0.12, 0.1), rough=0.6))
-e.cyl("toolbox_handle", 0.16, 2.0, -7.2, -3.6, 18.15, mat("handle_m", DARK, rough=0.6), axis="x", segs=10)
+e.box("toolbox", 3.0, 1.7, 1.5, -4.0, -3.6, 16.65, mat("toolbox_m", RED, rough=0.6))
+e.box("toolbox_lid", 3.1, 1.8, 0.45, -4.0, -3.6, 17.6, mat("toolboxlid_m", (0.7, 0.12, 0.1), rough=0.6))
+e.cyl("toolbox_handle", 0.16, 2.0, -4.0, -3.6, 18.15, mat("handle_m", DARK, rough=0.6), axis="x", segs=10)
 
 write("set-bridge", e.lines)
 print("done")
