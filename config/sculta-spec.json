@@ -3,50 +3,26 @@
  "niche": "ENGINEERING",
  "language": "en",
  "voice": "avocado_v2:MAI_03",
- "target_duration_seconds": 60,
+ "target_duration_seconds": 30,
  "character": "none",
  "lines": [
   {
-   "text": "If you bury a pile of rocks under your house, you have a battery that never dies."
+   "text": "Bury a pile of rocks under your house, and you have a battery."
   },
   {
-   "text": "It sounds fake. But rocks are excellent at holding heat."
+   "text": "Wrap that rock bed in thick insulation, like a giant cooler."
   },
   {
-   "text": "Dig a pit under the house and fill it with clean, fist-sized rocks."
+   "text": "On sunny days, a solar collector sends hot air through the rocks, charging them with heat."
   },
   {
-   "text": "But bare rocks leak that heat into cold soil within hours."
+   "text": "At night, a fan sends that stored heat back into the house."
   },
   {
-   "text": "So wrap the whole bed in thick insulation, like a giant cooler."
+   "text": "Even in snow, the house is sipping stored sunshine instead of burning fuel."
   },
   {
-   "text": "On sunny days, a solar collector heats air for free."
-  },
-  {
-   "text": "A small fan pushes that hot air down through the rocks."
-  },
-  {
-   "text": "The rocks soak it up, and a big bed can stay warm for days."
-  },
-  {
-   "text": "But never seal it wet without airflow. Trapped moisture invites mold."
-  },
-  {
-   "text": "At night, the thermostat reverses the fan."
-  },
-  {
-   "text": "Cool room air travels through the warm rocks and comes back heated."
-  },
-  {
-   "text": "Even in snow, the house sips stored sunshine instead of burning fuel."
-  },
-  {
-   "text": "Congratulations, you just built a battery out of a pile of rocks."
-  },
-  {
-   "text": "If you bury a pile of rocks under your house, you have a battery that never dies. Send this to someone whose heating bill hurts."
+   "text": "Rocks, heat, battery. Send this to someone whose heating bill hurts."
   }
  ],
  "shots": [
@@ -78,104 +54,10 @@
    "char": null,
    "charPos": null,
    "anim": "stage1",
-   "label": "A BATTERY OF ROCKS",
    "sub": "phrase"
   },
   {
    "line": 1,
-   "set": "set-rocks",
-   "camera": {
-    "from": [
-     15.9,
-     15.5,
-     45.0
-    ],
-    "to": [
-     14.5,
-     14.2,
-     39.0
-    ],
-    "lookFrom": [
-     -3,
-     2,
-     2
-    ],
-    "lookTo": [
-     -3,
-     2,
-     2
-    ]
-   },
-   "char": null,
-   "charPos": null,
-   "anim": "stage1s",
-   "label": "ROCKS HOLD HEAT",
-   "sub": "phrase"
-  },
-  {
-   "line": 2,
-   "set": "set-rocks",
-   "camera": {
-    "from": [
-     18.8,
-     13.0,
-     51.0
-    ],
-    "to": [
-     15.9,
-     11.8,
-     43.5
-    ],
-    "lookFrom": [
-     -3,
-     1,
-     2
-    ],
-    "lookTo": [
-     -3,
-     1,
-     2
-    ]
-   },
-   "char": null,
-   "charPos": null,
-   "anim": "stage1s",
-   "label": "DIG THE PIT",
-   "sub": "phrase"
-  },
-  {
-   "line": 3,
-   "set": "set-rocks",
-   "camera": {
-    "from": [
-     13.0,
-     10.5,
-     36.0
-    ],
-    "to": [
-     11.6,
-     10.5,
-     31.5
-    ],
-    "lookFrom": [
-     -4,
-     0,
-     2
-    ],
-    "lookTo": [
-     -4,
-     0,
-     2
-    ]
-   },
-   "char": null,
-   "charPos": null,
-   "anim": "stage1s",
-   "label": "HEAT LEAKS OUT",
-   "sub": "phrase"
-  },
-  {
-   "line": 4,
    "set": "set-rocks",
    "camera": {
     "from": [
@@ -202,11 +84,10 @@
    "char": null,
    "charPos": null,
    "anim": "stage2",
-   "label": "INSULATE IT",
    "sub": "phrase"
   },
   {
-   "line": 5,
+   "line": 2,
    "set": "set-rocks",
    "camera": {
     "from": [
@@ -233,135 +114,10 @@
    "char": null,
    "charPos": null,
    "anim": "stage3",
-   "label": "SOLAR COLLECTOR",
    "sub": "phrase"
   },
   {
-   "line": 6,
-   "set": "set-rocks",
-   "camera": {
-    "from": [
-     26.1,
-     16.8,
-     45.0
-    ],
-    "to": [
-     23.2,
-     15.5,
-     39.0
-    ],
-    "lookFrom": [
-     6,
-     4,
-     1
-    ],
-    "lookTo": [
-     6,
-     4,
-     1
-    ]
-   },
-   "char": null,
-   "charPos": null,
-   "anim": "stage3s",
-   "label": "FAN PUSHES HEAT DOWN",
-   "sub": "phrase"
-  },
-  {
-   "line": 7,
-   "set": "set-rocks",
-   "camera": {
-    "from": [
-     14.5,
-     11.8,
-     39.0
-    ],
-    "to": [
-     13.0,
-     11.8,
-     33.0
-    ],
-    "lookFrom": [
-     -3,
-     1,
-     2
-    ],
-    "lookTo": [
-     -3,
-     1,
-     2
-    ]
-   },
-   "char": null,
-   "charPos": null,
-   "anim": "stage3s",
-   "label": "WARM FOR DAYS",
-   "sub": "phrase"
-  },
-  {
-   "line": 8,
-   "set": "set-rocks",
-   "camera": {
-    "from": [
-     17.4,
-     15.5,
-     45.0
-    ],
-    "to": [
-     14.5,
-     14.2,
-     39.0
-    ],
-    "lookFrom": [
-     -6,
-     5,
-     1
-    ],
-    "lookTo": [
-     -6,
-     5,
-     1
-    ]
-   },
-   "char": null,
-   "charPos": null,
-   "anim": "stage4",
-   "label": "NEVER SEAL IT WET",
-   "sub": "phrase"
-  },
-  {
-   "line": 9,
-   "set": "set-rocks",
-   "camera": {
-    "from": [
-     21.8,
-     19.2,
-     51.0
-    ],
-    "to": [
-     18.8,
-     18.0,
-     43.5
-    ],
-    "lookFrom": [
-     0,
-     8,
-     0
-    ],
-    "lookTo": [
-     0,
-     8,
-     0
-    ]
-   },
-   "char": null,
-   "charPos": null,
-   "anim": "stage4s",
-   "label": "THERMOSTAT REVERSES",
-   "sub": "phrase"
-  },
-  {
-   "line": 10,
+   "line": 3,
    "set": "set-rocks",
    "camera": {
     "from": [
@@ -388,11 +144,10 @@
    "char": null,
    "charPos": null,
    "anim": "stage5",
-   "label": "WARM AIR RETURNS",
    "sub": "phrase"
   },
   {
-   "line": 11,
+   "line": 4,
    "set": "set-rocks",
    "camera": {
     "from": [
@@ -419,11 +174,10 @@
    "char": null,
    "charPos": null,
    "anim": "stage6",
-   "label": "STORED SUNSHINE",
    "sub": "phrase"
   },
   {
-   "line": 12,
+   "line": 5,
    "set": "set-rocks",
    "camera": {
     "from": [
@@ -450,38 +204,6 @@
    "char": null,
    "charPos": null,
    "anim": "stage6s",
-   "label": "YOU BUILT A BATTERY",
-   "sub": "phrase"
-  },
-  {
-   "line": 13,
-   "set": "set-rocks",
-   "camera": {
-    "from": [
-     23.2,
-     23.0,
-     69.0
-    ],
-    "to": [
-     20.3,
-     21.8,
-     60.0
-    ],
-    "lookFrom": [
-     -2,
-     7,
-     0
-    ],
-    "lookTo": [
-     -2,
-     7,
-     0
-    ]
-   },
-   "char": null,
-   "charPos": null,
-   "anim": "stage6s",
-   "label": "SEND THIS",
    "sub": "phrase"
   }
  ]

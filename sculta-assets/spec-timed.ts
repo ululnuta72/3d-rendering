@@ -71,961 +71,416 @@ export const SPEC: TimedScultaSpec = {
   "niche": "ENGINEERING",
   "language": "en",
   "voice": "avocado_v2:MAI_03",
-  "target_duration_seconds": 60,
+  "target_duration_seconds": 30,
   "character": "none",
   "lines": [
     {
-      "text": "If you bury a pile of rocks under your house, you have a battery that never dies.",
+      "text": "Bury a pile of rocks under your house, and you have a battery.",
       "karaoke": [
         {
-          "word": "If",
+          "word": "Bury",
           "startFrame": 0,
-          "endFrame": 5
-        },
-        {
-          "word": "you",
-          "startFrame": 6,
-          "endFrame": 7
-        },
-        {
-          "word": "bury",
-          "startFrame": 8,
-          "endFrame": 18
+          "endFrame": 13
         },
         {
           "word": "a",
-          "startFrame": 19,
-          "endFrame": 25
+          "startFrame": 14,
+          "endFrame": 19
         },
         {
           "word": "pile",
-          "startFrame": 26,
+          "startFrame": 20,
+          "endFrame": 27
+        },
+        {
+          "word": "of",
+          "startFrame": 28,
           "endFrame": 34
         },
         {
-          "word": "of",
-          "startFrame": 35,
-          "endFrame": 39
-        },
-        {
           "word": "rocks",
-          "startFrame": 40,
-          "endFrame": 45
+          "startFrame": 35,
+          "endFrame": 40
         },
         {
           "word": "under",
-          "startFrame": 46,
-          "endFrame": 53
+          "startFrame": 41,
+          "endFrame": 50
         },
         {
           "word": "your",
-          "startFrame": 54,
-          "endFrame": 57
+          "startFrame": 51,
+          "endFrame": 55
         },
         {
           "word": "house,",
-          "startFrame": 58,
-          "endFrame": 64
+          "startFrame": 56,
+          "endFrame": 62
+        },
+        {
+          "word": "and",
+          "startFrame": 63,
+          "endFrame": 75
         },
         {
           "word": "you",
-          "startFrame": 74,
-          "endFrame": 76
+          "startFrame": 76,
+          "endFrame": 91
         },
         {
           "word": "have",
-          "startFrame": 77,
-          "endFrame": 79
+          "startFrame": 92,
+          "endFrame": 95
         },
         {
           "word": "a",
-          "startFrame": 80,
-          "endFrame": 85
+          "startFrame": 96,
+          "endFrame": 98
         },
         {
-          "word": "battery",
-          "startFrame": 86,
-          "endFrame": 99
-        },
-        {
-          "word": "that",
-          "startFrame": 100,
-          "endFrame": 105
-        },
-        {
-          "word": "never",
-          "startFrame": 106,
-          "endFrame": 117
-        },
-        {
-          "word": "dies.",
-          "startFrame": 118,
-          "endFrame": 128
+          "word": "battery.",
+          "startFrame": 99,
+          "endFrame": 111
         }
       ]
     },
     {
-      "text": "It sounds fake. But rocks are excellent at holding heat.",
+      "text": "Wrap that rock bed in thick insulation, like a giant cooler.",
       "karaoke": [
         {
-          "word": "It",
-          "startFrame": 142,
-          "endFrame": 144
+          "word": "Wrap",
+          "startFrame": 128,
+          "endFrame": 133
         },
         {
-          "word": "sounds",
-          "startFrame": 145,
+          "word": "that",
+          "startFrame": 134,
+          "endFrame": 140
+        },
+        {
+          "word": "rock",
+          "startFrame": 141,
           "endFrame": 149
         },
         {
-          "word": "fake.",
-          "startFrame": 150,
-          "endFrame": 159
-        },
-        {
-          "word": "But",
-          "startFrame": 172,
-          "endFrame": 177
-        },
-        {
-          "word": "rocks",
-          "startFrame": 178,
-          "endFrame": 188
-        },
-        {
-          "word": "are",
-          "startFrame": 189,
-          "endFrame": 195
-        },
-        {
-          "word": "excellent",
-          "startFrame": 196,
-          "endFrame": 213
-        },
-        {
-          "word": "at",
-          "startFrame": 214,
-          "endFrame": 220
-        },
-        {
-          "word": "holding",
-          "startFrame": 221,
-          "endFrame": 227
-        },
-        {
-          "word": "heat.",
-          "startFrame": 228,
-          "endFrame": 237
-        }
-      ]
-    },
-    {
-      "text": "Dig a pit under the house and fill it with clean, fist-sized rocks.",
-      "karaoke": [
-        {
-          "word": "Dig",
-          "startFrame": 246,
-          "endFrame": 255
-        },
-        {
-          "word": "a",
-          "startFrame": 256,
-          "endFrame": 265
-        },
-        {
-          "word": "pit",
-          "startFrame": 266,
-          "endFrame": 275
-        },
-        {
-          "word": "under",
-          "startFrame": 276,
-          "endFrame": 285
-        },
-        {
-          "word": "the",
-          "startFrame": 286,
-          "endFrame": 295
-        },
-        {
-          "word": "house",
-          "startFrame": 296,
-          "endFrame": 305
-        },
-        {
-          "word": "and",
-          "startFrame": 306,
-          "endFrame": 315
-        },
-        {
-          "word": "fill",
-          "startFrame": 316,
-          "endFrame": 325
-        },
-        {
-          "word": "it",
-          "startFrame": 326,
-          "endFrame": 335
-        },
-        {
-          "word": "with",
-          "startFrame": 336,
-          "endFrame": 345
-        },
-        {
-          "word": "clean,",
-          "startFrame": 346,
-          "endFrame": 355
-        },
-        {
-          "word": "fist-sized",
-          "startFrame": 356,
-          "endFrame": 365
-        },
-        {
-          "word": "rocks.",
-          "startFrame": 366,
-          "endFrame": 375
-        }
-      ]
-    },
-    {
-      "text": "But bare rocks leak that heat into cold soil within hours.",
-      "karaoke": [
-        {
-          "word": "But",
-          "startFrame": 378,
-          "endFrame": 384
-        },
-        {
-          "word": "bare",
-          "startFrame": 385,
-          "endFrame": 393
-        },
-        {
-          "word": "rocks",
-          "startFrame": 394,
-          "endFrame": 405
-        },
-        {
-          "word": "leak",
-          "startFrame": 406,
-          "endFrame": 414
-        },
-        {
-          "word": "that",
-          "startFrame": 415,
-          "endFrame": 423
-        },
-        {
-          "word": "heat",
-          "startFrame": 424,
-          "endFrame": 430
-        },
-        {
-          "word": "into",
-          "startFrame": 431,
-          "endFrame": 436
-        },
-        {
-          "word": "cold",
-          "startFrame": 437,
-          "endFrame": 445
-        },
-        {
-          "word": "soil",
-          "startFrame": 446,
-          "endFrame": 455
-        },
-        {
-          "word": "within",
-          "startFrame": 456,
-          "endFrame": 465
-        },
-        {
-          "word": "hours.",
-          "startFrame": 466,
-          "endFrame": 483
-        }
-      ]
-    },
-    {
-      "text": "So wrap the whole bed in thick insulation, like a giant cooler.",
-      "karaoke": [
-        {
-          "word": "So",
-          "startFrame": 497,
-          "endFrame": 503
-        },
-        {
-          "word": "wrap",
-          "startFrame": 504,
-          "endFrame": 521
-        },
-        {
-          "word": "the",
-          "startFrame": 522,
-          "endFrame": 528
-        },
-        {
-          "word": "whole",
-          "startFrame": 529,
-          "endFrame": 535
-        },
-        {
           "word": "bed",
-          "startFrame": 536,
-          "endFrame": 543
+          "startFrame": 150,
+          "endFrame": 157
         },
         {
           "word": "in",
-          "startFrame": 544,
-          "endFrame": 550
+          "startFrame": 158,
+          "endFrame": 166
         },
         {
           "word": "thick",
-          "startFrame": 551,
-          "endFrame": 561
+          "startFrame": 167,
+          "endFrame": 180
         },
         {
           "word": "insulation,",
-          "startFrame": 562,
-          "endFrame": 578
+          "startFrame": 181,
+          "endFrame": 200
         },
         {
           "word": "like",
-          "startFrame": 579,
-          "endFrame": 589
+          "startFrame": 209,
+          "endFrame": 214
         },
         {
           "word": "a",
-          "startFrame": 590,
-          "endFrame": 599
+          "startFrame": 215,
+          "endFrame": 224
         },
         {
           "word": "giant",
-          "startFrame": 600,
-          "endFrame": 610
+          "startFrame": 225,
+          "endFrame": 238
         },
         {
           "word": "cooler.",
-          "startFrame": 611,
-          "endFrame": 622
+          "startFrame": 239,
+          "endFrame": 252
         }
       ]
     },
     {
-      "text": "On sunny days, a solar collector heats air for free.",
+      "text": "On sunny days, a solar collector sends hot air through the rocks, charging them with heat.",
       "karaoke": [
         {
           "word": "On",
-          "startFrame": 632,
-          "endFrame": 641
+          "startFrame": 272,
+          "endFrame": 278
         },
         {
           "word": "sunny",
-          "startFrame": 642,
-          "endFrame": 651
+          "startFrame": 279,
+          "endFrame": 289
         },
         {
           "word": "days,",
-          "startFrame": 652,
-          "endFrame": 660
+          "startFrame": 290,
+          "endFrame": 298
         },
         {
           "word": "a",
-          "startFrame": 661,
-          "endFrame": 670
+          "startFrame": 307,
+          "endFrame": 309
         },
         {
           "word": "solar",
-          "startFrame": 671,
-          "endFrame": 680
+          "startFrame": 310,
+          "endFrame": 319
         },
         {
           "word": "collector",
-          "startFrame": 681,
-          "endFrame": 689
+          "startFrame": 320,
+          "endFrame": 331
         },
         {
-          "word": "heats",
-          "startFrame": 690,
-          "endFrame": 699
-        },
-        {
-          "word": "air",
-          "startFrame": 700,
-          "endFrame": 709
-        },
-        {
-          "word": "for",
-          "startFrame": 710,
-          "endFrame": 718
-        },
-        {
-          "word": "free.",
-          "startFrame": 719,
-          "endFrame": 728
-        }
-      ]
-    },
-    {
-      "text": "A small fan pushes that hot air down through the rocks.",
-      "karaoke": [
-        {
-          "word": "A",
-          "startFrame": 729,
-          "endFrame": 737
-        },
-        {
-          "word": "small",
-          "startFrame": 738,
-          "endFrame": 746
-        },
-        {
-          "word": "fan",
-          "startFrame": 747,
-          "endFrame": 755
-        },
-        {
-          "word": "pushes",
-          "startFrame": 756,
-          "endFrame": 764
-        },
-        {
-          "word": "that",
-          "startFrame": 765,
-          "endFrame": 773
+          "word": "sends",
+          "startFrame": 332,
+          "endFrame": 340
         },
         {
           "word": "hot",
-          "startFrame": 774,
-          "endFrame": 782
+          "startFrame": 341,
+          "endFrame": 353
         },
         {
           "word": "air",
-          "startFrame": 783,
-          "endFrame": 790
-        },
-        {
-          "word": "down",
-          "startFrame": 791,
-          "endFrame": 799
+          "startFrame": 354,
+          "endFrame": 361
         },
         {
           "word": "through",
-          "startFrame": 800,
-          "endFrame": 808
+          "startFrame": 362,
+          "endFrame": 369
         },
         {
           "word": "the",
-          "startFrame": 809,
-          "endFrame": 817
+          "startFrame": 370,
+          "endFrame": 372
         },
         {
-          "word": "rocks.",
-          "startFrame": 818,
-          "endFrame": 826
+          "word": "rocks,",
+          "startFrame": 373,
+          "endFrame": 381
+        },
+        {
+          "word": "charging",
+          "startFrame": 394,
+          "endFrame": 400
+        },
+        {
+          "word": "them",
+          "startFrame": 401,
+          "endFrame": 406
+        },
+        {
+          "word": "with",
+          "startFrame": 407,
+          "endFrame": 412
+        },
+        {
+          "word": "heat.",
+          "startFrame": 413,
+          "endFrame": 418
         }
       ]
     },
     {
-      "text": "The rocks soak it up, and a big bed can stay warm for days.",
-      "karaoke": [
-        {
-          "word": "The",
-          "startFrame": 828,
-          "endFrame": 835
-        },
-        {
-          "word": "rocks",
-          "startFrame": 836,
-          "endFrame": 844
-        },
-        {
-          "word": "soak",
-          "startFrame": 845,
-          "endFrame": 853
-        },
-        {
-          "word": "it",
-          "startFrame": 854,
-          "endFrame": 861
-        },
-        {
-          "word": "up,",
-          "startFrame": 862,
-          "endFrame": 870
-        },
-        {
-          "word": "and",
-          "startFrame": 871,
-          "endFrame": 879
-        },
-        {
-          "word": "a",
-          "startFrame": 880,
-          "endFrame": 887
-        },
-        {
-          "word": "big",
-          "startFrame": 888,
-          "endFrame": 896
-        },
-        {
-          "word": "bed",
-          "startFrame": 897,
-          "endFrame": 905
-        },
-        {
-          "word": "can",
-          "startFrame": 906,
-          "endFrame": 913
-        },
-        {
-          "word": "stay",
-          "startFrame": 914,
-          "endFrame": 922
-        },
-        {
-          "word": "warm",
-          "startFrame": 923,
-          "endFrame": 931
-        },
-        {
-          "word": "for",
-          "startFrame": 932,
-          "endFrame": 939
-        },
-        {
-          "word": "days.",
-          "startFrame": 940,
-          "endFrame": 948
-        }
-      ]
-    },
-    {
-      "text": "But never seal it wet without airflow. Trapped moisture invites mold.",
-      "karaoke": [
-        {
-          "word": "But",
-          "startFrame": 953,
-          "endFrame": 957
-        },
-        {
-          "word": "never",
-          "startFrame": 958,
-          "endFrame": 973
-        },
-        {
-          "word": "seal",
-          "startFrame": 974,
-          "endFrame": 984
-        },
-        {
-          "word": "it",
-          "startFrame": 985,
-          "endFrame": 988
-        },
-        {
-          "word": "wet",
-          "startFrame": 989,
-          "endFrame": 994
-        },
-        {
-          "word": "without",
-          "startFrame": 995,
-          "endFrame": 1005
-        },
-        {
-          "word": "airflow.",
-          "startFrame": 1006,
-          "endFrame": 1013
-        },
-        {
-          "word": "Trapped",
-          "startFrame": 1031,
-          "endFrame": 1038
-        },
-        {
-          "word": "moisture",
-          "startFrame": 1039,
-          "endFrame": 1048
-        },
-        {
-          "word": "invites",
-          "startFrame": 1049,
-          "endFrame": 1059
-        },
-        {
-          "word": "mold.",
-          "startFrame": 1060,
-          "endFrame": 1073
-        }
-      ]
-    },
-    {
-      "text": "At night, the thermostat reverses the fan.",
+      "text": "At night, a fan sends that stored heat back into the house.",
       "karaoke": [
         {
           "word": "At",
-          "startFrame": 1088,
-          "endFrame": 1090
+          "startFrame": 438,
+          "endFrame": 440
         },
         {
           "word": "night,",
-          "startFrame": 1091,
-          "endFrame": 1098
-        },
-        {
-          "word": "the",
-          "startFrame": 1108,
-          "endFrame": 1111
-        },
-        {
-          "word": "thermostat",
-          "startFrame": 1112,
-          "endFrame": 1126
-        },
-        {
-          "word": "reverses",
-          "startFrame": 1127,
-          "endFrame": 1146
-        },
-        {
-          "word": "the",
-          "startFrame": 1147,
-          "endFrame": 1152
-        },
-        {
-          "word": "fan.",
-          "startFrame": 1153,
-          "endFrame": 1159
-        }
-      ]
-    },
-    {
-      "text": "Cool room air travels through the warm rocks and comes back heated.",
-      "karaoke": [
-        {
-          "word": "Cool",
-          "startFrame": 1169,
-          "endFrame": 1178
-        },
-        {
-          "word": "room",
-          "startFrame": 1179,
-          "endFrame": 1188
-        },
-        {
-          "word": "air",
-          "startFrame": 1189,
-          "endFrame": 1198
-        },
-        {
-          "word": "travels",
-          "startFrame": 1199,
-          "endFrame": 1208
-        },
-        {
-          "word": "through",
-          "startFrame": 1209,
-          "endFrame": 1217
-        },
-        {
-          "word": "the",
-          "startFrame": 1218,
-          "endFrame": 1227
-        },
-        {
-          "word": "warm",
-          "startFrame": 1228,
-          "endFrame": 1237
-        },
-        {
-          "word": "rocks",
-          "startFrame": 1238,
-          "endFrame": 1247
-        },
-        {
-          "word": "and",
-          "startFrame": 1248,
-          "endFrame": 1257
-        },
-        {
-          "word": "comes",
-          "startFrame": 1258,
-          "endFrame": 1267
-        },
-        {
-          "word": "back",
-          "startFrame": 1268,
-          "endFrame": 1277
-        },
-        {
-          "word": "heated.",
-          "startFrame": 1278,
-          "endFrame": 1287
-        }
-      ]
-    },
-    {
-      "text": "Even in snow, the house sips stored sunshine instead of burning fuel.",
-      "karaoke": [
-        {
-          "word": "Even",
-          "startFrame": 1289,
-          "endFrame": 1298
-        },
-        {
-          "word": "in",
-          "startFrame": 1299,
-          "endFrame": 1309
-        },
-        {
-          "word": "snow,",
-          "startFrame": 1310,
-          "endFrame": 1320
-        },
-        {
-          "word": "the",
-          "startFrame": 1321,
-          "endFrame": 1331
-        },
-        {
-          "word": "house",
-          "startFrame": 1332,
-          "endFrame": 1342
-        },
-        {
-          "word": "sips",
-          "startFrame": 1343,
-          "endFrame": 1352
-        },
-        {
-          "word": "stored",
-          "startFrame": 1353,
-          "endFrame": 1363
-        },
-        {
-          "word": "sunshine",
-          "startFrame": 1364,
-          "endFrame": 1374
-        },
-        {
-          "word": "instead",
-          "startFrame": 1375,
-          "endFrame": 1385
-        },
-        {
-          "word": "of",
-          "startFrame": 1386,
-          "endFrame": 1395
-        },
-        {
-          "word": "burning",
-          "startFrame": 1396,
-          "endFrame": 1406
-        },
-        {
-          "word": "fuel.",
-          "startFrame": 1407,
-          "endFrame": 1417
-        }
-      ]
-    },
-    {
-      "text": "Congratulations, you just built a battery out of a pile of rocks.",
-      "karaoke": [
-        {
-          "word": "Congratulations,",
-          "startFrame": 1418,
-          "endFrame": 1427
-        },
-        {
-          "word": "you",
-          "startFrame": 1428,
-          "endFrame": 1437
-        },
-        {
-          "word": "just",
-          "startFrame": 1438,
-          "endFrame": 1447
-        },
-        {
-          "word": "built",
-          "startFrame": 1448,
-          "endFrame": 1457
+          "startFrame": 441,
+          "endFrame": 448
         },
         {
           "word": "a",
-          "startFrame": 1458,
-          "endFrame": 1467
+          "startFrame": 457,
+          "endFrame": 459
         },
         {
-          "word": "battery",
-          "startFrame": 1468,
-          "endFrame": 1477
+          "word": "fan",
+          "startFrame": 460,
+          "endFrame": 466
         },
         {
-          "word": "out",
-          "startFrame": 1478,
-          "endFrame": 1486
-        },
-        {
-          "word": "of",
-          "startFrame": 1487,
-          "endFrame": 1496
-        },
-        {
-          "word": "a",
-          "startFrame": 1497,
-          "endFrame": 1506
-        },
-        {
-          "word": "pile",
-          "startFrame": 1507,
-          "endFrame": 1516
-        },
-        {
-          "word": "of",
-          "startFrame": 1517,
-          "endFrame": 1526
-        },
-        {
-          "word": "rocks.",
-          "startFrame": 1527,
-          "endFrame": 1536
-        }
-      ]
-    },
-    {
-      "text": "If you bury a pile of rocks under your house, you have a battery that never dies. Send this to someone whose heating bill hurts.",
-      "karaoke": [
-        {
-          "word": "If",
-          "startFrame": 1537,
-          "endFrame": 1542
-        },
-        {
-          "word": "you",
-          "startFrame": 1543,
-          "endFrame": 1546
-        },
-        {
-          "word": "bury",
-          "startFrame": 1547,
-          "endFrame": 1557
-        },
-        {
-          "word": "a",
-          "startFrame": 1558,
-          "endFrame": 1563
-        },
-        {
-          "word": "pile",
-          "startFrame": 1564,
-          "endFrame": 1570
-        },
-        {
-          "word": "of",
-          "startFrame": 1571,
-          "endFrame": 1576
-        },
-        {
-          "word": "rocks",
-          "startFrame": 1577,
-          "endFrame": 1584
-        },
-        {
-          "word": "under",
-          "startFrame": 1585,
-          "endFrame": 1595
-        },
-        {
-          "word": "your",
-          "startFrame": 1596,
-          "endFrame": 1600
-        },
-        {
-          "word": "house,",
-          "startFrame": 1601,
-          "endFrame": 1610
-        },
-        {
-          "word": "you",
-          "startFrame": 1619,
-          "endFrame": 1624
-        },
-        {
-          "word": "have",
-          "startFrame": 1625,
-          "endFrame": 1631
-        },
-        {
-          "word": "a",
-          "startFrame": 1632,
-          "endFrame": 1634
-        },
-        {
-          "word": "battery",
-          "startFrame": 1635,
-          "endFrame": 1646
+          "word": "sends",
+          "startFrame": 467,
+          "endFrame": 478
         },
         {
           "word": "that",
-          "startFrame": 1647,
-          "endFrame": 1651
+          "startFrame": 479,
+          "endFrame": 486
         },
         {
-          "word": "never",
-          "startFrame": 1652,
-          "endFrame": 1663
+          "word": "stored",
+          "startFrame": 487,
+          "endFrame": 499
         },
         {
-          "word": "dies.",
-          "startFrame": 1664,
-          "endFrame": 1673
+          "word": "heat",
+          "startFrame": 500,
+          "endFrame": 510
+        },
+        {
+          "word": "back",
+          "startFrame": 511,
+          "endFrame": 523
+        },
+        {
+          "word": "into",
+          "startFrame": 524,
+          "endFrame": 533
+        },
+        {
+          "word": "the",
+          "startFrame": 534,
+          "endFrame": 537
+        },
+        {
+          "word": "house.",
+          "startFrame": 538,
+          "endFrame": 545
+        }
+      ]
+    },
+    {
+      "text": "Even in snow, the house is sipping stored sunshine instead of burning fuel.",
+      "karaoke": [
+        {
+          "word": "Even",
+          "startFrame": 562,
+          "endFrame": 569
+        },
+        {
+          "word": "in",
+          "startFrame": 570,
+          "endFrame": 573
+        },
+        {
+          "word": "snow,",
+          "startFrame": 574,
+          "endFrame": 584
+        },
+        {
+          "word": "the",
+          "startFrame": 596,
+          "endFrame": 598
+        },
+        {
+          "word": "house",
+          "startFrame": 599,
+          "endFrame": 603
+        },
+        {
+          "word": "is",
+          "startFrame": 604,
+          "endFrame": 609
+        },
+        {
+          "word": "sipping",
+          "startFrame": 610,
+          "endFrame": 621
+        },
+        {
+          "word": "stored",
+          "startFrame": 622,
+          "endFrame": 637
+        },
+        {
+          "word": "sunshine",
+          "startFrame": 638,
+          "endFrame": 649
+        },
+        {
+          "word": "instead",
+          "startFrame": 650,
+          "endFrame": 664
+        },
+        {
+          "word": "of",
+          "startFrame": 665,
+          "endFrame": 670
+        },
+        {
+          "word": "burning",
+          "startFrame": 671,
+          "endFrame": 679
+        },
+        {
+          "word": "fuel.",
+          "startFrame": 680,
+          "endFrame": 691
+        }
+      ]
+    },
+    {
+      "text": "Rocks, heat, battery. Send this to someone whose heating bill hurts.",
+      "karaoke": [
+        {
+          "word": "Rocks,",
+          "startFrame": 710,
+          "endFrame": 726
+        },
+        {
+          "word": "heat,",
+          "startFrame": 732,
+          "endFrame": 734
+        },
+        {
+          "word": "battery.",
+          "startFrame": 746,
+          "endFrame": 754
         },
         {
           "word": "Send",
-          "startFrame": 1674,
-          "endFrame": 1698
+          "startFrame": 769,
+          "endFrame": 775
         },
         {
           "word": "this",
-          "startFrame": 1699,
-          "endFrame": 1702
+          "startFrame": 776,
+          "endFrame": 780
         },
         {
           "word": "to",
-          "startFrame": 1703,
-          "endFrame": 1706
+          "startFrame": 781,
+          "endFrame": 783
         },
         {
           "word": "someone",
-          "startFrame": 1707,
-          "endFrame": 1714
+          "startFrame": 784,
+          "endFrame": 790
         },
         {
           "word": "whose",
-          "startFrame": 1715,
-          "endFrame": 1725
+          "startFrame": 791,
+          "endFrame": 801
         },
         {
           "word": "heating",
-          "startFrame": 1726,
-          "endFrame": 1733
+          "startFrame": 802,
+          "endFrame": 809
         },
         {
           "word": "bill",
-          "startFrame": 1734,
-          "endFrame": 1741
+          "startFrame": 810,
+          "endFrame": 817
         },
         {
           "word": "hurts.",
-          "startFrame": 1742,
-          "endFrame": 1752
+          "startFrame": 818,
+          "endFrame": 829
         }
       ]
     }
@@ -1059,112 +514,12 @@ export const SPEC: TimedScultaSpec = {
       "char": null,
       "charPos": null,
       "anim": "stage1",
-      "label": "A BATTERY OF ROCKS",
       "sub": "phrase",
       "startFrame": 0,
-      "endFrame": 139
+      "endFrame": 125
     },
     {
       "line": 1,
-      "set": "set-rocks",
-      "camera": {
-        "from": [
-          15.9,
-          15.5,
-          45.0
-        ],
-        "to": [
-          14.5,
-          14.2,
-          39.0
-        ],
-        "lookFrom": [
-          -3,
-          2,
-          2
-        ],
-        "lookTo": [
-          -3,
-          2,
-          2
-        ]
-      },
-      "char": null,
-      "charPos": null,
-      "anim": "stage1s",
-      "label": "ROCKS HOLD HEAT",
-      "sub": "phrase",
-      "startFrame": 140,
-      "endFrame": 245
-    },
-    {
-      "line": 2,
-      "set": "set-rocks",
-      "camera": {
-        "from": [
-          18.8,
-          13.0,
-          51.0
-        ],
-        "to": [
-          15.9,
-          11.8,
-          43.5
-        ],
-        "lookFrom": [
-          -3,
-          1,
-          2
-        ],
-        "lookTo": [
-          -3,
-          1,
-          2
-        ]
-      },
-      "char": null,
-      "charPos": null,
-      "anim": "stage1s",
-      "label": "DIG THE PIT",
-      "sub": "phrase",
-      "startFrame": 246,
-      "endFrame": 375
-    },
-    {
-      "line": 3,
-      "set": "set-rocks",
-      "camera": {
-        "from": [
-          13.0,
-          10.5,
-          36.0
-        ],
-        "to": [
-          11.6,
-          10.5,
-          31.5
-        ],
-        "lookFrom": [
-          -4,
-          0,
-          2
-        ],
-        "lookTo": [
-          -4,
-          0,
-          2
-        ]
-      },
-      "char": null,
-      "charPos": null,
-      "anim": "stage1s",
-      "label": "HEAT LEAKS OUT",
-      "sub": "phrase",
-      "startFrame": 376,
-      "endFrame": 494
-    },
-    {
-      "line": 4,
       "set": "set-rocks",
       "camera": {
         "from": [
@@ -1191,13 +546,12 @@ export const SPEC: TimedScultaSpec = {
       "char": null,
       "charPos": null,
       "anim": "stage2",
-      "label": "INSULATE IT",
       "sub": "phrase",
-      "startFrame": 495,
-      "endFrame": 631
+      "startFrame": 126,
+      "endFrame": 269
     },
     {
-      "line": 5,
+      "line": 2,
       "set": "set-rocks",
       "camera": {
         "from": [
@@ -1224,145 +578,12 @@ export const SPEC: TimedScultaSpec = {
       "char": null,
       "charPos": null,
       "anim": "stage3",
-      "label": "SOLAR COLLECTOR",
       "sub": "phrase",
-      "startFrame": 632,
-      "endFrame": 728
+      "startFrame": 270,
+      "endFrame": 435
     },
     {
-      "line": 6,
-      "set": "set-rocks",
-      "camera": {
-        "from": [
-          26.1,
-          16.8,
-          45.0
-        ],
-        "to": [
-          23.2,
-          15.5,
-          39.0
-        ],
-        "lookFrom": [
-          6,
-          4,
-          1
-        ],
-        "lookTo": [
-          6,
-          4,
-          1
-        ]
-      },
-      "char": null,
-      "charPos": null,
-      "anim": "stage3s",
-      "label": "FAN PUSHES HEAT DOWN",
-      "sub": "phrase",
-      "startFrame": 729,
-      "endFrame": 827
-    },
-    {
-      "line": 7,
-      "set": "set-rocks",
-      "camera": {
-        "from": [
-          14.5,
-          11.8,
-          39.0
-        ],
-        "to": [
-          13.0,
-          11.8,
-          33.0
-        ],
-        "lookFrom": [
-          -3,
-          1,
-          2
-        ],
-        "lookTo": [
-          -3,
-          1,
-          2
-        ]
-      },
-      "char": null,
-      "charPos": null,
-      "anim": "stage3s",
-      "label": "WARM FOR DAYS",
-      "sub": "phrase",
-      "startFrame": 828,
-      "endFrame": 949
-    },
-    {
-      "line": 8,
-      "set": "set-rocks",
-      "camera": {
-        "from": [
-          17.4,
-          15.5,
-          45.0
-        ],
-        "to": [
-          14.5,
-          14.2,
-          39.0
-        ],
-        "lookFrom": [
-          -6,
-          5,
-          1
-        ],
-        "lookTo": [
-          -6,
-          5,
-          1
-        ]
-      },
-      "char": null,
-      "charPos": null,
-      "anim": "stage4",
-      "label": "NEVER SEAL IT WET",
-      "sub": "phrase",
-      "startFrame": 950,
-      "endFrame": 1085
-    },
-    {
-      "line": 9,
-      "set": "set-rocks",
-      "camera": {
-        "from": [
-          21.8,
-          19.2,
-          51.0
-        ],
-        "to": [
-          18.8,
-          18.0,
-          43.5
-        ],
-        "lookFrom": [
-          0,
-          8,
-          0
-        ],
-        "lookTo": [
-          0,
-          8,
-          0
-        ]
-      },
-      "char": null,
-      "charPos": null,
-      "anim": "stage4s",
-      "label": "THERMOSTAT REVERSES",
-      "sub": "phrase",
-      "startFrame": 1086,
-      "endFrame": 1168
-    },
-    {
-      "line": 10,
+      "line": 3,
       "set": "set-rocks",
       "camera": {
         "from": [
@@ -1389,13 +610,12 @@ export const SPEC: TimedScultaSpec = {
       "char": null,
       "charPos": null,
       "anim": "stage5",
-      "label": "WARM AIR RETURNS",
       "sub": "phrase",
-      "startFrame": 1169,
-      "endFrame": 1288
+      "startFrame": 436,
+      "endFrame": 561
     },
     {
-      "line": 11,
+      "line": 4,
       "set": "set-rocks",
       "camera": {
         "from": [
@@ -1422,13 +642,12 @@ export const SPEC: TimedScultaSpec = {
       "char": null,
       "charPos": null,
       "anim": "stage6",
-      "label": "STORED SUNSHINE",
       "sub": "phrase",
-      "startFrame": 1289,
-      "endFrame": 1417
+      "startFrame": 562,
+      "endFrame": 708
     },
     {
-      "line": 12,
+      "line": 5,
       "set": "set-rocks",
       "camera": {
         "from": [
@@ -1455,44 +674,10 @@ export const SPEC: TimedScultaSpec = {
       "char": null,
       "charPos": null,
       "anim": "stage6s",
-      "label": "YOU BUILT A BATTERY",
       "sub": "phrase",
-      "startFrame": 1418,
-      "endFrame": 1536
-    },
-    {
-      "line": 13,
-      "set": "set-rocks",
-      "camera": {
-        "from": [
-          23.2,
-          23.0,
-          69.0
-        ],
-        "to": [
-          20.3,
-          21.8,
-          60.0
-        ],
-        "lookFrom": [
-          -2,
-          7,
-          0
-        ],
-        "lookTo": [
-          -2,
-          7,
-          0
-        ]
-      },
-      "char": null,
-      "charPos": null,
-      "anim": "stage6s",
-      "label": "SEND THIS",
-      "sub": "phrase",
-      "startFrame": 1537,
-      "endFrame": 1762
+      "startFrame": 709,
+      "endFrame": 842
     }
   ],
-  "totalFrames": 1763
+  "totalFrames": 843
 };
