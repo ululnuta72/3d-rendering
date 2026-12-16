@@ -37,19 +37,7 @@ for i, x in enumerate([-34, -42, 34, 43]):
     sphere(e, f"tree{i}", 2.8, x, 12, 13.4, mat(f"tree{i}_m", GRASS, rough=1.0))
 
 # worker character on left deck
-cx, cy, cz = -5.4, 3.4, 14.6
-S = 0.72
-e.box("char_legL", 0.9*S, 0.9*S, 3.2*S, cx - 0.6*S, cy, cz + 1.6*S, mat("pants_m", (0.2, 0.25, 0.45), rough=1.0))
-e.box("char_legR", 0.9*S, 0.9*S, 3.2*S, cx + 0.6*S, cy, cz + 1.6*S, mat("pants2_m", (0.2, 0.25, 0.45), rough=1.0))
-e.box("char_torso", 2.8*S, 1.6*S, 3.4*S, cx, cy, cz + 4.9*S, mat("vest_m", ORANGE, rough=1.0))
-e.raw(f"char_armL = box({0.85*S:.2f}, {0.85*S:.2f}, {2.0*S:.2f}, at=({cx-1.42*S:.2f}, {cy:.2f}, {cz+5.4*S:.2f}), rot=(0, 0, 0)) | {mat('arm_m', ORANGE, rough=1.0)}")
-e.raw(f"char_armR = box({0.85*S:.2f}, {0.85*S:.2f}, {2.0*S:.2f}, at=({cx+1.42*S:.2f}, {cy:.2f}, {cz+5.4*S:.2f}), rot=(0, 0, 0)) | {mat('arm2_m', ORANGE, rough=1.0)}")
-sphere(e, "char_handL", 0.52*S, cx - 1.42*S, cy, cz + 4.25*S, mat("hand_m", SKIN, rough=1.0))
-sphere(e, "char_handR", 0.52*S, cx + 1.42*S, cy, cz + 4.25*S, mat("hand2_m", SKIN, rough=1.0))
-sphere(e, "char_head", 1.5*S, cx, cy, cz + 7.55*S, mat("skin_m", SKIN, rough=1.0))
-sphere(e, "char_hat", 1.66*S, cx, cy, cz + 8.2*S, mat("hat_m", YELLOW, rough=0.7))
-e.cyl("char_hatbrim", 1.95*S, 0.3*S, cx, cy, cz + 7.8*S, mat("hatbrim_m", YELLOW, rough=0.7), segs=28)
-
+# mascot removed 16 Dec: character kept leaving frame; focus on features
 # stage1: piers + left deck
 for i, px in enumerate([-17, 17]):
     e.box(f"stage1_pier{i}", 4.5, 9, 12.5, px, 0, 6.25, mat(f"pier{i}_m", CONCRETE, rough=1.0))
