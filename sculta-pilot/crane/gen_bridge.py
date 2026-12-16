@@ -37,15 +37,16 @@ for i, x in enumerate([-34, -42, 34, 43]):
     sphere(e, f"tree{i}", 2.8, x, 12, 13.4, mat(f"tree{i}_m", GRASS, rough=1.0))
 
 # worker character on left deck
-cx, cy, cz = -6.8, -3.4, 14.6
-e.box("char_legL", 0.9, 0.9, 3.2, cx - 0.6, cy, cz + 1.6, mat("pants_m", (0.2, 0.25, 0.45), rough=1.0))
-e.box("char_legR", 0.9, 0.9, 3.2, cx + 0.6, cy, cz + 1.6, mat("pants2_m", (0.2, 0.25, 0.45), rough=1.0))
-e.box("char_torso", 2.8, 1.6, 3.4, cx, cy, cz + 4.9, mat("vest_m", ORANGE, rough=1.0))
-e.raw(f"char_armL = box(0.8, 0.8, 3.4, at=({cx-1.85:.2f}, {cy:.2f}, {cz+4.7:.2f}), rot=(0, 14, 0)) | {mat('arm_m', SKIN, rough=1.0)}")
-e.raw(f"char_armR = box(0.8, 0.8, 3.4, at=({cx+1.85:.2f}, {cy:.2f}, {cz+5.6:.2f}), rot=(0, -38, 0)) | {mat('arm2_m', SKIN, rough=1.0)}")
-sphere(e, "char_head", 1.5, cx, cy, cz + 8.1, mat("skin_m", SKIN, rough=1.0))
-sphere(e, "char_hat", 1.66, cx, cy, cz + 8.75, mat("hat_m", YELLOW, rough=0.7))
-e.cyl("char_hatbrim", 1.95, 0.3, cx, cy, cz + 8.35, mat("hatbrim_m", YELLOW, rough=0.7), segs=28)
+cx, cy, cz = -5.4, 3.4, 14.6
+S = 0.72
+e.box("char_legL", 0.9*S, 0.9*S, 3.2*S, cx - 0.6*S, cy, cz + 1.6*S, mat("pants_m", (0.2, 0.25, 0.45), rough=1.0))
+e.box("char_legR", 0.9*S, 0.9*S, 3.2*S, cx + 0.6*S, cy, cz + 1.6*S, mat("pants2_m", (0.2, 0.25, 0.45), rough=1.0))
+e.box("char_torso", 2.8*S, 1.6*S, 3.4*S, cx, cy, cz + 4.9*S, mat("vest_m", ORANGE, rough=1.0))
+e.raw(f"char_armL = box({0.8*S:.2f}, {0.8*S:.2f}, {3.4*S:.2f}, at=({cx-1.85*S:.2f}, {cy:.2f}, {cz+4.7*S:.2f}), rot=(0, 14, 0)) | {mat('arm_m', SKIN, rough=1.0)}")
+e.raw(f"char_armR = box({0.8*S:.2f}, {0.8*S:.2f}, {3.4*S:.2f}, at=({cx+1.85*S:.2f}, {cy:.2f}, {cz+5.6*S:.2f}), rot=(0, -38, 0)) | {mat('arm2_m', SKIN, rough=1.0)}")
+sphere(e, "char_head", 1.5*S, cx, cy, cz + 8.1*S, mat("skin_m", SKIN, rough=1.0))
+sphere(e, "char_hat", 1.66*S, cx, cy, cz + 8.75*S, mat("hat_m", YELLOW, rough=0.7))
+e.cyl("char_hatbrim", 1.95*S, 0.3*S, cx, cy, cz + 8.35*S, mat("hatbrim_m", YELLOW, rough=0.7), segs=28)
 
 # stage1: piers + left deck
 for i, px in enumerate([-17, 17]):
@@ -143,9 +144,9 @@ e.box("stage2_signbar", 0.55, 0.42, 1.5, -4.2, -4.75, 21.45, mat("signbar_m", DA
 e.sphere if False else None
 sphere(e, "stage2_signdot", 0.34, -4.2, -4.85, 20.35, mat("signdot_m", DARK, rough=0.8))
 # toolbox + wrench by character
-e.box("toolbox", 3.0, 1.7, 1.5, -4.0, -3.6, 16.65, mat("toolbox_m", RED, rough=0.6))
-e.box("toolbox_lid", 3.1, 1.8, 0.45, -4.0, -3.6, 17.6, mat("toolboxlid_m", (0.7, 0.12, 0.1), rough=0.6))
-e.cyl("toolbox_handle", 0.16, 2.0, -4.0, -3.6, 18.15, mat("handle_m", DARK, rough=0.6), axis="x", segs=10)
+e.box("toolbox", 3.0, 1.7, 1.5, -3.4, 3.2, 16.65, mat("toolbox_m", RED, rough=0.6))
+e.box("toolbox_lid", 3.1, 1.8, 0.45, -3.4, 3.2, 17.6, mat("toolboxlid_m", (0.7, 0.12, 0.1), rough=0.6))
+e.cyl("toolbox_handle", 0.16, 2.0, -3.4, 3.2, 18.15, mat("handle_m", DARK, rough=0.6), axis="x", segs=10)
 
 write("set-bridge", e.lines)
 print("done")
