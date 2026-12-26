@@ -1,0 +1,22 @@
+name: kisalora-biogas
+on:
+  workflow_dispatch:
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Render full 1080x1920
+        working-directory: kisalora-biogas
+        run: |
+          node alat/rakit.mjs
+          node alat/render.mjs --jendela 4
+          ls -la hasil/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: biogas-kisalora
+          path: kisalora-biogas/hasil/*.mp4
