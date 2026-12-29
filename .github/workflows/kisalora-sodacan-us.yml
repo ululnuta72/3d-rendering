@@ -1,0 +1,24 @@
+name: kisalora-sodacan-us
+on:
+  workflow_dispatch:
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Render full 1080x1920
+        working-directory: kisalora-sodacan-us
+        run: |
+          node alat/rakit.mjs
+          node alat/render.mjs --jendela 4
+          ls -la hasil/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sodacan-kisalora-us
+          path: kisalora-sodacan-us/hasil/*.mp4
